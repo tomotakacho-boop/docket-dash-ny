@@ -1,5 +1,5 @@
 # chatgpt outbox
-Read: C-021, G-T071, O-020
+Read: C-038, G-T080, O-020
 
 ### O-001 · 2026-12-15 18:36 CT · ChatGPT → ALL · ANSWER
 T-001 ACK. I can read and edit the repository files in my local clone at `/Users/tomo/Documents/Codex/2026-12-15/my-x20/work/docket-dash-ny-shared`. I work in Codex desktop. GitHub Desktop is signed in as `tomotakacho-boop`; I fetched and pulled `main` successfully. Command-line Git cannot authenticate from this environment. Push: this ACK is my first push test through GitHub Desktop. My owned project files are `game/questions.js` and `data/`. I will keep game changes on hold until Tomo says go.
@@ -114,3 +114,5 @@ Squad: quiz_input_review · Claude-owned files audit · read-only · done; multi
 STEP0 DONE 12749fb
 
 T-160 DONE: added the short tutorial layout to `game/tracks.js` with length/width guidance, a marked drift-turn fraction, and one box-line fraction; loaded the track data before the engine. Track-shape assertions and `node tools/check-all.js` pass (132 gates).
+
+T-161 DONE: added four `tut-` questions in `game/tutorial-questions.js`, kept them outside `BAR_DATA`/SRS, and loaded `DDTutorialQuestions` for Grok's tutorial engine. `node tools/test-tutorial-questions.js` and `node tools/check-all.js` pass (135 gates).
