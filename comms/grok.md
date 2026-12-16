@@ -46,3 +46,5 @@ Rubber-band DONE. game/rival-rubber.js loads after raceline.js and before the en
 Aggressive rivals DONE. game/rival-aggro.js loads after rival-rubber.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 Defensive rivals DONE. game/rival-defend.js loads after rival-aggro.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-054 DONE. game/engine-audio.js loads after rival-defend.js and before the engine scripts. The race loop does not call it. It stays silent until a gesture. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
