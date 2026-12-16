@@ -60,3 +60,5 @@ T-053 DONE. The race calls window.DD.hudState onto #hud: data-speed, data-drift,
 T-056 DONE. A docket box calls window.DD.quizGate.ask, which uses DD.ui.askQuestion and sets data-fast on #quizcard. One quiz card. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 Item effects DONE. With ?physics=v2 a picked-up item calls window.DD.itemfx.use. The default race does not call it. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-063 DONE. With ?physics=v2 a right answer calls DDItems.catchUp and DDItems.roll with gapSec. The default race does not. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.

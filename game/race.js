@@ -104,11 +104,23 @@ DD.answer = function answer(i) {
   let head;
   if (DD.reviewList) { head = ok ? 'Sustained.' : 'Overruled. Read the rule below.'; DD.beep(ok ? 660 : 330, .1); }
   else if (ok) {
-    DD.streak++; DD.cur.boost = quick ? 2.2 : 1.5;
-    const it = Math.random() < .5 ? 'Nitro' : 'Objection', room = DD.items.length < 3;
-    if (room) DD.items.push(it);
-    head = 'Sustained. ' + (room ? 'You win ' + (it === 'Nitro' ? 'a Nitro' : 'an Objection') : 'Your item slots are full') + (quick ? ', plus a quick launch.' : '.');
-    DD.beep(660, .09); setTimeout(() => DD.beep(990, .14), 90);
+    DD.streak++;
+    if (DD.vehicleV2 && window.DDItems) {
+      let lead = DD.dist; DD.rivals.forEach(r => { if (r.z > lead) lead = r.z; });
+      const gap = Math.max(0, lead - DD.dist) / (DD.speed > 1 ? DD.speed : DD.MAXS);
+      DD.cur.boost = (quick ? 2.2 : 1.5) * DDItems.catchUp(gap, !DD.cur.first);
+      const place = 1 + DD.rivals.filter(r => r.z > DD.dist).length;
+      const it = DDItems.roll(place, 1 + DD.rivals.length, Math.random, gap), room = DD.items.length < DDItems.MAX_HELD;
+      if (room) DD.items.push(it);
+      head = 'Sustained. ' + (room ? 'You win ' + DDItems.label(it) : 'Your item slots are full') + (quick ? ', plus a quick launch.' : '.');
+      DD.beep(660, .09); setTimeout(() => DD.beep(990, .14), 90);
+    } else {
+      DD.cur.boost = quick ? 2.2 : 1.5;
+      const it = Math.random() < .5 ? 'Nitro' : 'Objection', room = DD.items.length < 3;
+      if (room) DD.items.push(it);
+      head = 'Sustained. ' + (room ? 'You win ' + (it === 'Nitro' ? 'a Nitro' : 'an Objection') : 'Your item slots are full') + (quick ? ', plus a quick launch.' : '.');
+      DD.beep(660, .09); setTimeout(() => DD.beep(990, .14), 90);
+    }
   } else {
     DD.streak = 0; const back = DD.qPtr + 3 < DD.GPL * DD.LAPS; DD.queue.splice(Math.min(DD.qPtr + 3, DD.queue.length), 0, {q, rematch:true});
     head = back ? 'Overruled. This rule comes back later in the race.' : 'Overruled. This rule will open your next race.'; DD.beep(330, .12); setTimeout(() => DD.beep(262, .18), 110);
@@ -125,7 +137,7 @@ DD.resume = function resume() {
   if (DD.state !== 'quizdone') return;
   if (DD.reviewList) return DD.reviewNext();
   DD.show('#quiz', false); DD.state = 'race'; DD.Music.duck(false);
-  if (DD.cur.ok) { DD.addBoost(DD.cur.boost); if (DD.streak >= 3) DD.banner(DD.streak + ' in a row'); }
+  if (DD.cur.ok) { DD.addBoost(DD.cur.boost); if (DD.vehicleV2 && DD.v2body) DD.vehicleV2.boost(DD.v2body, DD.cur.boost); if (DD.streak >= 3) DD.banner(DD.streak + ' in a row'); }
   DD.cur = null;
 }
 DD.useItem = function useItem() {
