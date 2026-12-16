@@ -30,3 +30,5 @@ T-013 DONE. game/contact.js loads after walls.js and before the engine scripts. 
 T-013 DONE. game/botmetrics.js loads after contact.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 T-014 DONE. game/itemfx.js loads after botmetrics.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-053 DONE. game/hudstate.js loads after itemfx.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
