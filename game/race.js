@@ -31,6 +31,10 @@ DD.dailyIds = function dailyIds() {
   DD.save.daily = {day:t, ids:DD.shuffle(pick.slice(0, N)).map(q => q.id), done:false}; DD.persist(); return DD.save.daily.ids;
 }
 DD.buildQueue = function buildQueue(t) {
+  if (DD.vehicleV2 && window.DDSRS) {
+    const ids = DDSRS.buildSession(DD.poolFor(t), DD.save.q, DD.today(), DD.GPL * DD.LAPS);
+    return ids.map(id => ({q: DD.byId[id], rematch: false}));
+  }
   let pool = DD.shuffle(DD.poolFor(t).slice()).sort((a, b) => DD.prio(a) - DD.prio(b));
   if (t.id === 'mixed') { const by = {}; pool.forEach(q => (by[q.t] = by[q.t] || []).push(q)); const ks = DD.shuffle(Object.keys(by)); pool = []; for (let i = 0; pool.length < DD.GPL * DD.LAPS && ks.some(k => by[k][i]); i++) ks.forEach(k => by[k][i] && pool.push(by[k][i])); }
   const out = []; for (let i = 0; out.length < DD.GPL * DD.LAPS && pool.length; i++) out.push({q:pool[i % pool.length], rematch:false});
@@ -96,7 +100,16 @@ DD.answer = function answer(i) {
   const q = DD.cur.q, okI = DD.cur.opts.findIndex(o => o.ok), ok = i === okI, quick = DD.quizT <= DD.cur.quick;
   const s = DD.save.q[q.id] || (DD.save.q[q.id] = {s:0, c:0, w:false});
   s.s++; if (ok) s.c++;
-  if (!DD.reviewList || DD.reviewCounts) { if (DD.cur.first) DD.schedule(s, ok); else if (!ok) { s.w = true; s.iv = 0; s.due = DD.today() + 1; } }
+  if (!DD.reviewList || DD.reviewCounts) {
+    if (DD.vehicleV2 && window.DDSRS && !DD.reviewList) {
+      const grade = ok ? (quick ? 'easy' : 'good') : 'again';
+      let examDay; try { const raw = localStorage.getItem('docketdash.exam'); if (raw) examDay = Math.floor(Date.parse(raw + 'T00:00:00Z') / 864e5); } catch (e) {}
+      const next = DDSRS.review(DDSRS.migrate(s), grade, DD.today(), Number.isFinite(examDay) ? {examDay} : {});
+      const seen = s.s, correct = s.c;
+      Object.assign(s, next); s.s = seen; s.c = correct; s.w = !ok; s.m = next.reps || 0;
+    } else if (DD.cur.first) DD.schedule(s, ok);
+    else if (!ok) { s.w = true; s.iv = 0; s.due = DD.today() + 1; }
+  }
   DD.persist();
   if (!DD.reviewList) DD.log.push({q, ok, first:DD.cur.first, rematch:!DD.cur.first, chose:DD.cur.opts[i].text});
   DD.ansBtns.forEach((b, j) => { b.disabled = true; b.classList.add(j === okI ? 'right' : j === i ? 'wrong' : 'dim'); if (j === okI) b.firstElementChild.textContent = '✓'; else if (j === i) b.firstElementChild.textContent = '✗'; });
@@ -122,8 +135,21 @@ DD.answer = function answer(i) {
       DD.beep(660, .09); setTimeout(() => DD.beep(990, .14), 90);
     }
   } else {
-    DD.streak = 0; const back = DD.qPtr + 3 < DD.GPL * DD.LAPS; DD.queue.splice(Math.min(DD.qPtr + 3, DD.queue.length), 0, {q, rematch:true});
-    head = back ? 'Overruled. This rule comes back later in the race.' : 'Overruled. This rule will open your next race.'; DD.beep(330, .12); setTimeout(() => DD.beep(262, .18), 110);
+    DD.streak = 0;
+    if (DD.vehicleV2 && window.DDSRS) {
+      const off = DDSRS.rematchOffset(s);
+      const back = off != null && DD.qPtr + off < DD.GPL * DD.LAPS;
+      if (off != null) DD.queue.splice(Math.min(DD.qPtr + off, DD.queue.length), 0, {q, rematch:true});
+      head = back ? 'Overruled. This rule comes back later in the race.' : 'Overruled. This rule will open your next race.';
+      DD.beep(330, .12); setTimeout(() => DD.beep(262, .18), 110);
+    } else {
+      const back = DD.qPtr + 3 < DD.GPL * DD.LAPS; DD.queue.splice(Math.min(DD.qPtr + 3, DD.queue.length), 0, {q, rematch:true});
+      head = back ? 'Overruled. This rule comes back later in the race.' : 'Overruled. This rule will open your next race.'; DD.beep(330, .12); setTimeout(() => DD.beep(262, .18), 110);
+    }
+  }
+  if (!DD.reviewList && ok && DD.vehicleV2 && window.DDSRS) {
+    const off = DDSRS.rematchOffset(s);
+    if (off != null) DD.queue.splice(Math.min(DD.qPtr + off, DD.queue.length), 0, {q, rematch:true});
   }
   DD.$('#quizhead').textContent = head; DD.$('#quizwhy').textContent = q.why;
   const xi = q.d.indexOf(DD.cur.opts[i].text); DD.show('#quizx', !!DD.reviewList && !ok && !!q.x && xi >= 0); if (DD.reviewList && !ok && q.x && xi >= 0) DD.$('#quizx').textContent = 'Your answer: ' + q.x[xi];
