@@ -15,6 +15,8 @@ d.questions.forEach(q => {
   if (ids.has(q.id)) fail('duplicate id ' + q.id); ids.add(q.id);
   if (!TR.includes(q.t)) fail(q.id + ' unknown track ' + q.t);
   if (!q.q || !q.a || !q.why || !q.src) fail(q.id + ' missing field');
+  if (!Number.isInteger(q.lvl) || q.lvl < 1 || q.lvl > 3) fail(q.id + ' needs a difficulty level from 1 to 3');
+  if (q.mnemonic !== undefined && (typeof q.mnemonic !== 'string' || !q.mnemonic.trim())) fail(q.id + ' has an empty or invalid mnemonic');
   if (!Array.isArray(q.d) || q.d.length !== 3) fail(q.id + ' needs 3 wrong options');
   if (new Set([q.a, ...q.d]).size !== 4) fail(q.id + ' options not all different');
   if (!Array.isArray(q.x) || q.x.length !== 3) fail(q.id + ' needs 3 why-wrong notes');

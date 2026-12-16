@@ -331,5 +331,26 @@ const whyNot = {
   "Felony suspicion and flight alone do not establish the required significant threat."
  ]
 };
+const levelById = {
+ "cr-miranda": 1, "cr-ramos": 1, "cr-hurtado": 2, "cr-block": 2,
+ "cr-crawford": 2, "cr-riley": 1, "cr-carp": 3, "cr-terry": 2,
+ "cr-batson": 3, "cr-4th": 1, "cr-gant": 3, "cr-rodriguez": 3,
+ "cr-brigham": 2, "cr-kyllo": 3, "cr-quarles": 3, "cr-schneckloth": 2,
+ "cr-brady": 2, "cr-garner": 3,
+ "cra-1": 3, "cra-2": 3, "cra-3": 3, "cra-4": 1, "cra-5": 3, "cra-6": 1
+};
+const mnemonicById = {
+ "cr-miranda": "Miranda: custody plus interrogation.",
+ "cr-block": "Blockburger asks whether each offense needs an extra fact the other does not.",
+ "cr-crawford": "Testimonial statement: unavailable witness plus a prior chance to cross-examine.",
+ "cr-gant": "Gant: reach the car, or expect evidence of the arrest offense.",
+ "cr-terry": "Terry frisk: armed and dangerous.",
+ "cr-brady": "Brady: favorable plus material; bad faith and a defense request are not required.",
+ "cra-5": "Strickland: deficient performance plus prejudice."
+};
+for (const q of rules.concat(apps)) {
+  q.lvl = levelById[q.id];
+  if (mnemonicById[q.id]) q.mnemonic = mnemonicById[q.id];
+}
 window.DDQuestionModules.crim = {rules, apps, d3, fix, whyNot};
 })();

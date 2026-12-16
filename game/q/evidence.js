@@ -302,5 +302,34 @@ const whyNot = {
   "The Federal Rules govern competency in general, but Rule 601 carves out civil claims where state law supplies the rule of decision."
  ]
 };
+const studyTags = {
+ "ev-407": {lvl:1},
+ "ev-407b": {lvl:2},
+ "ev-801": {lvl:1, mnemonic:"A party's own statement, offered against that party, is nonhearsay."},
+ "ev-803-2": {lvl:1, mnemonic:"Excited utterance: statement about the startling event while stress still dominates."},
+ "ev-804": {lvl:2},
+ "ev-609": {lvl:3},
+ "ev-409": {lvl:2},
+ "ev-411": {lvl:2},
+ "ev-702": {lvl:2},
+ "ev-803-18": {lvl:1},
+ "ev-1002": {lvl:1},
+ "ev-606": {lvl:3, mnemonic:"606(b): outside info, outside influence, or verdict-form error; not juror reasoning."},
+ "ev-601": {lvl:2, mnemonic:"State-law claim in civil court: state privilege law."},
+ "eva-1": {lvl:2},
+ "eva-2": {lvl:3, mnemonic:"Agent statement: scope plus while the relationship exists."},
+ "eva-3": {lvl:2},
+ "eva-4": {lvl:3},
+ "eva-5": {lvl:2},
+ "eva-6": {lvl:2},
+ "eva-7": {lvl:3, mnemonic:"Rule 501: federal default; state-law claim means state privilege law."},
+ "eva-8": {lvl:2}
+};
+for (const q of [...rules, ...apps]) {
+ const tag = studyTags[q.id];
+ if (!tag) throw new Error('missing study tags for ' + q.id);
+ q.lvl = tag.lvl;
+ if (tag.mnemonic) q.mnemonic = tag.mnemonic;
+}
 window.DDQuestionModules.evidence = {rules, apps, d3, fix, whyNot};
 })();

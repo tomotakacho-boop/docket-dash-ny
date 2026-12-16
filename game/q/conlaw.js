@@ -309,5 +309,25 @@ const whyNot = {
   "Nixon recognized a presumptive privilege but held that specific need can overcome it, with in-camera review."
  ]
 };
+const levels = {
+  'cl-veto': 1, 'cl-treaty': 1, 'cl-contracts': 1, 'cl-13': 2, 'cl-orig': 1,
+  'cl-lopez': 2, 'cl-lujan': 2, 'cl-brand': 3, 'cl-11': 1, 'cl-young': 3,
+  'cl-rucho': 2, 'cl-race': 2, 'cl-sex': 2, 'cl-content': 2, 'cl-exempt': 3,
+  'cl-preempt': 3, 'cl-np': 2, 'cl-priv': 3,
+  'cla-1': 3, 'cla-2': 3, 'cla-3': 3, 'cla-4': 3, 'cla-5': 2, 'cla-6': 3
+};
+const mnemonics = {
+  'cl-veto': 'Override: two thirds of each House.',
+  'cl-treaty': 'Treaty vote: two thirds of Senators present; the House does not vote.',
+  'cl-lujan': 'Standing: Injury, Causation, Redressability (ICR).',
+  'cl-brand': 'Brandenburg: directed at imminent lawbreaking and likely to produce it.',
+  'cl-young': 'Youngstown: against Congress is lowest ebb; with Congress is highest.',
+  'cl-exempt': 'Fulton: individualized exemptions break general applicability.',
+  'cl-priv': 'Nixon: a presumptive privilege can yield to a specific need in a criminal trial.'
+};
+for (const q of [...rules, ...apps]) {
+  q.lvl = levels[q.id];
+  if (mnemonics[q.id]) q.mnemonic = mnemonics[q.id];
+}
 window.DDQuestionModules.conlaw = {rules, apps, d3, fix, whyNot};
 })();

@@ -481,5 +481,34 @@ const whyNot = {
   "The cap is the defendant's own equitable share, not a fixed half of the total."
  ]
 };
+const levels = {
+ "ny-214": 1, "ny-214a": 2, "ny-215": 1, "ny-213": 2, "ny-304": 1,
+ "ny-306b": 2, "ny-jury": 1, "ny-3212": 2, "ny-ap": 2, "ny-5703": 1,
+ "ny-51103": 2, "ny-will": 2, "ny-elect": 1, "ny-intest": 2, "ny-170": 2,
+ "ny-retreat": 3, "ny-consp": 1, "ny-accomp": 2, "ny-3030": 3, "ny-gj": 1,
+ "ny-1601": 2, "nya-1": 3, "nya-2": 3, "nya-3": 2, "nya-4": 3,
+ "nya-5": 3, "nya-6": 2, "nya-7": 3, "nya-8": 3, "nya-9": 3,
+ "nya-10": 2, "nya-11": 3, "nya-12": 2
+};
+const mnemonics = {
+ "ny-214a": "Medical malpractice: 2½ years; continuous treatment can shift the measuring point to last treatment.",
+ "ny-306b": "New York service: 120 days after commencement; federal Rule 4(m): 90.",
+ "ny-jury": "CPLR 4113: five-sixths agree (five of six).",
+ "ny-will": "Two witnesses attest within one 30-day period.",
+ "ny-intest": "Spouse plus issue: $50,000, then half the residue.",
+ "ny-170": "No-fault ground: six months, stated under oath by one party.",
+ "ny-retreat": "Deadly force: retreat if completely safe; home exception if not the initial aggressor.",
+ "ny-consp": "New York conspiracy: agreement plus one overt act by any conspirator.",
+ "ny-accomp": "Accomplice testimony needs corroboration tending to connect the defendant.",
+ "ny-3030": "Readiness periods: felony six months; misdemeanors over three months, 90 days; lesser misdemeanors, 60; violations, 30.",
+ "ny-5703": "A real-property lease longer than one year needs a signed writing.",
+ "nya-8": "Renunciation must be voluntary and complete; fear of detection defeats it.",
+ "nya-9": "Dead Man's statute: interested party versus estate + personal communication is barred absent an exception."
+};
+for (const q of rules.concat(apps)) {
+  q.lvl = levels[q.id];
+  if (!q.lvl) throw new Error('missing difficulty level for ' + q.id);
+  if (mnemonics[q.id]) q.mnemonic = mnemonics[q.id];
+}
 window.DDQuestionModules.ny = {rules, apps, d3, fix, whyNot};
 })();

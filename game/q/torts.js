@@ -260,6 +260,26 @@ const apps = [
   "app": true
  }
 ];
+const levels = {
+  't-mbe': 1, 't-battery': 1, 't-rsl': 2, 't-perse': 2, 't-519': 1, 't-519b': 2,
+  't-palsgraf': 2, 't-sullivan': 1,
+  'ta-1': 2, 'ta-2': 3, 'ta-3': 3, 'ta-4': 3, 'ta-5': 3, 'ta-6': 3,
+  'ta-7': 2, 'ta-8': 2, 'ta-9': 3, 'ta-10': 2, 'ta-11': 3
+};
+const mnemonics = {
+  't-battery': 'Battery intent targets the contact, not the resulting injury.',
+  't-rsl': 'Res ipsa: no plaintiff fault, defendant control, and an accident that ordinarily needs negligence.',
+  't-perse': 'Negligence per se: protected class, protected harm, and no excuse.',
+  't-sullivan': 'Actual malice: knew it was false or recklessly disregarded the truth.',
+  'ta-5': 'Alternative liability: negligent defendants must identify who caused the injury.',
+  'ta-7': 'Pure comparative fault: subtract the plaintiff’s share; no majority-fault bar.',
+  'ta-11': 'Property alone does not justify force likely to cause death or serious injury.'
+};
+for (const q of rules.concat(apps)) {
+  q.lvl = levels[q.id];
+  if (!q.lvl) throw new Error('missing difficulty level for ' + q.id);
+  if (mnemonics[q.id]) q.mnemonic = mnemonics[q.id];
+}
 const d3 = {
  "t-mbe": "Pure comparative fault; several liability only",
  "t-battery": "Serious bodily harm",

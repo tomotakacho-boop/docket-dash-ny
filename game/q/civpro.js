@@ -209,6 +209,22 @@ const apps = [
   "app": true
  }
 ];
+const levelById = {
+ "cp-1332": 1, "cp-12h": 2, "cp-4m": 1, "cp-12a": 1,
+ "cp-1446": 3, "cp-1441": 3, "cp-38": 1, "cp-50": 1,
+ "cp-56": 1, "cp-11": 2, "cp-65": 3, "cp-13": 2,
+ "cpa-1": 3, "cpa-2": 2, "cpa-3": 2, "cpa-4": 2,
+ "cpa-5": 2, "cpa-6": 3, "cpa-7": 2, "cpa-8": 2
+};
+const mnemonicById = {
+ "cp-1332": "Diversity amount: more than $75,000, not equal to it.",
+ "cp-12h": "Rule 12: defenses (2)–(5) are waived if omitted; (1), (6), and (7) survive.",
+ "cpa-6": "A renewed Rule 50(b) motion must renew a timely Rule 50(a) motion."
+};
+for (const q of rules.concat(apps)) {
+  q.lvl = levelById[q.id];
+  if (mnemonicById[q.id]) q.mnemonic = mnemonicById[q.id];
+}
 const d3 = {
  "cp-1332": "No. It must exceed $100,000",
  "cp-12h": "Failure to join a required party",

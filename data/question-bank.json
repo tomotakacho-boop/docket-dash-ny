@@ -14,6 +14,8 @@
    "why": "Diversity jurisdiction needs a matter in controversy that \"exceeds the sum or value of $75,000, exclusive of interest and costs.\"",
    "src": "28 U.S.C. § 1332(a)",
    "url": "https://www.law.cornell.edu/uscode/text/28/1332",
+   "lvl": 1,
+   "mnemonic": "Diversity amount: more than $75,000, not equal to it.",
    "x": [
     "The statute says the amount must exceed $75,000, so exactly $75,000 falls one cent short.",
     "The $75,000 threshold is measured exclusive of interest and costs, so they cannot be added to reach it.",
@@ -34,6 +36,8 @@
    "why": "Rule 12(b)(2) to (5) defenses are waived if left out of a Rule 12 motion. Failure to join a required party can still be raised in a pleading, by Rule 12(c) motion or at trial, and the court must dismiss if it finds \"at any time\" that it lacks subject-matter jurisdiction.",
    "src": "Fed. R. Civ. P. 12(h)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_12",
+   "lvl": 2,
+   "mnemonic": "Rule 12: defenses (2)–(5) are waived if omitted; (1), (6), and (7) survive.",
    "x": [
     "Subject-matter jurisdiction is never waived; the court must dismiss if it finds at any time that it is lacking.",
     "Rule 12(h)(1) waives the Rule 12(b)(2) to (5) defenses when they are left out of an earlier Rule 12 motion.",
@@ -54,6 +58,7 @@
    "why": "If a defendant \"is not served within 90 days after the complaint is filed,\" the court must dismiss without prejudice or set a deadline. Good cause earns an extension.",
    "src": "Fed. R. Civ. P. 4(m)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_4",
+   "lvl": 1,
    "x": [
     "120 days was the limit before the 2015 amendment reduced it to 90 days.",
     "60 days is the time to answer after waiving service, counted from when the waiver request was sent.",
@@ -74,6 +79,7 @@
    "why": "A defendant must answer \"within 21 days after being served with the summons and complaint,\" unless a federal statute sets another time.",
    "src": "Fed. R. Civ. P. 12(a)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_12",
+   "lvl": 1,
    "x": [
     "30 days is the deadline to file a notice of removal, not the time to answer.",
     "14 days is the time to answer after the court denies a Rule 12 motion, not after service of the complaint.",
@@ -94,6 +100,7 @@
    "why": "Section 1446(b) provides a 30-day removal period. Murphy Bros. holds that the clock starts with formal service of the summons and complaint, or receipt of the complaint after service of the summons, and not with an informal courtesy copy.",
    "src": "Murphy Bros. v. Michetti Pipe Stringing, Inc., 526 U.S. 344 (1999)",
    "url": "https://www.law.cornell.edu/supremecourt/text/526/344",
+   "lvl": 3,
    "x": [
     "21 days is the time to answer a complaint under Rule 12(a), not the time to remove.",
     "90 days after filing is the Rule 4(m) limit for serving the defendant, not the removal deadline.",
@@ -114,6 +121,7 @@
    "why": "A diversity-only case \"may not be removed if any of the parties in interest properly joined and served as defendants is a citizen of the State in which such action is brought.\"",
    "src": "28 U.S.C. § 1441(b)",
    "url": "https://www.law.cornell.edu/uscode/text/28/1441",
+   "lvl": 3,
    "x": [
     "Complete diversity is not enough here, because a properly joined and served defendant is a citizen of the forum state.",
     "Timely filing does not help; the forum-defendant bar applies no matter how quickly the notice is filed.",
@@ -134,6 +142,7 @@
    "why": "The demand must be served \"no later than 14 days after the last pleading directed to the issue is served.\"",
    "src": "Fed. R. Civ. P. 38(b)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_38",
+   "lvl": 1,
    "x": [
     "The rule says 14 days; 28 days is the deadline for Rule 50(b) and Rule 59 motions after judgment.",
     "The clock runs from service of the last pleading directed to the issue, not from the filing of the complaint, and it is 14 days.",
@@ -154,6 +163,7 @@
    "why": "Rule 50(b) sets the limit at \"28 days after the entry of judgment.\" A new trial motion under Rule 59(b) has the same 28 days.",
    "src": "Fed. R. Civ. P. 50(b)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_50",
+   "lvl": 1,
    "x": [
     "The rule says 28 days after entry of judgment; no 14-day period applies to this motion.",
     "Time runs from entry of judgment, not the verdict; a 30-day period was proposed in 2007 but shortened to 28.",
@@ -174,6 +184,7 @@
    "why": "Rule 56(a): \"no genuine dispute as to any material fact and the movant is entitled to judgment as a matter of law.\"",
    "src": "Fed. R. Civ. P. 56(a)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_56",
+   "lvl": 1,
    "x": [
     "Facial plausibility is the test for surviving a motion to dismiss for failure to state a claim, not for summary judgment.",
     "The test is whether any genuine dispute of material fact exists, not which side has the stronger evidence.",
@@ -194,6 +205,7 @@
    "why": "The motion \"must not be filed\" if the challenged paper is \"withdrawn or appropriately corrected within 21 days after service or within another time the court sets.\"",
    "src": "Fed. R. Civ. P. 11(c)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_11",
+   "lvl": 2,
    "x": [
     "The rule gives 21 days after service to withdraw or correct the paper, not 14.",
     "The motion must be served first and must not be filed if the paper is withdrawn or corrected within 21 days.",
@@ -214,6 +226,7 @@
    "why": "A no-notice TRO expires at the time the court sets, \"not to exceed 14 days,\" unless extended for good cause or the adverse party consents.",
    "src": "Fed. R. Civ. P. 65(b)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_65",
+   "lvl": 3,
    "x": [
     "10 days was the limit before the 2009 amendment revised it to 14 days.",
     "The rule caps the order at 14 days before any extension; no 28-day period appears in Rule 65(b).",
@@ -234,6 +247,7 @@
    "why": "A pleading must state a counterclaim that \"arises out of the transaction or occurrence that is the subject matter of the opposing party's claim\" and needs no party beyond the court's jurisdiction.",
    "src": "Fed. R. Civ. P. 13(a)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_13",
+   "lvl": 2,
    "x": [
     "That is too broad; a claim unrelated to the opposing party's claim is a permissive counterclaim under Rule 13(b).",
     "Rule 13(a) has no dollar threshold; $75,000 is the diversity jurisdiction amount.",
@@ -254,6 +268,7 @@
    "why": "Subsequent measures are \"not admissible to prove negligence; culpable conduct; a defect in a product or its design; or a need for a warning or instruction.\"",
    "src": "Fed. R. Evid. 407",
    "url": "https://www.law.cornell.edu/rules/fre/rule_407",
+   "lvl": 1,
    "x": [
     "Rule 407 bars a later repair as proof of negligence even though it is the party's own conduct.",
     "Rule 407 has no time limit; a later repair is barred as proof of negligence whenever it was made.",
@@ -274,6 +289,7 @@
    "why": "The court may admit it \"for another purpose, such as impeachment\" or, if disputed, \"proving ownership, control, or the feasibility of precautionary measures.\"",
    "src": "Fed. R. Evid. 407",
    "url": "https://www.law.cornell.edu/rules/fre/rule_407",
+   "lvl": 2,
    "x": [
     "A defect in a product or its design is one of the four purposes Rule 407 expressly bars.",
     "A need for a warning or instruction is one of the four purposes Rule 407 expressly bars.",
@@ -294,6 +310,8 @@
    "why": "Rule 801(d)(2) lists an opposing party's statement, offered against that party, among statements that are \"not hearsay.\"",
    "src": "Fed. R. Evid. 801(d)(2)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_801",
+   "lvl": 1,
+   "mnemonic": "A party's own statement, offered against that party, is nonhearsay.",
    "x": [
     "Rule 801(d) defines an opposing party's statement as not hearsay at all, rather than as an exception to the hearsay rule.",
     "No against-interest showing is needed; that requirement belongs to the separate Rule 804(b)(3) exception.",
@@ -314,6 +332,8 @@
    "why": "Rule 803(2): \"A statement relating to a startling event or condition, made while the declarant was under the stress of excitement that it caused.\"",
    "src": "Fed. R. Evid. 803(2)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_803",
+   "lvl": 1,
+   "mnemonic": "Excited utterance: statement about the startling event while stress still dominates.",
    "x": [
     "That is a present sense impression under Rule 803(1), which needs no startling event or stress.",
     "That is a statement under belief of imminent death, the Rule 804(b)(2) exception.",
@@ -334,6 +354,7 @@
    "why": "Rule 804(b)(2) applies \"in a prosecution for homicide or in a civil case.\" The declarant must be unavailable but need not have died.",
    "src": "Fed. R. Evid. 804(b)(2)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_804",
+   "lvl": 2,
    "x": [
     "Among criminal cases, the rule covers only homicide prosecutions; Congress rejected extending it to all criminal cases.",
     "The declarant must be unavailable, but unavailability is not limited to death.",
@@ -354,6 +375,7 @@
    "why": "For any crime \"regardless of the punishment,\" the evidence \"must be admitted\" if the court can readily determine that an element was a dishonest act or false statement.",
    "src": "Fed. R. Evid. 609(a)(2)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_609",
+   "lvl": 3,
    "x": [
     "Rule 403 balancing applies to felony convictions under Rule 609(a)(1); a false statement crime must be admitted.",
     "A false statement crime comes in regardless of the punishment, so it need not be a felony.",
@@ -374,6 +396,7 @@
    "why": "Rule 409 bars offers to pay medical expenses to prove liability. Its note says the rule \"does not extend to conduct or statements not a part of the act\" of offering to pay.",
    "src": "Fed. R. Evid. 409",
    "url": "https://www.law.cornell.edu/rules/fre/rule_409",
+   "lvl": 2,
    "x": [
     "The rule does not reach statements that are not part of the offer to pay, so the red light admission stays in.",
     "The offer to pay the hospital bill is exactly what Rule 409 keeps out when offered to prove liability.",
@@ -394,6 +417,7 @@
    "why": "Insurance is not admissible to prove negligent or wrongful conduct, but may come in \"for another purpose, such as proving a witness's bias or prejudice or proving agency, ownership, or control.\"",
    "src": "Fed. R. Evid. 411",
    "url": "https://www.law.cornell.edu/rules/fre/rule_411",
+   "lvl": 2,
    "x": [
     "Proving that a person acted negligently is the very use Rule 411 forbids.",
     "Proving that a person acted wrongfully is a use Rule 411 forbids.",
@@ -414,6 +438,7 @@
    "why": "Since December 1, 2023 the rule requires that \"the proponent demonstrates to the court that it is more likely than not\" that each requirement is met.",
    "src": "Fed. R. Evid. 702",
    "url": "https://www.law.cornell.edu/rules/fre/rule_702",
+   "lvl": 2,
    "x": [
     "The standard is right, but the rule puts the burden on the proponent of the expert, not the opponent.",
     "The party is right, but the rule says more likely than not, which is the preponderance standard.",
@@ -434,6 +459,7 @@
    "why": "Rule 803(18): \"If admitted, the statement may be read into evidence but not received as an exhibit.\"",
    "src": "Fed. R. Evid. 803(18)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_803",
+   "lvl": 1,
    "x": [
     "The rule says the statement may be read into evidence but not received as an exhibit.",
     "The rule lets the statement itself be read into evidence; it does not call for a judge's summary.",
@@ -454,6 +480,7 @@
    "why": "Rule 1002: \"An original writing, recording, or photograph is required in order to prove its content unless these rules or a federal statute provides otherwise.\"",
    "src": "Fed. R. Evid. 1002",
    "url": "https://www.law.cornell.edu/rules/fre/rule_1002",
+   "lvl": 1,
    "x": [
     "Other evidence of content is allowed only when Rule 1004 excuses the original, such as when all originals are lost or destroyed.",
     "Summaries are for voluminous writings that cannot be conveniently examined in court under Rule 1006, not a general substitute.",
@@ -474,6 +501,8 @@
    "why": "Rule 606(b) bars testimony about deliberations and mental processes, but permits testimony about whether extraneous prejudicial information was improperly brought to the jury's attention, an outside influence was improperly brought to bear, or a mistake was made entering the verdict form.",
    "src": "Fed. R. Evid. 606(b)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_606",
+   "lvl": 3,
+   "mnemonic": "606(b): outside info, outside influence, or verdict-form error; not juror reasoning.",
    "x": [
     "Whether a juror misunderstood an instruction goes to the juror's mental processes, which Rule 606(b) bars.",
     "That is testimony about statements or incidents during deliberations, which Rule 606(b) bars; only outside influence is excepted.",
@@ -494,6 +523,8 @@
    "why": "Rule 601: \"in a civil case, state law governs the witness's competency regarding a claim or defense for which state law supplies the rule of decision.\"",
    "src": "Fed. R. Evid. 601",
    "url": "https://www.law.cornell.edu/rules/fre/rule_601",
+   "lvl": 2,
+   "mnemonic": "State-law claim in civil court: state privilege law.",
    "x": [
     "Common law as read by federal courts is the Rule 501 default for privilege, not the competency rule for a state-law claim.",
     "Rule 601 names the governing law; it does not leave competency on a state-law claim to the judge's discretion.",
@@ -514,6 +545,8 @@
    "why": "Article I, § 7: the bill becomes law if \"two thirds of that House shall agree to pass the Bill\" and it is \"approved by two thirds\" of the other House.",
    "src": "U.S. Const. art. I, § 7",
    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "lvl": 1,
+   "mnemonic": "Override: two thirds of each House.",
    "x": [
     "Both chambers must vote. Two thirds of the Senate alone is the vote for treaties and impeachment convictions.",
     "Article I, § 7 sets the override vote at two thirds of each House, not three fifths.",
@@ -534,6 +567,8 @@
    "why": "Article II, § 2: the President may make treaties \"provided two thirds of the Senators present concur.\"",
    "src": "U.S. Const. art. II, § 2",
    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "lvl": 1,
+   "mnemonic": "Treaty vote: two thirds of Senators present; the House does not vote.",
    "x": [
     "The House has no role. Article II, § 2 requires only the Senate to concur.",
     "Two thirds of each House is the vote to override a veto. Treaties need only the Senate.",
@@ -554,6 +589,7 @@
    "why": "Section 10 says \"No State shall\" pass any \"Law impairing the Obligation of Contracts.\" Section 9, which limits Congress, has no such language.",
    "src": "U.S. Const. art. I, § 10",
    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "lvl": 1,
    "x": [
     "The clause sits in Section 10, which begins \"No State shall.\" It does not mention Congress.",
     "Only the states are named. Section 9, the list of limits on Congress, has no contracts language.",
@@ -574,6 +610,7 @@
    "why": "The Thirteenth says slavery shall not \"exist within the United States.\" The Equal Protection Clause sits in the sentence of the Fourteenth, § 1 that begins \"No State shall.\"",
    "src": "U.S. Const. amends. XIII, XIV",
    "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+   "lvl": 2,
    "x": [
     "The Equal Protection Clause is in the sentence that begins \"No State shall,\" so its text is limited to states.",
     "Only the Fourteenth says \"No State shall.\" The Thirteenth says slavery shall not exist within the United States.",
@@ -594,6 +631,7 @@
    "why": "Article III, § 2: original jurisdiction covers cases \"affecting Ambassadors, other public Ministers and Consuls, and those in which a State shall be Party.\"",
    "src": "U.S. Const. art. III, § 2",
    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "lvl": 1,
    "x": [
     "Federal question cases are within the federal judicial power, but the Supreme Court hears them on appeal, not as an original matter.",
     "Suits between citizens of different states fall under the Court's appellate jurisdiction, not its original jurisdiction.",
@@ -614,6 +652,7 @@
    "why": "Lopez names three categories: channels, instrumentalities and persons or things in interstate commerce, and \"activities that substantially affect interstate commerce.\"",
    "src": "United States v. Lopez, 514 U.S. 549 (1995)",
    "url": "https://www.law.cornell.edu/supremecourt/text/514/549",
+   "lvl": 2,
    "x": [
     "Lopez chose \"substantially affects\" over merely \"affects.\" Some effect on commerce is not enough.",
     "Harm is not the test. Lopez refused to turn the commerce power into a general police power.",
@@ -634,6 +673,8 @@
    "why": "Lujan: \"the irreducible constitutional minimum of standing contains three elements,\" an injury in fact, a causal connection, and likely redress by a favorable decision.",
    "src": "Lujan v. Defenders of Wildlife, 504 U.S. 555 (1992)",
    "url": "https://www.law.cornell.edu/supremecourt/text/504/555",
+   "lvl": 2,
+   "mnemonic": "Standing: Injury, Causation, Redressability (ICR).",
    "x": [
     "Ripeness and finality are not among Lujan's three elements. The other two are causation and redressability.",
     "Lujan lists three elements: injury in fact, a causal connection, and redressability. A federal question is not one of them.",
@@ -654,6 +695,8 @@
    "why": "Brandenburg: only advocacy \"directed to inciting or producing imminent lawless action and ... likely to incite or produce such action.\"",
    "src": "Brandenburg v. Ohio, 395 U.S. 444 (1969)",
    "url": "https://www.law.cornell.edu/supremecourt/text/395/444",
+   "lvl": 3,
+   "mnemonic": "Brandenburg: directed at imminent lawbreaking and likely to produce it.",
    "x": [
     "That is the older test from Schenck. Brandenburg requires advocacy aimed at, and likely to produce, imminent lawless action.",
     "Brandenburg requires imminent lawless action. Possible unrest at some future time is not enough.",
@@ -674,6 +717,7 @@
    "why": "The text covers suits \"against one of the United States by Citizens of another State, or by Citizens or Subjects of any Foreign State.\"",
    "src": "U.S. Const. amend. XI",
    "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+   "lvl": 1,
    "x": [
     "The text names only suits by citizens. It does not mention suits by the United States.",
     "The text names only citizens of another state or a foreign state, not another state itself.",
@@ -694,6 +738,8 @@
    "why": "Jackson's third category: \"measures incompatible with the expressed or implied will of Congress.\" Silence is the \"zone of twilight.\"",
    "src": "Youngstown Sheet & Tube Co. v. Sawyer, 343 U.S. 579 (1952)",
    "url": "https://www.law.cornell.edu/supremecourt/text/343/579",
+   "lvl": 3,
+   "mnemonic": "Youngstown: against Congress is lowest ebb; with Congress is highest.",
    "x": [
     "Congressional silence is Jackson's middle category, the \"zone of twilight,\" not the lowest ebb.",
     "Jackson's categories turn on what Congress has done, not on whether the President asked a court first.",
@@ -714,6 +760,7 @@
    "why": "Rucho held that claims challenging partisan gerrymandering present political questions beyond the reach of the federal courts; the Court distinguished other redistricting claims.",
    "src": "Rucho v. Common Cause, 588 U.S. 684 (2019)",
    "url": "https://www.law.cornell.edu/supremecourt/text/18-422",
+   "lvl": 2,
    "x": [
     "Partisan intent alone does not supply a judicially manageable standard; Rucho held these claims nonjusticiable in federal court.",
     "A durable partisan advantage is not itself a federal judicial standard for resolving the claim.",
@@ -734,6 +781,7 @@
    "why": "Adarand states that all racial classifications imposed by any federal, state, or local governmental actor are subject to strict scrutiny.",
    "src": "Adarand Constructors, Inc. v. Peña, 515 U.S. 200 (1995)",
    "url": "https://www.law.cornell.edu/supremecourt/text/515/200",
+   "lvl": 2,
    "x": [
     "Strict scrutiny applies to racial classifications even when the government describes them as remedial.",
     "Adarand rejects intermediate scrutiny for governmental racial classifications.",
@@ -754,6 +802,7 @@
    "why": "Virginia applied intermediate scrutiny: the State must provide an exceedingly persuasive justification, and the classification must serve important objectives through substantially related means.",
    "src": "United States v. Virginia, 518 U.S. 515 (1996)",
    "url": "https://www.law.cornell.edu/supremecourt/text/518/515",
+   "lvl": 2,
    "x": [
     "Virginia requires more than rational-basis review: important objectives and substantially related means.",
     "The standard is intermediate scrutiny, not strict scrutiny's compelling-interest and least-restrictive-means test.",
@@ -774,6 +823,7 @@
    "why": "Reed holds that a facially content-based restriction is subject to strict scrutiny, even if the government claims a benign motive.",
    "src": "Reed v. Town of Gilbert, 576 U.S. 155 (2015)",
    "url": "https://www.law.cornell.edu/supremecourt/text/13-502",
+   "lvl": 2,
    "x": [
     "A facially content-based rule triggers strict scrutiny even if the government offers a benign purpose.",
     "A restriction based on topic or message is not content neutral merely because the purpose is benign.",
@@ -794,6 +844,8 @@
    "why": "Fulton held that a rule is not generally applicable when it permits individualized exemptions; burdening religious exercise in that setting triggers strict scrutiny.",
    "src": "Fulton v. City of Philadelphia, 593 U.S. 522 (2021)",
    "url": "https://www.law.cornell.edu/supremecourt/text/19-123",
+   "lvl": 3,
+   "mnemonic": "Fulton: individualized exemptions break general applicability.",
    "x": [
     "Individualized exemptions defeat general applicability; under Fulton, strict scrutiny applies.",
     "Fulton did not require targeting a named religion; discretionary exemptions are enough to trigger scrutiny.",
@@ -814,6 +866,7 @@
    "why": "Arizona held that federal alien-registration law occupies the field and preempts state penalties, including provisions that add to or complement the federal scheme.",
    "src": "Arizona v. United States, 567 U.S. 387 (2012)",
    "url": "https://www.law.cornell.edu/supremecourt/text/11-182",
+   "lvl": 3,
    "x": [
     "Arizona found a federal field; a state cannot add penalties even when they complement federal rules.",
     "Complementary state penalties remain preempted when Congress has occupied the field.",
@@ -834,6 +887,7 @@
    "why": "McCulloch permits means appropriate and plainly adapted to an enumerated legitimate end, provided they are not prohibited and are consistent with the Constitution.",
    "src": "McCulloch v. Maryland, 17 U.S. 316 (1819)",
    "url": "https://www.law.cornell.edu/supremecourt/text/17/316",
+   "lvl": 2,
    "x": [
     "McCulloch rejected a reading that limits Congress to means absolutely indispensable to its ends.",
     "The means must be appropriate and plainly adapted, but need not be the only possible means.",
@@ -854,6 +908,8 @@
    "why": "Nixon rejected an absolute, generalized privilege against the demonstrated specific need for relevant evidence in a criminal trial and required in-camera review of the materials.",
    "src": "United States v. Nixon, 418 U.S. 683 (1974)",
    "url": "https://www.law.cornell.edu/supremecourt/text/418/683",
+   "lvl": 3,
+   "mnemonic": "Nixon: a presumptive privilege can yield to a specific need in a criminal trial.",
    "x": [
     "Nixon rejected an absolute privilege against the specific evidentiary need shown in a criminal trial.",
     "A generalized confidentiality claim does not require proof that the President committed a crime before evidence can be reviewed.",
@@ -874,6 +930,7 @@
    "why": "A contract for the sale of goods \"for the price of $500 or more is not enforceable\" without a writing signed by the party to be charged.",
    "src": "UCC § 2-201",
    "url": "https://www.law.cornell.edu/ucc/2/2-201",
+   "lvl": 1,
    "x": [
     "Far too high. Section 2-201 sets the threshold at a price of $500 or more.",
     "The threshold in § 2-201 is $500 or more, not $1,000.",
@@ -894,6 +951,7 @@
    "why": "The confirmation satisfies the statute against the recipient \"unless written notice of objection to its contents is given within 10 days after it is received.\"",
    "src": "UCC § 2-201",
    "url": "https://www.law.cornell.edu/ucc/2/2-201",
+   "lvl": 3,
    "x": [
     "The recipient has only 10 days after receipt to object in writing, not 30.",
     "A reasonable time governs when the confirmation must be sent. The objection deadline is a fixed 10 days.",
@@ -914,6 +972,7 @@
    "why": "The offer is irrevocable for the time stated or a reasonable time, \"but in no event may such period of irrevocability exceed three months.\"",
    "src": "UCC § 2-205",
    "url": "https://www.law.cornell.edu/ucc/2/2-205",
+   "lvl": 1,
    "x": [
     "Section 2-205 caps irrevocability without consideration at three months, not six.",
     "One year is too long. Section 2-205 says the period may never exceed three months.",
@@ -934,6 +993,8 @@
    "why": "It is \"an offer by a merchant to buy or sell goods in a signed writing which by its terms gives assurance that it will be held open.\" No consideration is needed.",
    "src": "UCC § 2-205",
    "url": "https://www.law.cornell.edu/ucc/2/2-205",
+   "lvl": 2,
+   "mnemonic": "Firm offer: MSA — merchant, signed writing, assurance.",
    "x": [
     "A firm offer needs no consideration. Section 2-205 makes it irrevocable despite \"lack of consideration.\"",
     "Section 2-205 requires an offer by a merchant in a signed writing. An oral promise does not qualify.",
@@ -954,6 +1015,7 @@
    "why": "Section 2-209(1): \"An agreement modifying a contract within this Article needs no consideration to be binding.\"",
    "src": "UCC § 2-209",
    "url": "https://www.law.cornell.edu/ucc/2/2-209",
+   "lvl": 1,
    "x": [
     "Section 2-209(1) says the opposite: a modification \"needs no consideration to be binding.\"",
     "Section 2-209(1) covers any contract within Article 2. It is not limited to merchants.",
@@ -974,6 +1036,7 @@
    "why": "Suit must start \"within four years after the cause of action has accrued.\" The parties \"may reduce the period of limitation to not less than one year but may not extend it.\"",
    "src": "UCC § 2-725",
    "url": "https://www.law.cornell.edu/ucc/2/2-725",
+   "lvl": 2,
    "x": [
     "The period is four years, not six, and § 2-725 says the parties \"may not extend it.\"",
     "The period is four years, and the parties may shorten it to as little as one year.",
@@ -994,6 +1057,7 @@
    "why": "The warranty is implied \"if the seller is a merchant with respect to goods of that kind.\" Reliance on the seller's skill is the separate fitness warranty in § 2-315.",
    "src": "UCC § 2-314",
    "url": "https://www.law.cornell.edu/ucc/2/2-314",
+   "lvl": 1,
    "x": [
     "Not every seller. The warranty is implied only if the seller is a merchant in goods of that kind.",
     "That describes the separate warranty of fitness for a particular purpose in § 2-315.",
@@ -1014,6 +1078,7 @@
    "why": "The perfect tender rule: \"if the goods or the tender of delivery fail in any respect to conform to the contract, the buyer may ... reject the whole.\" Substantial impairment is the test for installment contracts (§ 2-612) and for revoking acceptance (§ 2-608).",
    "src": "UCC § 2-601",
    "url": "https://www.law.cornell.edu/ucc/2/2-601",
+   "lvl": 1,
    "x": [
     "Section 2-601 does not require a material breach. Failure to conform \"in any respect\" allows rejection.",
     "Substantial impairment is the test for installment contracts and for revoking acceptance, not for a single delivery.",
@@ -1034,6 +1099,7 @@
    "why": "Shipping conforming or nonconforming goods accepts the offer, unless the seller \"seasonably notifies the buyer that the shipment is offered only as an accommodation.\"",
    "src": "UCC § 2-206",
    "url": "https://www.law.cornell.edu/ucc/2/2-206",
+   "lvl": 2,
    "x": [
     "Under § 2-206, prompt shipment of nonconforming goods accepts the offer. It is not a counteroffer.",
     "Shipping the goods accepts the order under § 2-206, even though they do not conform.",
@@ -1054,6 +1120,8 @@
    "why": "Additional terms come in between merchants unless the offer limits acceptance to its terms, \"they materially alter it,\" or the other side objects in a reasonable time.",
    "src": "UCC § 2-207",
    "url": "https://www.law.cornell.edu/ucc/2/2-207",
+   "lvl": 3,
+   "mnemonic": "Merchant additions are blocked by an express limit, material alteration, or timely objection.",
    "x": [
     "Section 2-207(2) has no separate signature requirement for additional terms between merchants.",
     "Who the term favors is not the test. It drops out only if it materially alters the contract.",
@@ -1074,6 +1142,7 @@
    "why": "In cases with no carrier or bailee, \"the risk of loss passes to the buyer on his receipt of the goods if the seller is a merchant; otherwise ... on tender of delivery.\"",
    "src": "UCC § 2-509",
    "url": "https://www.law.cornell.edu/ucc/2/2-509",
+   "lvl": 2,
    "x": [
     "Tender of delivery is the rule when the seller is not a merchant. A merchant keeps the risk until receipt.",
     "Signing the contract does not move the risk. With a merchant seller it passes on the buyer's receipt.",
@@ -1094,6 +1163,7 @@
    "why": "Section 2-302: \"If the court as a matter of law finds the contract or any clause of the contract to have been unconscionable at the time it was made,\" it may refuse to enforce it.",
    "src": "UCC § 2-302",
    "url": "https://www.law.cornell.edu/ucc/2/2-302",
+   "lvl": 1,
    "x": [
     "Section 2-302 gives the question to the court \"as a matter of law,\" not to the jury.",
     "Section 2-302 names only the court as the decision maker. A trade association has no role.",
@@ -1114,6 +1184,8 @@
    "why": "Miranda applies to \"questioning initiated by law enforcement officers after a person has been taken into custody or otherwise deprived of his freedom of action in any significant way.\"",
    "src": "Miranda v. Arizona, 384 U.S. 436 (1966)",
    "url": "https://www.law.cornell.edu/supremecourt/text/384/436",
+   "lvl": 1,
+   "mnemonic": "Miranda: custody plus interrogation.",
    "x": [
     "Arrest alone is not the trigger. Warnings are required when a person in custody is questioned.",
     "Questioning alone is not enough. Miranda left general on-the-scene questioning of people not in custody unaffected.",
@@ -1134,6 +1206,7 @@
    "why": "Ramos: \"the Sixth Amendment's unanimity requirement applies to state and federal criminal trials equally.\"",
    "src": "Ramos v. Louisiana, 590 U.S. 83 (2020)",
    "url": "https://www.law.cornell.edu/supremecourt/text/18-5924",
+   "lvl": 1,
    "x": [
     "Ramos rejected exactly that. Louisiana's 10 to 2 conviction could not stand under the Sixth Amendment.",
     "State law cannot override it. The Sixth Amendment's unanimity rule binds the states through the Fourteenth Amendment.",
@@ -1154,6 +1227,7 @@
    "why": "Hurtado held that prosecution by information after a magistrate's examination satisfies Fourteenth Amendment due process.",
    "src": "Hurtado v. California, 110 U.S. 516 (1884)",
    "url": "https://www.law.cornell.edu/supremecourt/text/110/516",
+   "lvl": 2,
    "x": [
     "The Fifth Amendment does have a grand jury clause, but Hurtado held it does not bind the states.",
     "Hurtado drew no line for violent felonies. It upheld a murder prosecution brought by information.",
@@ -1174,6 +1248,8 @@
    "why": "Blockburger: \"the test ... is whether each provision requires proof of a fact which the other does not.\"",
    "src": "Blockburger v. United States, 284 U.S. 299 (1932)",
    "url": "https://www.law.cornell.edu/supremecourt/text/284/299",
+   "lvl": 2,
+   "mnemonic": "Blockburger asks whether each offense needs an extra fact the other does not.",
    "x": [
     "Blockburger compares what each statute requires the prosecution to prove, not the penalties.",
     "How the charges are split into counts is not the test. Blockburger compares the facts each statute requires.",
@@ -1194,6 +1270,8 @@
    "why": "Crawford: for testimonial evidence the Sixth Amendment demands \"unavailability and a prior opportunity for cross-examination.\" An opportunity is enough; reliability or a hearsay exception is not.",
    "src": "Crawford v. Washington, 541 U.S. 36 (2004)",
    "url": "https://www.law.cornell.edu/supremecourt/text/541/36",
+   "lvl": 2,
+   "mnemonic": "Testimonial statement: unavailable witness plus a prior chance to cross-examine.",
    "x": [
     "That is the Ohio v. Roberts reliability approach, which Crawford rejected for testimonial statements.",
     "A firmly rooted hearsay exception was one way to meet the Roberts test, which Crawford rejected for testimonial statements.",
@@ -1214,6 +1292,7 @@
    "why": "Riley: \"what police must do before searching a cell phone seized incident to an arrest is accordingly simple: get a warrant.\"",
    "src": "Riley v. California, 573 U.S. 373 (2014)",
    "url": "https://www.law.cornell.edu/supremecourt/text/13-132",
+   "lvl": 1,
    "x": [
     "Riley held that the search incident to arrest exception does not cover the data on a cell phone.",
     "Reasonable suspicion is not enough. Riley says officers must generally secure a warrant.",
@@ -1234,6 +1313,7 @@
    "why": "Carpenter: the government \"must generally obtain a warrant supported by probable cause before acquiring such records.\" The Court called its decision a narrow one.",
    "src": "Carpenter v. United States, 585 U.S. 296 (2018)",
    "url": "https://www.law.cornell.edu/supremecourt/text/16-402",
+   "lvl": 3,
    "x": [
     "Carpenter rejected the view that compulsory process such as a subpoena is enough for these records.",
     "The Court declined to extend the third-party, business records doctrine of Smith and Miller to cell-site data.",
@@ -1254,6 +1334,8 @@
    "why": "Terry allows \"a carefully limited search of the outer clothing\" where the officer reasonably concludes the person \"may be armed and presently dangerous.\"",
    "src": "Terry v. Ohio, 392 U.S. 1 (1968)",
    "url": "https://www.law.cornell.edu/supremecourt/text/392/1",
+   "lvl": 2,
+   "mnemonic": "Terry frisk: armed and dangerous.",
    "x": [
     "Suspected crime justifies the stop. The frisk also needs a reasonable belief that the person is armed and dangerous.",
     "Silence is not the test. Terry requires a reasonable belief that the person is armed and dangerous.",
@@ -1274,6 +1356,7 @@
    "why": "Batson: after a prima facie showing \"the burden shifts to the State to come forward with a neutral explanation.\"",
    "src": "Batson v. Kentucky, 476 U.S. 79 (1986)",
    "url": "https://www.law.cornell.edu/supremecourt/text/476/79",
+   "lvl": 3,
    "x": [
     "Not yet. A prima facie showing only shifts the burden to the prosecutor to explain the strikes.",
     "That comes too early. The prosecutor first gets to offer a neutral explanation for the strikes.",
@@ -1294,6 +1377,7 @@
    "why": "\"No Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched.\"",
    "src": "U.S. Const. amend. IV",
    "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
+   "lvl": 1,
    "x": [
     "The text requires probable cause, a higher standard, and support by oath or affirmation.",
     "The text asks for probable cause supported by oath or affirmation, not a prosecutor's certification.",
@@ -1314,6 +1398,8 @@
    "why": "Gant permits a vehicle search incident to arrest only when the arrestee could access the passenger compartment at the time, or officers reasonably believe it contains evidence of the offense of arrest.",
    "src": "Arizona v. Gant, 556 U.S. 332 (2009)",
    "url": "https://www.law.cornell.edu/supremecourt/text/07-542",
+   "lvl": 3,
+   "mnemonic": "Gant: reach the car, or expect evidence of the arrest offense.",
    "x": [
     "Gant does not permit a categorical search after every recent occupant’s arrest.",
     "The search-incident-to-arrest exception is limited; it does not mean all warrantless vehicle searches are forbidden.",
@@ -1334,6 +1420,7 @@
    "why": "Rodriguez: once traffic tasks are complete, an officer may not extend the stop for a dog sniff absent reasonable suspicion; there is no de minimis exception.",
    "src": "Rodriguez v. United States, 575 U.S. 348 (2015)",
    "url": "https://www.law.cornell.edu/supremecourt/text/13-9972",
+   "lvl": 3,
    "x": [
     "The stop cannot be extended for an unrelated sniff without reasonable suspicion once its traffic mission is complete.",
     "A sniff that does not add time may occur during a stop, but it is not part of the traffic mission.",
@@ -1354,6 +1441,7 @@
    "why": "Brigham City permits warrantless home entry when officers have an objectively reasonable basis to believe an occupant is seriously injured or imminently threatened with injury.",
    "src": "Brigham City v. Stuart, 547 U.S. 398 (2006)",
    "url": "https://www.law.cornell.edu/supremecourt/text/05-502",
+   "lvl": 2,
    "x": [
     "The emergency-aid rule turns on an objectively reasonable belief of serious or imminent injury, not whether injury has already occurred.",
     "Hot pursuit of a fleeing felon is a separate exception, not the only basis for emergency entry.",
@@ -1374,6 +1462,7 @@
    "why": "Kyllo treats as a search technology not in general public use that reveals otherwise unknowable information about a home’s interior.",
    "src": "Kyllo v. United States, 533 U.S. 27 (2001)",
    "url": "https://www.law.cornell.edu/supremecourt/text/99-8508",
+   "lvl": 3,
    "x": [
     "A public location does not defeat the rule when the technology reveals otherwise unknowable details of the home’s interior.",
     "Kyllo does not require physical contact; the technology-based search can occur without entering or touching the home.",
@@ -1394,6 +1483,7 @@
    "why": "Quarles recognizes an exception for custodial questions reasonably prompted by an immediate public-safety concern; officer motivation does not control.",
    "src": "New York v. Quarles, 467 U.S. 649 (1984)",
    "url": "https://www.law.cornell.edu/supremecourt/text/467/649",
+   "lvl": 3,
    "x": [
     "Quarles creates a narrow exception for immediate public-safety questions.",
     "The exception is not a general guilt-based dispensation from Miranda.",
@@ -1414,6 +1504,7 @@
    "why": "Schneckloth assesses consent under the totality of circumstances; knowledge of the right to refuse is relevant but not a prerequisite.",
    "src": "Schneckloth v. Bustamonte, 412 U.S. 218 (1973)",
    "url": "https://www.law.cornell.edu/supremecourt/text/412/218",
+   "lvl": 2,
    "x": [
     "The Court rejected a rule requiring proof that the person knew of the right to refuse.",
     "A warrantless consent search is a recognized exception when consent is voluntary.",
@@ -1434,6 +1525,8 @@
    "why": "Brady and Bagley: suppression of favorable, material evidence violates due process regardless of prosecutorial good or bad faith, and no defense request is required.",
    "src": "United States v. Bagley, 473 U.S. 667 (1985)",
    "url": "https://www.law.cornell.edu/supremecourt/text/473/667",
+   "lvl": 2,
+   "mnemonic": "Brady: favorable plus material; bad faith and a defense request are not required.",
    "x": [
     "Bagley explains that the disclosure duty does not require a defense request.",
     "Bad faith is not required for a due-process violation under Brady.",
@@ -1454,6 +1547,7 @@
    "why": "Garner permits deadly force to prevent escape only when necessary and when the officer has probable cause to believe the suspect poses a significant threat of death or serious physical injury.",
    "src": "Tennessee v. Garner, 471 U.S. 1 (1985)",
    "url": "https://www.law.cornell.edu/supremecourt/text/471/1",
+   "lvl": 3,
    "x": [
     "Fleeing after a felony suspicion alone does not justify deadly force; the significant-threat requirement still applies.",
     "Garner permits deadly force in the narrow circumstances it identifies; it does not impose a categorical ban.",
@@ -1474,6 +1568,7 @@
    "why": "Gray's statement, quoted by the New York Court of Appeals: \"No interest is good unless it must vest, if at all, not later than twenty-one years after some life in being at the creation of the interest.\"",
    "src": "Symphony Space v. Pergola Props., 88 N.Y.2d 466 (1996)",
    "url": "https://static.case.law/ny-2d/88/cases/0466-01.json",
+   "lvl": 1,
    "x": [
     "The period is a life in being plus 21 years, not a flat 30 years from creation.",
     "The measuring life can be any life in being at creation, and 21 more years are allowed after it ends.",
@@ -1494,6 +1589,8 @@
    "why": "\"[F]our unities are essential to an estate in joint tenancy: unity of interest, unity of time, unity of title, and unity of possession.\"",
    "src": "Tenhet v. Boswell, 18 Cal. 3d 150 (1976)",
    "url": "https://scocal.stanford.edu/opinion/tenhet-v-boswell-30377",
+   "lvl": 1,
+   "mnemonic": "TTIP: time, title, interest, possession.",
    "x": [
     "Intent and delivery are not unities. The missing two are interest and possession.",
     "Survivorship is the main feature of a joint tenancy, not one of its unities, and marriage is not on the list.",
@@ -1514,6 +1611,7 @@
    "why": "A joint tenant \"may unilaterally terminate the joint tenancy by conveying his interest to a third person.\" A tenancy in common results and survivorship ends.",
    "src": "Tenhet v. Boswell, 18 Cal. 3d 150 (1976)",
    "url": "https://scocal.stanford.edu/opinion/tenhet-v-boswell-30377",
+   "lvl": 2,
    "x": [
     "The conveyance severs the joint tenancy, and severance ends the right of survivorship.",
     "A joint tenant may convey her own interest to a third person without the other owner's consent.",
@@ -1534,6 +1632,7 @@
    "why": "Under a pure race statute \"the first purchaser to record his deed wins ... even if he has actual notice of the conveyance to the other purchaser.\"",
    "src": "Hill v. Pinelawn Mem. Park, 304 N.C. 159 (1981)",
    "url": "https://static.case.law/nc/304/cases/0159-01.json",
+   "lvl": 1,
    "x": [
     "Under a pure race statute the order of recording decides, not the order of purchase.",
     "Possession does not decide a pure race contest. The first deed recorded wins.",
@@ -1554,6 +1653,7 @@
    "why": "Washington's statute is the pattern: an unrecorded conveyance is void against a later purchaser \"in good faith and for a valuable consideration ... whose conveyance is first duly recorded.\"",
    "src": "Wash. Rev. Code § 65.08.070",
    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=65.08.070",
+   "lvl": 2,
    "x": [
     "Recording first whatever she knew is the pure race rule. A race-notice statute also requires good faith and value.",
     "The statute protects only a good-faith purchaser whose own conveyance is first duly recorded.",
@@ -1574,6 +1674,8 @@
    "why": "Possession must be \"(1) open and notorious, (2) actual and uninterrupted, (3) exclusive, and (4) hostile\" for the statutory period. The period varies by state.",
    "src": "ITT Rayonier v. Bell, 112 Wash. 2d 754 (1989)",
    "url": "https://static.case.law/wash-2d/112/cases/0754-01.json",
+   "lvl": 2,
+   "mnemonic": "OCEAN + H: open, continuous, exclusive, actual, notorious, hostile.",
    "x": [
     "Permission from the true owner negates the hostility element.",
     "Recording is not an element. The claim depends on how the possessor treats the land.",
@@ -1594,6 +1696,7 @@
    "why": "A warranty of habitability \"is implied by operation of law into leases of urban dwelling units\" and its breach \"gives rise to the usual remedies for breach of contract.\"",
    "src": "Javins v. First Nat'l Realty, 428 F.2d 1071 (D.C. Cir. 1970)",
    "url": "https://static.case.law/f2d/428/cases/1071-01.json",
+   "lvl": 1,
    "x": [
     "The Javins tenants stayed in their apartments and could still raise the breach against the landlord's claim for rent and possession.",
     "The court treated the lease as a contract and gave contract remedies, not only a tort claim.",
@@ -1614,6 +1717,7 @@
    "why": "NCBE's outline: \"Joint and several liability and pure comparative fault are the relevant rules unless otherwise indicated.\" Survival and wrongful death claims are also assumed available.",
    "src": "NCBE MBE Subject Matter Outline",
    "url": "https://www.ncbex.org/sites/default/files/2023-01/MBE_Subject_Matter_Outline.pdf",
+   "lvl": 1,
    "x": [
     "NCBE's defaults are pure comparative fault and joint and several liability, so both halves of this option are off.",
     "Modified comparative fault and several liability both depart from NCBE's stated defaults.",
@@ -1634,6 +1738,8 @@
    "why": "Section 13: the actor \"acts intending to cause a harmful or offensive contact with the person of the other or a third person, or an imminent apprehension of such a contact.\"",
    "src": "Restatement (Second) of Torts § 13, quoted in Wagner v. State (Utah 2005)",
    "url": "https://static.case.law/p3d/122/cases/0599-01.json",
+   "lvl": 1,
+   "mnemonic": "Battery intent targets the contact, not the resulting injury.",
    "x": [
     "Section 13 asks for intent to cause a harmful or offensive contact, not the particular injury that followed.",
     "Battery is an intentional tort. Section 13 requires acting with intent to cause the contact or apprehension of it.",
@@ -1654,6 +1760,8 @@
    "why": "The injury must be one that \"in the ordinary course of things, does not occur if the one having such control uses proper care.\"",
    "src": "San Juan Light & Transit Co. v. Requena, 224 U.S. 89 (1912)",
    "url": "https://www.law.cornell.edu/supremecourt/text/224/89",
+   "lvl": 2,
+   "mnemonic": "Res ipsa: no plaintiff fault, defendant control, and an accident that ordinarily needs negligence.",
    "x": [
     "A statute violation is a different route to liability. Res ipsa turns on the kind of accident it was.",
     "Abnormally dangerous activities fall under strict liability in Restatement section 519, which applies even with the utmost care.",
@@ -1674,6 +1782,8 @@
    "why": "At common law, violation of a statutory duty creates liability only when the statute was intended to protect people in the plaintiff's position from the type of injury incurred. Kernan describes that common-law limit but rejects it for FELA cases.",
    "src": "Kernan v. American Dredging Co., 355 U.S. 426 (1958)",
    "url": "https://www.law.cornell.edu/supremecourt/text/355/426",
+   "lvl": 2,
+   "mnemonic": "Negligence per se: protected class, protected harm, and no excuse.",
    "x": [
     "The statute must target people in the plaintiff's position and the type of injury suffered, not harm in general.",
     "The test asks whom the statute protects from injury, not whether it shields the defendant.",
@@ -1694,6 +1804,7 @@
    "why": "Section 519: liability attaches \"although he has exercised the utmost care to prevent such harm.\"",
    "src": "Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters (Wash. 1977)",
    "url": "https://static.case.law/wash-2d/88/cases/0855-01.json",
+   "lvl": 1,
    "x": [
     "Requiring negligence is the opposite of strict liability. Section 519 applies despite the utmost care.",
     "No intent is needed. Liability attaches even when the actor did everything possible to prevent the harm.",
@@ -1714,6 +1825,7 @@
    "why": "Section 519(2): \"Such strict liability is limited to the kind of harm, the risk of which makes the activity abnormally dangerous.\"",
    "src": "Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters (Wash. 1977)",
    "url": "https://static.case.law/wash-2d/88/cases/0855-01.json",
+   "lvl": 2,
    "x": [
     "Section 519(2) cuts liability off at the kind of harm whose risk makes the activity abnormally dangerous.",
     "Section 519(1) covers harm to the person, land or chattels of another, not only injury to people.",
@@ -1734,6 +1846,7 @@
    "why": "\"The risk reasonably to be perceived defines the duty to be obeyed, and risk imports relation; it is risk to another or to others within the range of apprehension.\"",
    "src": "Palsgraf v. Long Island R.R., 248 N.Y. 339 (1928)",
    "url": "https://static.case.law/ny/248/cases/0339-01.json",
+   "lvl": 2,
    "x": [
     "That is Judge Andrews's dissenting view. Cardozo limited the duty to those within the range of reasonably perceived risk.",
     "Cardozo tied duty to the risk reasonably to be perceived, not to a contract.",
@@ -1754,6 +1867,8 @@
    "why": "The official must prove \"actual malice,\" meaning the statement was made \"with knowledge that it was false or with reckless disregard of whether it was false or not.\"",
    "src": "New York Times Co. v. Sullivan, 376 U.S. 254 (1964)",
    "url": "https://www.law.cornell.edu/supremecourt/text/376/254",
+   "lvl": 1,
+   "mnemonic": "Actual malice: knew it was false or recklessly disregarded the truth.",
    "x": [
     "Carelessness is negligence, which the Court called constitutionally insufficient to show actual malice.",
     "Actual malice here means knowing or reckless falsehood, not hostility toward the official.",
@@ -1774,6 +1889,7 @@
    "why": "CPLR 214(5) puts \"an action to recover damages for a personal injury\" in the three-year group.",
    "src": "CPLR 214(5)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/214",
+   "lvl": 1,
    "x": [
     "Two years is the wrongful death period under EPTL 5-4.1, measured from the death.",
     "Six years is the CPLR 213 period for contract actions and for actions with no other set period.",
@@ -1794,6 +1910,8 @@
    "why": "CPLR 214-a: \"within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment.\" Special discovery rules apply to foreign objects (one year from discovery or discovery of facts that reasonably lead to discovery, whichever is earlier) and negligent failure to diagnose cancer (two years and six months from discovery, subject to a seven-year cap).",
    "src": "CPLR 214-a",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/214-A",
+   "lvl": 2,
+   "mnemonic": "Medical malpractice: 2½ years; continuous treatment can shift the measuring point to last treatment.",
    "x": [
     "Three years covers malpractice other than medical, dental or podiatric, under CPLR 214(6).",
     "One year applies only to a foreign object left in the body, and it runs from discovery.",
@@ -1814,6 +1932,7 @@
    "why": "CPLR 215(3) gives one year for \"assault, battery, false imprisonment, malicious prosecution, libel, slander.\"",
    "src": "CPLR 215(3)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/215",
+   "lvl": 1,
    "x": [
     "Three years is the CPLR 214 period for ordinary personal injury, which expressly carves out section 215.",
     "Two years and six months is the medical malpractice period under CPLR 214-a.",
@@ -1834,6 +1953,7 @@
    "why": "CPLR 213(2) gives six years for \"an action upon a contractual obligation or liability, express or implied.\" Sales of goods fall under the four years of UCC 2-725; consumer credit suits against the debtor (CPLR 214-i) and medical debt (CPLR 213-d) get three years.",
    "src": "CPLR 213(2)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/213",
+   "lvl": 2,
    "x": [
     "Four years is the UCC 2-725 period for contracts for the sale of goods, which the question excludes.",
     "Three years is for consumer credit suits against the debtor (CPLR 214-i) and medical debt (CPLR 213-d).",
@@ -1854,6 +1974,7 @@
    "why": "CPLR 304(a): \"An action is commenced by filing a summons and complaint or summons with notice.\"",
    "src": "CPLR 304",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/304",
+   "lvl": 1,
    "x": [
     "Service comes after commencement. CPLR 306-b gives 120 days to serve once the action has been commenced by filing.",
     "Mailing to the defendant is not filing. Filing means delivering the papers to the clerk of the court.",
@@ -1874,6 +1995,8 @@
    "why": "CPLR 306-b: service \"shall be made within one hundred twenty days after the commencement of the action.\" The federal period under Rule 4(m) is 90 days.",
    "src": "CPLR 306-b",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/306-B",
+   "lvl": 2,
+   "mnemonic": "New York service: 120 days after commencement; federal Rule 4(m): 90.",
    "x": [
     "Ninety days is the federal period under FRCP 4(m), not New York's.",
     "CPLR 306-b allows 120 days, four times this.",
@@ -1894,6 +2017,8 @@
    "why": "CPLR 4113(a): a verdict may be rendered \"by not less than five-sixths of the jurors constituting a jury.\"",
    "src": "CPLR 4113(a)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/4113",
+   "lvl": 1,
+   "mnemonic": "CPLR 4113: five-sixths agree (five of six).",
    "x": [
     "CPLR 4113(a) permits a verdict with five sixths; unanimity is not required.",
     "A simple majority is below the five-sixths threshold in CPLR 4113(a).",
@@ -1914,6 +2039,7 @@
    "why": "CPLR 3212(a): \"no later than one hundred twenty days after the filing of the note of issue, except with leave of court on good cause shown.\"",
    "src": "CPLR 3212(a)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/3212",
+   "lvl": 2,
    "x": [
     "Joinder of issue is when the motion first becomes available, not the deadline for making it.",
     "The default cutoff is tied to the note of issue. Later motions need leave of court on good cause.",
@@ -1934,6 +2060,7 @@
    "why": "CPLR 212(a) requires possession \"within ten years before the commencement of the action.\" RPAPL 501 also requires a claim of right.",
    "src": "CPLR 212(a)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/212",
+   "lvl": 2,
    "x": [
     "CPLR 212(a) uses ten years, half of this.",
     "CPLR 212(a) sets ten years, not seven.",
@@ -1954,6 +2081,8 @@
    "why": "GOL 5-703(2): \"A contract for the leasing for a longer period than one year, or for the sale, of any real property ... is void unless\" in a subscribed writing.",
    "src": "Gen. Oblig. Law § 5-703",
    "url": "https://www.nysenate.gov/legislation/laws/GOB/5-703",
+   "lvl": 1,
+   "mnemonic": "A real-property lease longer than one year needs a signed writing.",
    "x": [
     "Leases for one year or less are outside the writing requirement.",
     "The cutoff is longer than one year, not three.",
@@ -1974,6 +2103,7 @@
    "why": "GOL 5-1103: a modification \"shall not be invalid because of the absence of consideration, provided that\" it is \"in writing and signed by the party against whom it is sought to enforce the change, modification or discharge, or by his agent.\"",
    "src": "Gen. Oblig. Law § 5-1103",
    "url": "https://www.nysenate.gov/legislation/laws/GOB/5-1103",
+   "lvl": 2,
    "x": [
     "That is the result the statute rules out when the modification is in writing and signed.",
     "GOL 5-1103 has no merchant limit. It covers any contract, obligation or lease.",
@@ -1994,6 +2124,8 @@
    "why": "EPTL 3-2.1(a)(4): \"There shall be at least two attesting witnesses, who shall, within one thirty day period, both attest the testator's signature.\"",
    "src": "EPTL 3-2.1",
    "url": "https://www.nysenate.gov/legislation/laws/EPT/3-2.1",
+   "lvl": 2,
+   "mnemonic": "Two witnesses attest within one 30-day period.",
    "x": [
     "The minimum is two, and the testator may sign before or acknowledge to each witness separately.",
     "No notary is required. The statute calls for at least two attesting witnesses.",
@@ -2014,6 +2146,7 @@
    "why": "EPTL 5-1.1-A(a)(2): \"the greater of (i) fifty thousand dollars ... or (ii) one third of the net estate.\"",
    "src": "EPTL 5-1.1-A",
    "url": "https://www.nysenate.gov/legislation/laws/EPT/5-1.1-A",
+   "lvl": 1,
    "x": [
     "The fraction is one third of the net estate, not one half.",
     "That mirrors the intestate share with issue under EPTL 4-1.1. The elective share is the greater of two amounts, not a sum.",
@@ -2034,6 +2167,8 @@
    "why": "EPTL 4-1.1(a)(1): \"fifty thousand dollars and one-half of the residue to the spouse, and the balance thereof to the issue by representation.\"",
    "src": "EPTL 4-1.1",
    "url": "https://www.nysenate.gov/legislation/laws/EPT/4-1.1",
+   "lvl": 2,
+   "mnemonic": "Spouse plus issue: $50,000, then half the residue.",
    "x": [
     "The spouse takes the whole estate only when there is no issue, under EPTL 4-1.1(a)(2).",
     "One third is the elective share fraction under EPTL 5-1.1-A, not the intestate share.",
@@ -2054,6 +2189,8 @@
    "why": "DRL 170(7): the relationship \"has broken down irretrievably for a period of at least six months, provided that one party has so stated under oath.\"",
    "src": "Dom. Rel. Law § 170(7)",
    "url": "https://www.nysenate.gov/legislation/laws/DOM/170",
+   "lvl": 2,
+   "mnemonic": "No-fault ground: six months, stated under oath by one party.",
    "x": [
     "One year belongs to the abandonment ground in DRL 170(2). The no-fault ground needs six months of breakdown, not living apart.",
     "Only one party needs to state the breakdown under oath. The other spouse need not agree.",
@@ -2074,6 +2211,8 @@
    "why": "Penal Law 35.15(2)(a): no deadly force if the actor knows he can retreat \"with complete personal safety, to oneself and others,\" except in \"his or her dwelling and not the initial aggressor,\" or a police or peace officer. No retreat is required when resisting a robbery, kidnapping, forcible rape or burglary (35.15(2)(b), (c)).",
    "src": "Penal Law § 35.15",
    "url": "https://www.nysenate.gov/legislation/laws/PEN/35.15",
+   "lvl": 3,
+   "mnemonic": "Deadly force: retreat if completely safe; home exception if not the initial aggressor.",
    "x": [
     "Penal Law 35.15 bars deadly force when the actor knows he can retreat in complete safety.",
     "There is no duty to retreat in one's own dwelling if one is not the initial aggressor.",
@@ -2094,6 +2233,8 @@
    "why": "Penal Law 105.20: no conviction \"unless an overt act is alleged and proved to have been committed by one of the conspirators in furtherance of the conspiracy.\"",
    "src": "Penal Law § 105.20",
    "url": "https://www.nysenate.gov/legislation/laws/PEN/105.20",
+   "lvl": 1,
+   "mnemonic": "New York conspiracy: agreement plus one overt act by any conspirator.",
    "x": [
     "The agreement alone is not enough. An overt act must be alleged and proved.",
     "An overt act by one of the conspirators is enough. Not every member must commit one.",
@@ -2114,6 +2255,8 @@
    "why": "CPL 60.22(1): no conviction \"upon the testimony of an accomplice unsupported by corroborative evidence tending to connect the defendant with the commission of such offense.\"",
    "src": "Crim. Proc. Law § 60.22",
    "url": "https://www.nysenate.gov/legislation/laws/CPL/60.22",
+   "lvl": 2,
+   "mnemonic": "Accomplice testimony needs corroboration tending to connect the defendant.",
    "x": [
     "CPL 60.22 bars a conviction on accomplice testimony that stands alone.",
     "The statute asks for corroborative evidence connecting the defendant to the crime. It does not call for a second accomplice.",
@@ -2134,6 +2277,8 @@
    "why": "CPL 30.30(1)(a) sets six months from commencement of a criminal action with at least one felony; subdivision four excludes specified periods from the computation. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days under subdivision two. Subdivision three excludes specified homicide offenses.",
    "src": "Crim. Proc. Law § 30.30",
    "url": "https://www.nysenate.gov/legislation/laws/CPL/30.30",
+   "lvl": 3,
+   "mnemonic": "Readiness periods: felony six months; misdemeanors over three months, 90 days; lesser misdemeanors, 60; violations, 30.",
    "x": [
     "Ninety days is the readiness period for misdemeanors punishable by more than three months, and the release deadline for jailed felony defendants.",
     "The felony period is six months, half of this.",
@@ -2154,6 +2299,7 @@
    "why": "CPL 190.25(1): proceedings need at least sixteen members present, and an indictment \"requires the concurrence of at least twelve members.\"",
    "src": "Crim. Proc. Law § 190.25",
    "url": "https://www.nysenate.gov/legislation/laws/CPL/190.25",
+   "lvl": 1,
    "x": [
     "The statute fixes the number at twelve, however many members are present.",
     "Unanimity is not required. Twelve concurring members are enough.",
@@ -2174,6 +2320,7 @@
    "why": "CPLR 1601(1): that defendant's liability \"for non-economic loss shall not exceed that defendant's equitable share.\" CPLR 1602 removes the limit in many cases, including motor vehicle, intentional and reckless conduct.",
    "src": "CPLR 1601",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/1601",
+   "lvl": 2,
    "x": [
     "Full joint and several liability for non-economic loss is exactly what CPLR 1601 removes for a defendant at 50% or less.",
     "The defendant still owes its own equitable share of the non-economic loss.",
@@ -2199,7 +2346,8 @@
    ],
    "src": "28 U.S.C. § 1367(b)",
    "url": "https://www.law.cornell.edu/uscode/text/28/1367",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cpa-2",
@@ -2220,7 +2368,8 @@
    ],
    "src": "28 U.S.C. § 1391(b)",
    "url": "https://www.law.cornell.edu/uscode/text/28/1391",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cpa-3",
@@ -2241,7 +2390,8 @@
    ],
    "src": "Klaxon Co. v. Stentor Elec. Mfg. Co., 313 U.S. 487 (1941)",
    "url": "https://www.law.cornell.edu/supremecourt/text/313/487",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cpa-4",
@@ -2262,7 +2412,8 @@
    ],
    "src": "Fed. R. Civ. P. 15(c)(1)(B)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_15",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cpa-5",
@@ -2283,7 +2434,8 @@
    ],
    "src": "Fed. R. Civ. P. 48",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_48",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cpa-6",
@@ -2304,7 +2456,9 @@
    ],
    "src": "Fed. R. Civ. P. 50(b) and advisory committee note",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_50",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "A renewed Rule 50(b) motion must renew a timely Rule 50(a) motion."
   },
   {
    "id": "cpa-7",
@@ -2325,7 +2479,8 @@
    ],
    "src": "Fed. R. Civ. P. 54(c)",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_54",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cpa-8",
@@ -2346,7 +2501,8 @@
    ],
    "src": "28 U.S.C. § 1292(a)(1)",
    "url": "https://www.law.cornell.edu/uscode/text/28/1292",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "eva-1",
@@ -2367,7 +2523,8 @@
    ],
    "src": "Fed. R. Evid. 404(b)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_404",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "eva-2",
@@ -2388,7 +2545,9 @@
    ],
    "src": "Fed. R. Evid. 801(d)(2)(D)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_801",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Agent statement: scope plus while the relationship exists."
   },
   {
    "id": "eva-3",
@@ -2409,7 +2568,8 @@
    ],
    "src": "Fed. R. Evid. 803(4)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_803",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "eva-4",
@@ -2430,7 +2590,8 @@
    ],
    "src": "Fed. R. Evid. 804(a)(4), (b)(1)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_804",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "eva-5",
@@ -2451,7 +2612,8 @@
    ],
    "src": "Fed. R. Evid. 608(b)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_608",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "eva-6",
@@ -2472,7 +2634,8 @@
    ],
    "src": "Fed. R. Evid. 612",
    "url": "https://www.law.cornell.edu/rules/fre/rule_612",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "eva-7",
@@ -2493,7 +2656,9 @@
    ],
    "src": "Fed. R. Evid. 501",
    "url": "https://www.law.cornell.edu/rules/fre/rule_501",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Rule 501: federal default; state-law claim means state privilege law."
   },
   {
    "id": "eva-8",
@@ -2514,7 +2679,8 @@
    ],
    "src": "Fed. R. Evid. 1003",
    "url": "https://www.law.cornell.edu/rules/fre/rule_1003",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cla-1",
@@ -2535,7 +2701,8 @@
    ],
    "src": "Lujan v. Defenders of Wildlife, 504 U.S. 555 (1992)",
    "url": "https://www.law.cornell.edu/supremecourt/text/504/555",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cla-2",
@@ -2556,7 +2723,8 @@
    ],
    "src": "INS v. Chadha, 462 U.S. 919 (1983)",
    "url": "https://www.law.cornell.edu/supremecourt/text/462/919",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cla-3",
@@ -2577,7 +2745,8 @@
    ],
    "src": "Printz v. United States, 521 U.S. 898 (1997)",
    "url": "https://www.law.cornell.edu/supremecourt/text/521/898",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cla-4",
@@ -2598,7 +2767,8 @@
    ],
    "src": "City of Philadelphia v. New Jersey, 437 U.S. 617 (1978)",
    "url": "https://www.law.cornell.edu/supremecourt/text/437/617",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cla-5",
@@ -2619,7 +2789,8 @@
    ],
    "src": "Texas v. Johnson, 491 U.S. 397 (1989)",
    "url": "https://www.law.cornell.edu/supremecourt/text/491/397",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cla-6",
@@ -2640,7 +2811,8 @@
    ],
    "src": "U.S. Const. art. I, § 6",
    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ka-1",
@@ -2661,7 +2833,8 @@
    ],
    "src": "UCC § 2-207",
    "url": "https://www.law.cornell.edu/ucc/2/2-207",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "ka-2",
@@ -2682,7 +2855,8 @@
    ],
    "src": "UCC § 2-201",
    "url": "https://www.law.cornell.edu/ucc/2/2-201",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ka-3",
@@ -2703,7 +2877,8 @@
    ],
    "src": "UCC § 2-316",
    "url": "https://www.law.cornell.edu/ucc/2/2-316",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ka-4",
@@ -2724,7 +2899,8 @@
    ],
    "src": "UCC § 2-508",
    "url": "https://www.law.cornell.edu/ucc/2/2-508",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ka-5",
@@ -2745,7 +2921,8 @@
    ],
    "src": "UCC § 2-613",
    "url": "https://www.law.cornell.edu/ucc/2/2-613",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ka-6",
@@ -2766,7 +2943,8 @@
    ],
    "src": "UCC § 2-712",
    "url": "https://www.law.cornell.edu/ucc/2/2-712",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "ka-7",
@@ -2787,7 +2965,8 @@
    ],
    "src": "UCC § 2-210",
    "url": "https://www.law.cornell.edu/ucc/2/2-210",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "cra-1",
@@ -2808,7 +2987,8 @@
    ],
    "src": "Edwards v. Arizona, 451 U.S. 477 (1981)",
    "url": "https://www.law.cornell.edu/supremecourt/text/451/477",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cra-2",
@@ -2829,7 +3009,8 @@
    ],
    "src": "Berghuis v. Thompkins, 560 U.S. 370 (2010)",
    "url": "https://www.law.cornell.edu/supct/html/08-1470.ZO.html",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cra-3",
@@ -2850,7 +3031,8 @@
    ],
    "src": "Chimel v. California, 395 U.S. 752 (1969)",
    "url": "https://www.law.cornell.edu/supremecourt/text/395/752",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "cra-4",
@@ -2871,7 +3053,8 @@
    ],
    "src": "Gideon v. Wainwright, 372 U.S. 335 (1963)",
    "url": "https://www.law.cornell.edu/supremecourt/text/372/335",
-   "app": true
+   "app": true,
+   "lvl": 1
   },
   {
    "id": "cra-5",
@@ -2892,7 +3075,9 @@
    ],
    "src": "Strickland v. Washington, 466 U.S. 668 (1984)",
    "url": "https://www.law.cornell.edu/supremecourt/text/466/668",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Strickland: deficient performance plus prejudice."
   },
   {
    "id": "cra-6",
@@ -2913,7 +3098,8 @@
    ],
    "src": "In re Winship, 397 U.S. 358 (1970)",
    "url": "https://www.law.cornell.edu/supremecourt/text/397/358",
-   "app": true
+   "app": true,
+   "lvl": 1
   },
   {
    "id": "rpa-1",
@@ -2934,7 +3120,8 @@
    ],
    "src": "Wash. Rev. Code § 65.08.070",
    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=65.08.070",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "rpa-2",
@@ -2955,7 +3142,8 @@
    ],
    "src": "N.Y. Real Property Law § 291",
    "url": "https://www.nysenate.gov/legislation/laws/RPP/291",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "rpa-3",
@@ -2976,7 +3164,8 @@
    ],
    "src": "Hill v. Pinelawn Mem. Park, 304 N.C. 159 (1981)",
    "url": "https://static.case.law/nc/304/cases/0159-01.json",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "rpa-4",
@@ -2997,7 +3186,8 @@
    ],
    "src": "Tenhet v. Boswell, 18 Cal. 3d 150 (1976)",
    "url": "https://scocal.stanford.edu/opinion/tenhet-v-boswell-30377",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "rpa-5",
@@ -3018,7 +3208,8 @@
    ],
    "src": "Fair Housing Act, 42 U.S.C. §§ 3603(b), 3604(c)",
    "url": "https://uscode.house.gov/us/usc/t42/chapter45.html",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "rpa-6",
@@ -3039,7 +3230,8 @@
    ],
    "src": "Shelley v. Kraemer, 334 U.S. 1 (1948)",
    "url": "https://www.law.cornell.edu/supremecourt/text/334/1",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "rpa-7",
@@ -3060,7 +3252,8 @@
    ],
    "src": "Javins v. First Nat'l Realty Corp., 428 F.2d 1071 (D.C. Cir. 1970)",
    "url": "https://static.case.law/f2d/428/cases/1071-01.json",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "rpa-8",
@@ -3081,7 +3274,8 @@
    ],
    "src": "ITT Rayonier, Inc. v. Bell, 112 Wash. 2d 754 (1989)",
    "url": "https://static.case.law/wash-2d/112/cases/0754-01.json",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "rpa-9",
@@ -3102,7 +3296,8 @@
    ],
    "src": "S.D. Codified Laws § 43-26-6 (Uniform Vendor and Purchaser Risk Act)",
    "url": "https://sdlegislature.gov/Statutes/43-26-6",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "rpa-10",
@@ -3123,7 +3318,8 @@
    ],
    "src": "Garn-St Germain Act, 12 U.S.C. § 1701j-3(d)(5)",
    "url": "https://www.law.cornell.edu/uscode/text/12/1701j-3",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "rpa-11",
@@ -3144,7 +3340,8 @@
    ],
    "src": "Shepherd v. May, 115 U.S. 505 (1885)",
    "url": "https://www.law.cornell.edu/supremecourt/text/115/505",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "rpa-12",
@@ -3165,7 +3362,8 @@
    ],
    "src": "Peugh v. Davis, 96 U.S. 332 (1877)",
    "url": "https://www.law.cornell.edu/supremecourt/text/96/332",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ta-1",
@@ -3186,7 +3384,8 @@
    ],
    "src": "New York Times Co. v. Sullivan, 376 U.S. 254 (1964)",
    "url": "https://www.law.cornell.edu/supremecourt/text/376/254",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "ta-2",
@@ -3207,7 +3406,8 @@
    ],
    "src": "Gertz v. Robert Welch, Inc., 418 U.S. 323 (1974)",
    "url": "https://www.law.cornell.edu/supremecourt/text/418/323",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ta-3",
@@ -3228,7 +3428,8 @@
    ],
    "src": "Hustler Magazine, Inc. v. Falwell, 485 U.S. 46 (1988)",
    "url": "https://www.law.cornell.edu/supremecourt/text/485/46",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ta-4",
@@ -3249,7 +3450,8 @@
    ],
    "src": "Palsgraf v. Long Island R.R., 248 N.Y. 339 (1928)",
    "url": "https://static.case.law/ny/248/cases/0339-01.json",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ta-5",
@@ -3270,7 +3472,9 @@
    ],
    "src": "Summers v. Tice, 33 Cal. 2d 80 (1948)",
    "url": "https://static.case.law/cal-2d/33/cases/0080-01.json",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Alternative liability: negligent defendants must identify who caused the injury."
   },
   {
    "id": "ta-6",
@@ -3291,7 +3495,8 @@
    ],
    "src": "Martin v. Herzog, 228 N.Y. 164 (1920)",
    "url": "https://static.case.law/ny/228/cases/0164-01.json",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ta-7",
@@ -3312,7 +3517,9 @@
    ],
    "src": "Li v. Yellow Cab Co., 13 Cal. 3d 804 (1975)",
    "url": "https://static.case.law/cal-3d/13/cases/0804-01.json",
-   "app": true
+   "app": true,
+   "lvl": 2,
+   "mnemonic": "Pure comparative fault: subtract the plaintiff’s share; no majority-fault bar."
   },
   {
    "id": "ta-8",
@@ -3333,7 +3540,8 @@
    ],
    "src": "Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters, 88 Wash. 2d 855 (1977)",
    "url": "https://static.case.law/wash-2d/88/cases/0855-01.json",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "ta-9",
@@ -3354,7 +3562,8 @@
    ],
    "src": "Greenman v. Yuba Power Products, Inc., 59 Cal. 2d 57 (1963)",
    "url": "https://scocal.stanford.edu/opinion/greenman-v-yuba-power-products-inc-27186",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "ta-10",
@@ -3375,7 +3584,8 @@
    ],
    "src": "Garratt v. Dailey, 46 Wash. 2d 197 (1955)",
    "url": "https://static.case.law/wash-2d/46/cases/0197-01.json",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "ta-11",
@@ -3396,7 +3606,9 @@
    ],
    "src": "Katko v. Briney, 183 N.W.2d 657 (Iowa 1971)",
    "url": "https://static.case.law/nw2d/183/cases/0657-01.json",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Property alone does not justify force likely to cause death or serious injury."
   },
   {
    "id": "nya-1",
@@ -3417,7 +3629,8 @@
    ],
    "src": "CPLR 3211(e)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/3211",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "nya-2",
@@ -3438,7 +3651,8 @@
    ],
    "src": "CPLR 205(a)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/205",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "nya-3",
@@ -3459,7 +3673,8 @@
    ],
    "src": "CPLR 1411(a)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/1411",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "nya-4",
@@ -3480,7 +3695,8 @@
    ],
    "src": "Gen. Oblig. Law § 15-108(a)",
    "url": "https://www.nysenate.gov/legislation/laws/GOB/15-108",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "nya-5",
@@ -3501,7 +3717,8 @@
    ],
    "src": "EPTL 5-3.2(a)(1)(A)",
    "url": "https://www.nysenate.gov/legislation/laws/EPT/5-3.2",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "nya-6",
@@ -3522,7 +3739,8 @@
    ],
    "src": "EPTL 5-1.1-A(a)(2)",
    "url": "https://www.nysenate.gov/legislation/laws/EPT/5-1.1-A",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "nya-7",
@@ -3543,7 +3761,8 @@
    ],
    "src": "Penal Law § 125.25(3)",
    "url": "https://www.nysenate.gov/legislation/laws/PEN/125.25",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "nya-8",
@@ -3564,7 +3783,9 @@
    ],
    "src": "Penal Law § 40.10(3), (5)",
    "url": "https://www.nysenate.gov/legislation/laws/PEN/40.10",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Renunciation must be voluntary and complete; fear of detection defeats it."
   },
   {
    "id": "nya-9",
@@ -3585,7 +3806,9 @@
    ],
    "src": "CPLR 4519",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/4519",
-   "app": true
+   "app": true,
+   "lvl": 3,
+   "mnemonic": "Dead Man's statute: interested party versus estate + personal communication is barred absent an exception."
   },
   {
    "id": "nya-10",
@@ -3606,7 +3829,8 @@
    ],
    "src": "Gen. Oblig. Law § 5-701(a)(1)",
    "url": "https://www.nysenate.gov/legislation/laws/GOB/5-701",
-   "app": true
+   "app": true,
+   "lvl": 2
   },
   {
    "id": "nya-11",
@@ -3627,7 +3851,8 @@
    ],
    "src": "Dom. Rel. Law § 170(7)",
    "url": "https://www.nysenate.gov/legislation/laws/DOM/170",
-   "app": true
+   "app": true,
+   "lvl": 3
   },
   {
    "id": "nya-12",
@@ -3648,7 +3873,8 @@
    ],
    "src": "Partnership Law § 40(1), (6)",
    "url": "https://www.nysenate.gov/legislation/laws/PTR/40",
-   "app": true
+   "app": true,
+   "lvl": 2
   }
  ],
  "outline": {

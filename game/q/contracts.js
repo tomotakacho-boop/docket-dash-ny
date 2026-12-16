@@ -279,5 +279,19 @@ const whyNot = {
   "Section 2-302 puts the finding with the court. It does not send every case to an arbitrator."
  ]
 };
+const levels = {
+  'k-201': 1, 'k-201m': 3, 'k-205': 1, 'k-205b': 2, 'k-209': 1, 'k-725': 2,
+  'k-314': 1, 'k-601': 1, 'k-206': 2, 'k-207': 3, 'k-509': 2, 'k-302': 1,
+  'ka-1': 2, 'ka-2': 3, 'ka-3': 3, 'ka-4': 3, 'ka-5': 3, 'ka-6': 2, 'ka-7': 2
+};
+const mnemonics = {
+  'k-205b': 'Firm offer: MSA — merchant, signed writing, assurance.',
+  'k-207': 'Merchant additions are blocked by an express limit, material alteration, or timely objection.'
+};
+for (const q of rules.concat(apps)) {
+  q.lvl = levels[q.id];
+  if (!q.lvl) throw new Error('missing difficulty level for ' + q.id);
+  if (mnemonics[q.id]) q.mnemonic = mnemonics[q.id];
+}
 window.DDQuestionModules.contracts = {rules, apps, d3, fix, whyNot};
 })();

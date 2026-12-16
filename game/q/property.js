@@ -278,6 +278,21 @@ const apps = [
   "app": true
  }
 ];
+const levelById = {
+ "rp-rap": 1, "rp-jt": 1, "rp-sever": 2, "rp-race": 1,
+ "rp-racenotice": 2, "rp-ap": 2, "rp-javins": 1,
+ "rpa-1": 2, "rpa-2": 3, "rpa-3": 2, "rpa-4": 3,
+ "rpa-5": 3, "rpa-6": 3, "rpa-7": 2, "rpa-8": 2,
+ "rpa-9": 3, "rpa-10": 3, "rpa-11": 2, "rpa-12": 3
+};
+const mnemonicById = {
+ "rp-jt": "TTIP: time, title, interest, possession.",
+ "rp-ap": "OCEAN + H: open, continuous, exclusive, actual, notorious, hostile."
+};
+for (const q of rules.concat(apps)) {
+  q.lvl = levelById[q.id];
+  if (mnemonicById[q.id]) q.mnemonic = mnemonicById[q.id];
+}
 const d3 = {
  "rp-rap": "21 years after its creation",
  "rp-jt": "Time, title, interest, consideration",
