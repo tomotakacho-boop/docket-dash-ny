@@ -74,3 +74,5 @@ T-070 DONE. Bagel pickup radius is 4, up from 2.5, and the along-track sweep is 
 T-071 DONE. Race music is a slower minor groove: sine bass, a short low triangle phrase, and quieter hats. Mute and effects stay. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 T-080 DONE. Quiz keys are 1-4 only: game.js drops abcd, race.js labels 1234.
+
+T-150..T-153 DONE. DD.startTutorial() rolls the DDTracks tutorial layout, fires ddtutorial events, keeps rivals off until the item step (then 2 at 70%), asks DDTutorialQuestions, and returns to the menu on finish or skip with no SRS or retainer.

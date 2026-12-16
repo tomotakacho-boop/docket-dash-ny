@@ -98,7 +98,10 @@ DD.answer = function answer(i) {
   if (DD.state !== 'quiz' || !DD.cur || DD.cur.done) return;
   DD.cur.done = true;
   const q = DD.cur.q, okI = DD.cur.opts.findIndex(o => o.ok), ok = i === okI, quick = DD.quizT <= DD.cur.quick;
-  const s = DD.save.q[q.id] || (DD.save.q[q.id] = {s:0, c:0, w:false});
+  const tut = !!(DD.tutorial && DD.tutorial.on) || !!(q && (q.t === 'tutorial' || String(q.id || '').indexOf('tut-') === 0));
+  let s = null;
+  if (!tut) {
+  s = DD.save.q[q.id] || (DD.save.q[q.id] = {s:0, c:0, w:false});
   s.s++; if (ok) s.c++;
   if (!DD.reviewList || DD.reviewCounts) {
     if (DD.vehicleV2 && window.DDSRS && !DD.reviewList) {
@@ -111,7 +114,8 @@ DD.answer = function answer(i) {
     else if (!ok) { s.w = true; s.iv = 0; s.due = DD.today() + 1; }
   }
   DD.persist();
-  if (!DD.reviewList) DD.log.push({q, ok, first:DD.cur.first, rematch:!DD.cur.first, chose:DD.cur.opts[i].text});
+  }
+  if (!tut && !DD.reviewList) DD.log.push({q, ok, first:DD.cur.first, rematch:!DD.cur.first, chose:DD.cur.opts[i].text});
   DD.ansBtns.forEach((b, j) => { b.disabled = true; b.classList.add(j === okI ? 'right' : j === i ? 'wrong' : 'dim'); if (j === okI) b.firstElementChild.textContent = '✓'; else if (j === i) b.firstElementChild.textContent = '✗'; });
   if (!DD.reviewList) DD.qPtr++; DD.cur.ok = ok;
   let head;
@@ -134,6 +138,9 @@ DD.answer = function answer(i) {
       head = 'Sustained. ' + (room ? 'You win ' + (it === 'Nitro' ? 'a Nitro' : 'an Objection') : 'Your item slots are full') + (quick ? ', plus a quick launch.' : '.');
       DD.beep(660, .09); setTimeout(() => DD.beep(990, .14), 90);
     }
+  } else if (tut) {
+    head = 'Not quite. Read the rule, then try another question.';
+    DD.beep(330, .12);
   } else {
     DD.streak = 0;
     if (DD.vehicleV2 && window.DDSRS) {
@@ -147,7 +154,7 @@ DD.answer = function answer(i) {
       head = back ? 'Overruled. This rule comes back later in the race.' : 'Overruled. This rule will open your next race.'; DD.beep(330, .12); setTimeout(() => DD.beep(262, .18), 110);
     }
   }
-  if (!DD.reviewList && ok && DD.vehicleV2 && window.DDSRS) {
+  if (!tut && !DD.reviewList && ok && DD.vehicleV2 && window.DDSRS) {
     const off = DDSRS.rematchOffset(s);
     if (off != null) DD.queue.splice(Math.min(DD.qPtr + off, DD.queue.length), 0, {q, rematch:true});
   }
@@ -183,6 +190,7 @@ DD.useItem = function useItem() {
   DD.beep(520, .08, 'square'); DD.hud(true);
 }
 DD.finish = function finish() {
+  if (DD.tutorial && DD.tutorial.on) return;
   DD.state = 'finish'; DD.finT = 0;
   const place = DD.finalPlace = DD.rivals.filter(r => r.done).length + 1;
   const ids = [...new Set(DD.log.map(l => l.q.id))], stat = {}; ids.forEach(id => { const ls = DD.log.filter(l => l.q.id === id); stat[id] = ls[0].ok ? 'first' : ls.some(l => l.ok) ? 'recovered' : 'missed'; });

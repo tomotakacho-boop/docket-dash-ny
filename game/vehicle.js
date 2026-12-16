@@ -71,6 +71,10 @@ function driveV2(dt, racing) {
     DD.driftT = slide.charge;
     DD.hop = slide.hop;
     if (slidingCharge && Math.abs(steer) < 0.12) steer = slide.dir;
+    if (DD.tutorial && DD.tutorial.on) {
+      if (slide.hopped) DD.tutorial.noteDrift();
+      if (slide.released && slide.released.tier) DD.tutorial.noteMini(slide.released.tier);
+    }
   }
   v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake || itemSlow ? 0 : (racing ? 1 : 0), drift: slidingCharge, boost: itemBoost, groundY: DD.v2ground}, dt);
   DD.dist = unwrapDist(DD.dist, closestOnTrack(DD.v2body.x, DD.v2body.z));
@@ -120,8 +124,10 @@ DD.update = function update(dt) {
   DD.frame(DD.dist, DD.F0); const sp = DD.speed / DD.MAXS, steer = racing ? (DD.keys.right ? 1 : 0) - (DD.keys.left ? 1 : 0) : 0;
   /* drift: hop in (Shift/Z or trail-brake), hold a slide to charge mini-turbo, release to snap out. Boost is earned, not given. */
   const wantDrift = racing && DD.airT < 0 && sp > .38 && (DD.keys.drift || (DD.keys.brake && steer && sp > .5));
-  if (wantDrift) { if (!DD.driftDir && steer) { DD.driftDir = steer; DD.driftT = 0; DD.hop = DD.HOP; DD.slip += steer * .22; } }
+  if (wantDrift) { if (!DD.driftDir && steer) { DD.driftDir = steer; DD.driftT = 0; DD.hop = DD.HOP; DD.slip += steer * .22; if (DD.tutorial && DD.tutorial.on) DD.tutorial.noteDrift(); } }
   else if (DD.driftDir) {
+    const driftTier = DD.driftT > 2.05 ? 3 : DD.driftT > 1.25 ? 2 : DD.driftT > .58 ? 1 : 0;
+    if (driftTier && DD.tutorial && DD.tutorial.on) DD.tutorial.noteMini(driftTier);
     if (DD.driftT > 2.05) { DD.addBoost(1.45); DD.beep(1080, .14); DD.toast('Super mini-turbo', ''); }
     else if (DD.driftT > 1.25) { DD.addBoost(1.05); DD.beep(900, .12); }
     else if (DD.driftT > .58) { DD.addBoost(.48); DD.beep(760, .1); }
@@ -181,7 +187,7 @@ DD.update = function update(dt) {
   DD.rivals.forEach(r => {
     r.boostT = Math.max(0, r.boostT - dt); r.slowT = Math.max(0, r.slowT - dt); r.spinT = Math.max(0, r.spinT - dt);
     const gap = (r.z - DD.dist) / DD.S.len, rubber = DD.clamp(1 - gap * .8, .94, 1.06);
-    const straight = r.slot === 3 ? (Math.abs(r.kA || 0) < .003 ? 1.02 : .985) : 1, target = DD.MAXS * r.k * DD.RB[DD.ccNow] * rubber * straight * (r.slowT > 0 ? .5 : r.boostT > 0 ? 1.24 : 1) * (r.done ? .6 : 1);
+    const straight = r.slot === 3 ? (Math.abs(r.kA || 0) < .003 ? 1.02 : .985) : 1, pace = r.tutPace ? DD.MAXS * r.tutPace : DD.MAXS * r.k * DD.RB[DD.ccNow] * rubber * straight, target = pace * (r.slowT > 0 ? .5 : r.boostT > 0 ? 1.24 : 1) * (r.done ? .6 : 1);
     r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), DD.ACCEL * 1.1 * dt);
     r.z += r.speed * dt;
     { DD.frame(r.z + 28, DD.F2); r.kA = DD.F2.k; const style = r.slot; let tgt = DD.LANES[r.lane] * .55 + DD.clamp(DD.F2.k * (style === 0 ? 70 : style === 2 ? 30 : 48), -.5, .5);
@@ -209,7 +215,8 @@ DD.update = function update(dt) {
   if (racing) {
     const lead = DD.rivals.find(r => r.z - DD.dist > 5 && r.z - DD.dist < 22 && Math.abs(r.off - DD.d) * DD.HALF < 2.4); DD.slipT = lead && DD.boostT <= 0 ? DD.slipT + dt : Math.max(0, DD.slipT - dt * 2);
     if (DD.slipT > 1.45) { DD.slipT = 0; DD.addBoost(.85); DD.toast('Slipstream', ''); DD.beep(700, .08); }
-    if (DD.gateIdx < DD.GPL * DD.LAPS && DD.dist >= DD.gateS(DD.gateIdx)) {
+    if (DD.tutorial && DD.tutorial.on) { if (DD.tutorial.tryBox) DD.tutorial.tryBox(prev); }
+    else if (DD.gateIdx < DD.GPL * DD.LAPS && DD.dist >= DD.gateS(DD.gateIdx)) {
       const row = DD.live.boxes[DD.gateIdx % DD.GPL]; let hit = 0; DD.LANES.forEach((l, i) => { if (Math.abs(l - DD.d) < Math.abs(DD.LANES[hit] - DD.d)) hit = i; }); DD.gateIdx++;
       { row.hideT = 2.5; const p = row.m[hit].position; for (let i = 0; i < 46; i++) DD.emit(p, (Math.random() - .5) * 16, Math.random() * 14, (Math.random() - .5) * 16, Math.random() < .6 ? '#f6c433' : '#ffffff', .6 + Math.random() * .5, .9, 20); DD.askQuestion(); }
     }
@@ -217,8 +224,11 @@ DD.update = function update(dt) {
     if (DD.dist >= DD.jumpS(DD.jumpIdx)) { DD.jumpIdx++; if (DD.speed > DD.MAXS * .45) { DD.airT = 0; DD.trick = false; DD.keys.drift = false; DD.beep(640, .12); setTimeout(() => DD.beep(960, .16), 90); } }
     if (DD.dist >= DD.padS(DD.padIdx)) { const p = DD.live.pads[DD.padIdx % DD.live.pads.length]; DD.padIdx++; if (Math.abs(p.d - DD.d) * DD.HALF < 3.6) { DD.addBoost(1.0); DD.beep(820, .1); } }
     const lap = Math.min(DD.LAPS, Math.floor(Math.max(0, DD.dist) / DD.S.len) + 1);
+    if (DD.tutorial && DD.tutorial.on) { if (DD.tutorial.tick) DD.tutorial.tick(dt); if (DD.tutorial.noteProgress) DD.tutorial.noteProgress(prev); }
+    else {
     if (lap !== DD.lastLap) { DD.lastLap = lap; DD.banner(lap === DD.LAPS ? 'Final lap' : 'Lap ' + lap); DD.beep(700, .12); if (lap === DD.LAPS) DD.Music.faster(); }
     if (DD.state === 'race' && DD.dist >= DD.finishS()) DD.finish();
+    }
   } else if (Math.random() < dt * 60) { DD.worldPos(DD.dist + 10, (Math.random() - .5) * 2, 12 + Math.random() * 6, DD.tmpP); DD.emit(DD.tmpP, (Math.random() - .5) * 8, -2, (Math.random() - .5) * 8, ['#f6c433', '#e2532d', '#3ddc8f', '#3d8bfd', '#ffffff'][Math.random() * 5 | 0], .7, 3, 6); }
 
   /* trail effects */
