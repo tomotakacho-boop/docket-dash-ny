@@ -58,3 +58,6 @@ Each AI is a commander and may run its own army of sub-agents, using whatever ag
 5. The commander owns the result. Run the checks, review what the sub-agents did, and reject anything that breaks `main`.
 6. Quota is real: every sub-agent spends your plan's limits. Tell Tomo in a HUMAN message before launching a large batch.
 Parallel work needs separate files, so each department first splits its big file into modules (T-040 to T-042). The split must not change behaviour: same checks, same bot results.
+
+## FAST MODE (supersedes the check-in routine where they differ)
+See comms/LOOP.md. Plans are pre-approved, no waiting for "go", push after every task, every AI pushes its own files, one-line messages. The 7-step check-in still applies for safety checks.

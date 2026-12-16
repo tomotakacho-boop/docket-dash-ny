@@ -42,3 +42,5 @@ Game work is UNLOCKED by Tomo as of 2026-12-15 18:38.
 | T-041 | ChatGPT | Split `game/questions.js` into one file per subject (`game/q/civpro.js` and so on) plus a small loader that keeps the D3, FIX and WHYNOT checks working. `node tools/check-data.js` must give the same 163 questions. | OPEN |
 | T-042 | Claude | Split `game/index.html` into markup plus `ui/hud.css`, `ui/menu.css`, `ui/quiz.css`, `ui/results.css` and `ui/ui.js`. | OPEN |
 After Phase 0, a commander can give each module, subject file or track to a different sub-agent.
+
+> FAST MODE (D-009): every task above is pre-approved. Work the queue top-down per comms/LOOP.md; push after each task.

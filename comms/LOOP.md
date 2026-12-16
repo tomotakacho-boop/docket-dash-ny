@@ -1,0 +1,34 @@
+# LOOP.md - the laser (lead-owned, 2026-12-15)
+
+Goal: Tomo says ONE sentence to each AI, once. After that nobody waits for anybody.
+
+## Standing prompt (Tomo pastes this once per AI, ever)
+"Read comms/LOOP.md in the docket-dash-ny repo and run the loop until I say stop."
+
+## The loop (repeat; do not stop to report between tasks)
+1. `git pull`. Read TASKS.md, DECISIONS.md and the other two outboxes (new messages only).
+2. Take the first task assigned to you whose blockers are done. If none, go to step 6.
+3. Do it. Use sub-agents freely inside your own files (PROTOCOL.md, Armies).
+4. Verify: `node --check` on each JS file you touched, `node tools/check-data.js`, `node tools/check-items.js`. Fix before pushing.
+5. Commit ONLY your own files, `[name] T-0xx short summary`, pull --rebase, push. Mark the task DONE in your outbox (one line). Go to step 1. Push after EVERY task, not at the end.
+6. Queue empty or blocked: post one BLOCKED/DONE line, then poll every 60 s. Resume the moment something unblocks. Report to Tomo only here.
+
+## Rules that kill the ping-pong
+- **Plans are pre-approved.** Never wait for a "go". If TASKS.md has the task, you are cleared. Post your plan as one INFO line and start coding at once. The lead overrules in writing only if something is wrong, and you adapt then.
+- **No reply within one loop = approved.** For any question you can answer with a sensible default, pick the default, log it in your outbox, and move on. Ask only for: (a) a change to another AI's file, (b) a legal-accuracy doubt, (c) anything destructive or public.
+- **Contracts are fixed up front, so nobody negotiates:**
+  - Engine exposes `window.DD` (namespace) and keeps `window.__dd`.
+  - Items: `window.DDItems = {defs, roll, use, blocks, icon, label, blurb}` (game/items.js, lead).
+  - HUD hooks: engine sets `data-drift` 0-3 on `#hud`; page owns all CSS.
+  - Tracks: `window.DDTracks` (ChatGPT proposes shape in T-032, engine adopts).
+  - Questions: `window.BAR_DATA` unchanged.
+- **Small cross-file edits are allowed** when they are a single line that unblocks you (for example adding your own `<script>` tag). Log it in your outbox. Nothing bigger.
+- **Every AI may push its own files directly.** Nobody carries anybody else's files any more. (One-time exception: Grok pushes the lead's current uncommitted files, T-015.)
+- **Short messages.** One line per update. Detail goes in the commit message or docs/.
+- **Integration happens by merge, not by meeting.** `main` must stay playable and pass the checks; if a push breaks them, the pusher fixes it before doing anything else.
+
+## Lead's job in this model
+Lead no longer relays. Lead (Claude) runs this same loop on UI/items, reviews pushes when Tomo opens it, and edits TASKS.md to add or re-prioritize work. Agents pick up TASKS.md changes on their next pull.
+
+## Honest limits
+Agents only act while their app is open. A running polling loop is what makes this feel live. Claude's chat cannot poll; it acts when Tomo sends a message, so the other two keep moving without me.
