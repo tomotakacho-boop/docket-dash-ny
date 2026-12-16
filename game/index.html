@@ -21,11 +21,29 @@
 <link rel="stylesheet" href="ui/garage.css">
 <link rel="stylesheet" href="ui/carpreview.css">
 <link rel="stylesheet" href="ui/menu-polish.css">
+<link rel="stylesheet" href="ui/results.css">
 <link rel="stylesheet" href="ui/study.css">
 <link rel="stylesheet" href="ui/phone.css">
 <link rel="stylesheet" href="ui/a11y.css">
 <link rel="stylesheet" href="ui/controls-hint.css">
-<link rel="stylesheet" href="ui/results.css">
+<link rel="stylesheet" href="ui/garage2.css">
+<link rel="stylesheet" href="ui/drill.css">
+<link rel="stylesheet" href="ui/profile.css">
+<link rel="stylesheet" href="ui/settings.css">
+<link rel="stylesheet" href="ui/onboarding.css">
+<link rel="stylesheet" href="ui/plan.css">
+<link rel="stylesheet" href="ui/daily.css">
+<link rel="stylesheet" href="ui/sharecard.css">
+<link rel="stylesheet" href="ui/mp-results.css">
+<link rel="stylesheet" href="ui/quickmatch.css">
+<link rel="stylesheet" href="ui/emotes.css">
+<link rel="stylesheet" href="ui/lobby.css">
+<link rel="stylesheet" href="ui/hub.css">
+<link rel="stylesheet" href="ui/packs.css">
+<link rel="stylesheet" href="ui/home.css">
+<link rel="stylesheet" href="ui/tutorial.css">
+<link rel="stylesheet" href="ui/menutour.css">
+<link rel="stylesheet" href="ui/avatar.css">
 </head>
 <body>
 <canvas id="cv" tabindex="-1" aria-label="Race track"></canvas>
@@ -62,7 +80,7 @@
       <span><kbd>↓</kbd> brake</span>
       <span><kbd>Shift</kbd> or <kbd>Z</kbd> hop into a drift</span>
       <span>Hold the slide, release for mini-turbo</span>
-      <span><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> answer</span>
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> answer</span>
       <span><kbd>Space</kbd> use item, or continue</span>
       <span><kbd>↑</kbd> or drift just before GO: rocket start</span>
       <span>Drift in the air: trick (landing boost). Clean landing: no boost</span>
@@ -109,10 +127,10 @@
     <div id="quizbar"><i></i></div>
     <p class="stem" id="quizq"></p>
     <div id="quizopts">
-      <button class="ans" type="button"><b>A</b><span></span></button>
-      <button class="ans" type="button"><b>B</b><span></span></button>
-      <button class="ans" type="button"><b>C</b><span></span></button>
-      <button class="ans" type="button"><b>D</b><span></span></button>
+      <button class="ans" type="button"><b>1</b><span></span></button>
+      <button class="ans" type="button"><b>2</b><span></span></button>
+      <button class="ans" type="button"><b>3</b><span></span></button>
+      <button class="ans" type="button"><b>4</b><span></span></button>
     </div>
     <div id="quizout" class="hidden" role="group" aria-labelledby="quizhead" aria-describedby="quizwhy">
       <h3 id="quizhead"></h3>
@@ -155,22 +173,13 @@
 <script src="items.js"></script>
 <script src="vehicle-v2.js"></script>
 <script src="drift.js"></script>
-<script src="walls.js"></script>
-<script src="contact.js"></script>
-<script src="botmetrics.js"></script>
-<script src="itemfx.js"></script>
-<script src="hudstate.js"></script>
-<script src="quizgate.js"></script>
-<script src="cars.js"></script>
-<script src="camera.js"></script>
-<script src="raceline.js"></script>
-<script src="rival-rubber.js"></script>
-<script src="rival-aggro.js"></script>
-<script src="rival-defend.js"></script>
-<script src="engine-audio.js"></script>
 <script src="liveries.js"></script>
-<script src="tracks.js"></script>
 <script src="srs.js"></script>
+<script src="progression.js"></script>
+<script src="cosmetics.js"></script>
+<script src="net-protocol.js"></script>
+<script src="packs.js"></script>
+<script src="packs/bar-ny/pack.js"></script>
 <script src="core.js"></script>
 <script src="world.js"></script>
 <script src="vehicle.js"></script>
@@ -192,5 +201,24 @@
 <script src="ui/results.js"></script>
 <script src="ui/study.js"></script>
 <script src="ui/controls-hint.js"></script>
+<script src="ui/garage2.js"></script>
+<script src="ui/drill.js"></script>
+<script src="ui/profile.js"></script>
+<script src="ui/settings.js"></script>
+<script src="ui/onboarding.js"></script>
+<script src="ui/plan.js"></script>
+<script src="ui/daily.js"></script>
+<script src="ui/sharecard.js"></script>
+<script src="ui/mp-results.js"></script>
+<script src="ui/quickmatch.js"></script>
+<script src="ui/emotes.js"></script>
+<script src="ui/lobby.js"></script>
+<script src="ui/packs.js"></script>
+<script src="ui/avatar.js"></script>
+<script src="ui/hub.js"></script>
+<script src="ui/home.js"></script>
+<script src="ui/tutorial.js"></script>
+<script src="ui/menutour.js"></script>
+<script src="ui/bridge.js"></script>
 </body>
 </html>

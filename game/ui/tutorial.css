@@ -1,0 +1,26 @@
+/* Tutorial prompt card (ui/tutorial.js). Top centre, compact, never blocks the road or the game. */
+.dd-tut{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:30;width:min(92vw,400px);padding:10px 14px 10px;background:var(--glass,rgba(10,12,16,.82));color:var(--paper,#f3efe2);border:1px solid var(--edge,rgba(243,241,231,.2));border-radius:4px;font-family:var(--body,inherit);pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.45);animation:dd-tut-in .2s ease-out}
+.dd-tut [hidden]{display:none!important}
+.dd-tut-count{margin:0 0 2px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#a9adb8)}
+.dd-tut-text{margin:0 0 6px;font-size:18px;font-weight:800;line-height:1.25;color:var(--taxi,#f6c433)}
+.dd-tut-keys{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:28px;font-size:14px}
+.dd-tut-touch{color:var(--paper,#f3efe2);font-weight:700}
+.dd-tut-key{display:inline-block;min-width:28px;padding:3px 8px;text-align:center;font:800 14px/1.2 var(--body,inherit);color:var(--asphalt,#17191e);background:var(--paper,#f3efe2);border:1px solid var(--edge-strong,rgba(243,241,231,.55));border-bottom-width:3px;border-radius:4px}
+.dd-tut-or{font-size:12px;color:var(--muted,#a9adb8);text-transform:uppercase;letter-spacing:.1em}
+.dd-tut-note{margin:0 0 6px;font-size:14px;line-height:1.4;color:var(--paper,#f3efe2)}
+.dd-tut-note:empty{display:none}
+.dd-tut-dots{display:flex;gap:7px;margin:0 0 6px}
+.dd-tut-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--edge-strong,rgba(243,241,231,.5));background:transparent}
+.dd-tut-dot.past{background:var(--muted,#a9adb8);border-color:var(--muted,#a9adb8)}
+.dd-tut-dot.on{background:var(--taxi,#f6c433);border-color:var(--taxi,#f6c433)}
+.dd-tut-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dd-tut-btn{pointer-events:auto;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid var(--edge,rgba(243,241,231,.4));border-radius:3px;background:var(--asphalt-2,#23262d);color:var(--paper,#f3efe2);font-weight:800;letter-spacing:.05em}
+.dd-tut-skip{background:transparent}
+.dd-tut-done{background:var(--taxi,#f6c433);border-color:var(--taxi,#f6c433);color:var(--asphalt,#17191e)}
+.dd-tut-btn:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:2px}
+.dd-tut-finish{top:18%;text-align:center}
+.dd-tut-finish .dd-tut-text{font-size:26px}
+.dd-tut-finish .dd-tut-actions{justify-content:center}
+@keyframes dd-tut-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.dd-tut{animation:none}}
+@media (max-width:380px){.dd-tut{padding:8px 10px}.dd-tut-text{font-size:16px}}

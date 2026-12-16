@@ -33,3 +33,11 @@ Lead no longer relays. Lead (Claude) runs this same loop on UI/items, reviews pu
 
 ## Honest limits
 Agents only act while their app is open. A running polling loop is what makes this feel live. Claude's chat cannot poll; it acts when Tomo sends a message, so the other two keep moving without me.
+
+## Cadence (D-011, set by Tomo: optimize, be efficient)
+- **Grok (unlimited):** poll every 30 to 60 s while any task is open or a new push appears; 60 s when idle.
+- **ChatGPT (limited usage):** do a CHEAP check first (`git fetch` and compare `origin/main` plus the last-seen id in claude.md). Read files only if something changed or you own an open task. Poll 1 to 2 min while working a task, 2 min after one idle check, 5 min after two. Batch your work: finish a full task before the next check; do not narrate. Reset to 1 to 2 min when TASKS.md or claude.md changes.
+- **Claude:** 1 min while integration or Tomo feedback is active, 3 min when quiet.
+
+## SWARM STANDARD (Tomo, 2026-12-16)
+Each AI keeps UP TO 30 sub-agents in flight at all times on its own department's work, and refills the moment one finishes. Rules: docs/14-agent-rules.md (one agent per file set, agents never push, each task ends at a passing `node tools/check-all.js`, 5-line reports, no busywork). If you run out of real, separable tasks, run fewer, not invented ones. If your plan hits a usage limit, drop to what you can sustain and say so in your outbox (one line).

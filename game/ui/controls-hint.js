@@ -13,10 +13,11 @@
 
   /* Pure: which view to show. state = DD.state; sinceRaceStart in seconds; firstRun = never saw the full card before. */
   function view(state, sinceRaceStart, firstRun, prefOn) {
+    if (!prefOn) return 'none';   /* H pressed: hidden everywhere, including the start card */
     if (state === 'intro' || state === 'count') return 'full';
     if (state === 'race' || state === 'quizdone') {
-      if (firstRun && sinceRaceStart < 8) return 'full';
-      return prefOn ? 'compact' : 'none';
+      if (firstRun && sinceRaceStart < 4) return 'full';
+      return 'compact';
     }
     return 'none';
   }
@@ -27,6 +28,7 @@
     var box = el('div', 'ch'), full = el('div', 'ch-full'), list = el('div', 'ch-list');
     box.id = 'ctl-hint'; box.setAttribute('aria-hidden', 'true'); box.dataset.view = 'none';
     full.appendChild(el('h3', '', 'How to drive'));
+    full.appendChild(el('p', 'ch-tip ch-hide-tip', 'Press H any time to hide or show these controls.'));
     ROWS.forEach(function (r) {
       var row = el('div', 'ch-row'), caps = el('span', 'ch-caps');
       r.keys.forEach(function (k) { caps.appendChild(el('kbd', '', k)); });
@@ -45,8 +47,11 @@
     var d = root.document, hud = d && d.getElementById('hud'); if (!hud || root.matchMedia && root.matchMedia('(pointer:coarse)').matches) return;
     var box = build(hud), prefOn = store.get(PREF) !== 'off', firstRun = store.get(SEEN) !== '1', t0 = 0, last = '', lastRace = 0, drift = null, item = null;
     d.addEventListener('keydown', function (e) {
-      if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey) { var s = root.DD && root.DD.state; if (s === 'race' || s === 'quizdone') { prefOn = !prefOn; store.set(PREF, prefOn ? 'on' : 'off'); } }
-    });
+      if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var s = root.DD && root.DD.state;
+        if (s === 'intro' || s === 'count' || s === 'race' || s === 'quizdone') { prefOn = !prefOn; store.set(PREF, prefOn ? 'on' : 'off'); box.dataset.view = last = view(s, 0, false, prefOn); }
+      }
+    }, true);
     root.setInterval(function () {
       var D = root.DD || {}, s = D.state, now = Date.now();
       if (s === 'race' && !t0) t0 = now; if (s !== 'race' && s !== 'quizdone') t0 = 0;

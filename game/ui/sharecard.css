@@ -1,0 +1,12 @@
+/* sharecard.css - results poster overlay. Uses variables from base.css. */
+.sharecard{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow:auto;background:rgba(10,12,16,.94);color:var(--paper)}
+.sharecard[hidden]{display:none}
+.sc-canvas{display:block;width:auto;max-width:100%;max-height:calc(100vh - 150px);aspect-ratio:1080/1350;border:2px solid var(--edge);border-radius:3px;background:var(--asphalt)}
+.sc-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sc-btn{min-height:44px;min-width:44px;padding:8px 18px;border:2px solid var(--edge);border-radius:3px;background:var(--asphalt-2);font-family:var(--display);letter-spacing:.04em}
+.sc-btn[hidden]{display:none}
+.sc-dl{background:var(--taxi);color:var(--asphalt);border-color:var(--taxi)}
+.sc-btn:focus-visible{outline:3px solid var(--taxi);outline-offset:3px}
+.sc-status{min-height:1.4em;margin:0;color:var(--muted);text-align:center}
+@media (max-width:400px){.sharecard{padding:8px}.sc-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.sharecard,.sc-btn{transition:none;animation:none}}

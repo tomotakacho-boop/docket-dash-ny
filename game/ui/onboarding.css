@@ -1,0 +1,19 @@
+/* First-run tour (ui/onboarding.js): a modal card over the menu, not a full-screen takeover of the page layout. */
+.ob-overlay{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(10,12,16,.55)}
+.ob-card{width:min(92vw,400px);max-height:90vh;overflow:auto;padding:18px 18px 16px;background:var(--glass,rgba(10,12,16,.92));color:var(--paper,#f3efe2);border:1px solid var(--edge,rgba(243,241,231,.2));border-radius:4px;font-family:var(--body,inherit);box-shadow:0 12px 40px rgba(0,0,0,.5);animation:ob-in .2s ease-out}
+.ob-count{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#a9adb8)}
+.ob-title{margin:0 0 8px;font-size:20px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--taxi,#f6c433)}
+.ob-body{margin:0 0 14px;font-size:16px;line-height:1.5}
+.ob-dots{display:flex;gap:8px;margin:0 0 14px}
+.ob-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--edge,rgba(243,241,231,.4));background:transparent}
+.ob-dot.on{background:var(--taxi,#f6c433);border-color:var(--taxi,#f6c433)}
+.ob-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ob-btn{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--edge,rgba(243,241,231,.4));border-radius:3px;background:var(--asphalt-2,#23262d);color:var(--paper,#f3efe2);font-weight:800;letter-spacing:.06em}
+.ob-btn:disabled{opacity:.4;cursor:default}
+.ob-next{background:var(--taxi,#f6c433);border-color:var(--taxi,#f6c433);color:var(--asphalt,#17191e)}
+.ob-skip{margin-right:auto;background:transparent}
+.ob-btn:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:2px}
+.ob-next:focus-visible{outline-color:var(--paper,#f3efe2)}
+@keyframes ob-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ob-card{animation:none}}
+@media (max-width:380px){.ob-card{padding:14px}.ob-body{font-size:15px}}

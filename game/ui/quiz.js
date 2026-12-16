@@ -36,7 +36,7 @@
       txt($('quizq'), q.q); var qe = $('quizq'); if (qe) qe.className = q.q.length > 180 ? 'long' : '';
       btns.forEach(function (b, i) {
         b.className = 'ans'; b.disabled = false;
-        if (b.firstElementChild) b.firstElementChild.textContent = 'ABCD'[i];
+        if (b.firstElementChild) b.firstElementChild.textContent = '1234'[i];
         if (b.lastElementChild) b.lastElementChild.textContent = items[i] ? items[i].text : '';
         vis(b, !!items[i]);
       });
@@ -70,13 +70,13 @@
         result = { correct: ok, ms: ms, choice: i, text: items[i].text, correctIndex: okI, quick: ms <= quickMs, id: q.id };
         btns.forEach(function (b, j) {
           b.disabled = true; b.classList.add(j === okI ? 'right' : j === i ? 'wrong' : 'dim');
-          if (b.firstElementChild) b.firstElementChild.textContent = j === okI ? '✓' : j === i ? '✗' : 'ABCD'[j];
+          if (b.firstElementChild) b.firstElementChild.textContent = j === okI ? '✓' : j === i ? '✗' : '1234'[j];
         });
         txt($('quizhead'), ok ? 'Sustained.' : 'Overruled. Read the rule below.');
         txt($('quizwhy'), q.why || '');
         var xi = q.d.indexOf(items[i].text), xe = $('quizx'), show = !ok && !!q.x && xi >= 0;
         vis(xe, show); if (show) txt(xe, 'Your answer: ' + q.x[xi]);
-        var a = $('quizsrc'); if (a) { a.textContent = q.src || ''; if (q.url) a.href = q.url; }
+        var a = $('quizsrc'); if (a) { a.textContent = q.src || ''; if (q.url && /^https:\/\//i.test(q.url)) a.href = q.url; else a.removeAttribute('href'); }
         card.className = 'card ' + (ok ? 'good' : 'bad');
         vis($('quizbonus'), false); vis(bar, false); vis($('quizout'), true);
         txt(go, 'Back to the race'); if (go && go.focus) go.focus();
@@ -93,7 +93,7 @@
         on(win, 'keydown', function (e) {
           var k = String(e.key || '').toLowerCase();
           if (!done) {
-            var i = '1234'.indexOf(k) >= 0 && k.length === 1 ? '1234'.indexOf(k) : (k.length === 1 ? 'abcd'.indexOf(k) : -1);
+            var i = k.length === 1 ? '1234'.indexOf(k) : -1;
             if (i >= 0) { if (e.preventDefault) e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); answer(i); }
           } else if (k === 'enter' || k === ' ') {
             if (e.preventDefault) e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); finish();

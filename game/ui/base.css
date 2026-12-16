@@ -9,7 +9,7 @@
   --paper:#f3efe2;
   --muted:#a9adb8;
   --glass:rgba(10,12,16,.82);
-  --edge:rgba(243,241,231,.2);
+  --edge:rgba(243,241,231,.2); --edge-strong:rgba(243,241,231,.55);
   --mt-1:#e8ecef;        /* drift sparks: white → cyan → orange → purple */
   --mt-2:#39e5ff;
   --mt-3:#ff8a3d;

@@ -11,3 +11,40 @@
 .ans b{color:#ffd45a}
 /* screen-reader-only text */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- pass 2 (docs/9 M11, M12, L16, L17, L18, L22): CSS-only items ---- */
+/* M11: 44px targets */
+#quit,#snd,#quizexit{min-height:44px;min-width:44px;padding:10px 14px}
+#touch button{min-width:64px;min-height:64px}
+/* M12 */
+@media (prefers-reduced-motion:reduce){.ans:hover:not(:disabled){transform:none}#quizbar{display:none!important}}
+/* L16 (conditional, harmless when quiz-explain is not wired) */
+.ddx-bad .ddx-head{color:#b23a17}
+/* L17 */
+#intro small{color:var(--paper);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#intro div{background:rgba(23,25,30,.78);padding:12px 18px;border-radius:3px}
+/* L18: 12px floor */
+.pill,.hud-legend,.speedo,.chip,.dd-topic,.dd-ring small,.ddx-label{font-size:max(12px,.75rem)}
+/* L22: unchosen answers stay readable */
+.ans.dim{opacity:1;filter:grayscale(.6) brightness(.85);background:#3d5a4d}
+
+/* ---- settings.js body classes: make them reach menu cards, HUD and quiz ---- */
+body.reduce-motion #quizbar{display:none!important}
+body.reduce-motion :is(.ans,.btn,button,#menu .track,.drv,.cc,.garage-card):is(:hover,:active){transform:none!important}
+body.reduce-motion :is(.dd-ring .val){transition:none!important}
+body.hi-contrast #menu :is(.track,.drv,.cc,.btn,.mast,.keys,.note){background:#000;border:2px solid #fff;color:#fff}
+body.hi-contrast #menu .on,body.hi-contrast #menu [aria-pressed=true]{background:#fff;color:#000}
+body.hi-contrast #hud :is(#quit,#snd,.pill){background:#000;color:#fff;border:2px solid #fff}
+body.hi-contrast .ans{background:#000;color:#fff}
+body.hi-contrast .ans.right{background:#005a2b;color:#fff}
+body.hi-contrast .ans.wrong{background:#8a1500;color:#fff}
+body.hi-contrast .ans b{color:#ffe36b}
+body.hi-contrast .ans.dim{filter:none;background:#222}
+body.hi-contrast .dd-card{border-color:#fff}
+body.hi-contrast .dd-topic{background:#fff;color:#000}
+body.cb-on .dd-card[data-state="miss"] .dd-topic::before{content:"\2717 "}
+body.cb-on .dd-card[data-state="ok"] .dd-topic::before{content:"\2713 "}
+body.cb-on .dd-card[data-state="rec"] .dd-topic::before{content:"\21BB "}
+
+/* contrast: interactive control borders need 3:1 against the dark panels (WCAG 1.4.11) */
+.hub-btn,.hub-x,.em-btn,.g2 button,.dr-btn,.pf-btn{border-color:var(--edge-strong,rgba(243,241,231,.55))}

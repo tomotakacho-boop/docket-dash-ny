@@ -3,7 +3,7 @@
 #ctl-hint[data-view=none]{display:none}
 #ctl-hint .ch-full{display:none}
 #ctl-hint .ch-list{display:none}
-#ctl-hint[data-view=full] .ch-full{display:block;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(92vw,560px);padding:16px 18px;background:var(--glass);border:1px solid var(--edge);border-radius:4px;animation:ch-in .25s ease-out}
+#ctl-hint[data-view=full] .ch-full{display:block;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(92vw,420px);max-height:34vh;overflow:hidden;padding:12px 14px;background:var(--glass);border:1px solid var(--edge);border-radius:4px;animation:ch-in .25s ease-out}
 #ctl-hint[data-view=compact] .ch-list{display:grid;position:fixed;left:14px;top:60px;gap:5px;padding:8px 10px;background:var(--glass);border:1px solid var(--edge);border-radius:3px}
 #ctl-hint h3{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--taxi)}
 #ctl-hint .ch-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;padding:5px 0;font-size:14px}

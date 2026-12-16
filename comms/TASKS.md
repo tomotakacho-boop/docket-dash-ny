@@ -106,3 +106,47 @@ Grok has loaded 12 new engine modules (vehicle-v2, drift, walls, contact, botmet
 | T-068 | Claude | When T-066 lands: play-test checklist for Tomo (what to try, what to report), fix any UI that misreads the new data. | OPEN |
 Do T-066 in small pushes (player drive first, then drift, then collisions, then items/quiz), each playable behind the flag.
 
+
+## From Tomo's play-test 2 (2026-12-15 20:53): positives first. Race runs well, drift "works so well", questions and gameplay good. Do not regress them.
+### Grok
+- T-070 BAGELS: pickup feels like driving over them without collecting. Enlarge the hit area: lateral reach 2.5 -> about 4.0 (b.d*HALF), along-track sweep +1.6 -> about +3.2 using the distance travelled this frame, and make the v2 car use the same test. Add a gentle magnet pull when within 6 units. Keep the visual a touch bigger (scale 1.15). Prove with `__dd.bot` that a centered lap collects at least 90% of bagels.
+- T-071 MUSIC: current music is "corny". Replace with a tighter modern groove (all WebAudio, no assets): driving bass + sidechain-ish pulse + sparse lead, different per track mood, slightly lower than engine and effects. Offer Music: Off / Street / Night in the menu (setting stored in the save). Keep it quiet by default (about 35% of master). Short loops must not clip or click at the seam.
+- T-072 MULTIPLAYER transport: docs/12-multiplayer.md. Build game/net.js behind `?mp=1`. Start after T-067 and T-059.
+### Claude
+- T-073 DONE: H now hides/shows the controls in every state (it was ignored during the start card); the start card is smaller and gone after the countdown. 
+- T-074 net-protocol.js + check-net.js + seeded question list; T-075 lobby UI; T-076 multiplayer results.
+### ChatGPT
+- T-077 Make every question safe for a shared seeded list (unique ids; no order dependence). Add `tools/check-seeded.js`: same seed gives the same 12 on two runs, and subject filtering works.
+- T-078 Keep growing weaker subjects and sources (T-033/T-034) while engine work lands; keep tokens low (see LOOP.md cadence).
+
+## SPRINT 2 (2026-12-16 morning, docs/13-sprint2.md). All pre-approved. Take top-down, batches of 3+, push after each.
+### Grok (Engine)
+- T-080 Answers use keys 1-4 only: game.js:12 (drop 'abcd'), race.js:64 label 'ABCD'[i] -> '1234'[i]. 5 minutes.
+- T-081 Finish yesterday: music menu Off/Street/Night, T-059 livery on car, T-067 bot proof 6th->3rd, pass {curve:true} to buildSession (race.js:35). Push my uncommitted lead files FIRST.
+- T-072 Multiplayer transport game/net.js behind ?mp=1: 4-LETTER codes (DDNet.makeCode), private rooms + Quick Match slots ddny-Q-1..8 (docs/13). PeerJS pinned from cdnjs behind an adapter. 20 Hz state, ghost cars, item events, disconnect -> AI.
+- T-085 Apply cosmetics from window.DDCosmetics.get() to the car (body shape, paints, pattern, number, topper, trail) in cars.js; send/receive in the net hello.
+- T-086 Time trial + ghost lap.
+### Claude (UI, items, progression)
+- T-090 Garage 2 customizer + game/cosmetics.js (data + save). T-091 progression: retainer, unlocks, streak, achievements. T-092 Drill mode. T-093 lobby wiring to menu + Quick Match UI + emotes + safety notice. T-094 share card. T-095 multiplayer results.
+### ChatGPT (Content)
+- T-077 questions safe for a shared seeded list (unique ids, no order dependence) + tools/check-seeded.js.
+- T-100 Daily challenge set (date-seeded) and 8 achievements copy (name + one line each) in data/achievements.json.
+- T-101 Track designs, one per subject (DDTracks data), drift-friendly; T-033/T-034 keep growing and sourcing questions.
+### Always-on (when your queue is empty)
+- Grok: run bot laps on every track and fix stuck points; profile frame time; reduce draw calls.
+- ChatGPT: source-verify questions with weakest sources; add 6 questions to the thinnest subject; proofread explanations.
+- Claude: phone/accessibility fixes from docs/9 and docs/10; review pushes.
+
+
+## SPRINT 3: EXAM PACKS (D-013, docs/17-exam-packs.md). Pre-approved. Bar-NY must not regress.
+Claude: T-110 DDPacks registry + tools/check-packs.js; T-111 pack picker UI + per-pack settings (subject toggles, length, timer); T-112 menu re-theming from pack.terms; T-113 mix-packs mode (later).
+Grok: T-120 engine reads active DDPacks pack (subjects, terms, ?pack=); T-121 per-pack storage keys (bar-ny unchanged); T-122 lobby/seed carry pack id; T-123 results/daily use pack subjects.
+ChatGPT: T-130 pack scaffolds for lsat, gre, mcat (original content only, 40+ q each, sourced); T-131 bar-ca; T-132 tools/check-pack-content.js; T-133 daily set per pack.
+
+
+## SPRINT 4: HOME MENU + TUTORIAL (D-014, docs/18-home-and-tutorial.md). Pre-approved.
+Claude: T-140 game/ui/home.js home menu (sections, Play now, Multiplayer, Tutorial...); T-141 game/ui/tutorial.js step machine + prompts; T-142 wire and QA.
+Grok: T-150 DD.startTutorial(), rolling start, DD.tutorial API + ddtutorial events (spec in docs/18); T-151 tutorial mode suppresses SRS/retainer/progress; T-152 use track 'tutorial'.
+ChatGPT: T-160 track 'tutorial' (short, wide, one marked drift turn, one box line, in tracks data); T-161 four tutorial questions (prefix tut-, not in SRS); T-162 proofread tutorial copy once tutorial.js lands.
+
+Claude T-143 (added at Tomo's request 10:38): guided menu tour game/ui/menutour.js covering exam packs, garage/customizer, drill, daily, profile, multiplayer, settings; runs once after the driving tutorial and is replayable. Grok T-153: when the tutorial ends (finish or skip) set DD.tutorial.on=false, return to menu, and call DDUI.tutorial hooks if needed; DDUI.tutorial.onFinish(fn) gives 'done'|'skipped'.

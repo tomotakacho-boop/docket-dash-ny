@@ -1,0 +1,19 @@
+/* Menu tour (ui/menutour.js): spotlight over a menu button plus a caption card. Same look as the first-run tour. */
+.mt-overlay{position:fixed;inset:0;z-index:45}
+.mt-spot{position:fixed;display:none;border:2px solid var(--taxi,#f6c433);border-radius:6px;box-shadow:0 0 0 9999px rgba(10,12,16,.72);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
+.mt-card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,380px);max-height:60vh;overflow:auto;box-sizing:border-box;padding:16px;background:var(--glass,rgba(10,12,16,.95));color:var(--paper,#f3efe2);border:1px solid var(--edge,rgba(243,241,231,.3));border-radius:4px;font-family:var(--body,inherit);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.mt-count{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#a9adb8)}
+.mt-title{margin:0 0 6px;font-size:19px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--taxi,#f6c433)}
+.mt-body{margin:0 0 12px;font-size:16px;line-height:1.45}
+.mt-dots{display:flex;gap:8px;margin:0 0 12px}
+.mt-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--edge,rgba(243,241,231,.4))}
+.mt-dot.on{background:var(--taxi,#f6c433);border-color:var(--taxi,#f6c433)}
+.mt-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mt-btn{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--edge,rgba(243,241,231,.4));border-radius:3px;background:var(--asphalt-2,#23262d);color:var(--paper,#f3efe2);font-weight:800;letter-spacing:.06em}
+.mt-btn:disabled{opacity:.4}
+.mt-next{background:var(--taxi,#f6c433);border-color:var(--taxi,#f6c433);color:var(--asphalt,#17191e)}
+.mt-skip{margin-right:auto;background:transparent}
+.mt-btn:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:2px}
+.mt-next:focus-visible{outline-color:var(--paper,#f3efe2)}
+@media (max-width:600px){.mt-card{left:8px;right:8px;bottom:8px;width:auto;transform:none}}
+@media (prefers-reduced-motion:reduce){.mt-spot{transition:none}}

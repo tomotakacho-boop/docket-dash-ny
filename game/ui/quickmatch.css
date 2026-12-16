@@ -1,0 +1,20 @@
+/* Quick Match UI (owner: Claude). Tokens from base.css; fallbacks keep it readable if loaded alone. */
+.qm{max-width:520px;margin:0 auto;padding:16px;background:var(--glass,rgba(10,12,16,.82));border:1px solid var(--edge,rgba(243,241,231,.2));border-radius:4px;color:var(--paper,#f3efe2);font-family:var(--body,Arial,sans-serif)}
+.qm.hidden,.qm .hidden,.qm [hidden]{display:none!important}
+.qm-title{font-family:var(--display,Impact,sans-serif);font-weight:400;font-size:22px;margin:0 0 12px;letter-spacing:.03em;color:var(--taxi,#f6c433)}
+.qm-title:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:3px}
+.qm-view{display:flex;flex-direction:column;gap:12px}
+.qm-lead{margin:0;font-size:16px;font-weight:700}
+.qm-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.35}
+.qm-row{display:flex;gap:10px;flex-wrap:wrap}
+.qm-btn{appearance:none;font:inherit;font-weight:800;min-height:44px;min-width:44px;padding:8px 18px;border:3px solid var(--asphalt,#17191e);border-radius:4px;background:var(--taxi,#f6c433);color:var(--asphalt,#17191e);cursor:pointer}
+.qm-btn:focus-visible{outline:3px solid var(--paper,#f3efe2);outline-offset:3px;box-shadow:0 0 0 6px var(--asphalt,#17191e)}
+.qm-btn.qm-alt{background:var(--sign,#0a6a45);color:var(--paper,#f3efe2);border-color:var(--sign-edge,#f3f1e7)}
+.qm-btn.qm-leave{margin-top:12px;background:var(--asphalt-2,#23262d);color:var(--paper,#f3efe2);border-color:var(--flag,#e2532d)}
+.qm-searching{margin:0;font-size:20px;font-weight:800}
+.qm-count{margin:0;font-size:16px;color:var(--muted,#a9adb8);font-variant-numeric:tabular-nums}
+.qm-status{margin:12px 0 0;padding:8px 12px;border-left:4px solid var(--taxi,#f6c433);background:var(--asphalt-2,#23262d);font-weight:700}
+.qm-status.empty{display:none}
+.qm-status.err{background:#a63312;border-left-color:var(--paper,#f3efe2);color:#fff}
+@media (prefers-reduced-motion:no-preference){.qm-searching{animation:qm-pulse 1.6s ease-in-out infinite}}
+@keyframes qm-pulse{50%{opacity:.6}}

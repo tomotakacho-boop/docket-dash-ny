@@ -1,0 +1,12 @@
+/* Daily Challenge card (ui/daily.js). Additive; scoped to .dl-card. */
+.dl-card{margin:14px 0;padding:14px 16px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:rgba(10,12,20,.55);max-width:100%;box-sizing:border-box}
+.dl-card .dl-title{margin:0 0 4px;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}
+.dl-card p{margin:2px 0;font-size:.9rem}
+.dl-card .dl-date{font-weight:600}
+.dl-card .dl-sub,.dl-card .dl-count,.dl-card .dl-note{opacity:.75;font-size:.82rem}
+.dl-card .dl-status{margin-top:8px;font-weight:600}
+.dl-card .dl-streak{color:#f0b429}
+.dl-card .dl-start{display:block;width:100%;min-height:44px;margin:10px 0 6px;padding:8px 16px;border:0;border-radius:10px;background:#f0b429;color:#111;font:inherit;font-weight:700;cursor:pointer}
+.dl-card .dl-start:disabled{opacity:.5;cursor:not-allowed}
+.dl-card .dl-start:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dl-card *{transition:none!important;animation:none!important}}

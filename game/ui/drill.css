@@ -1,0 +1,46 @@
+/* Drill mode (ui/drill.js). Scoped to .dd-drill. */
+.dd-drill{max-width:520px;margin:0 auto;padding:12px;box-sizing:border-box;color:inherit}
+.dd-drill *{box-sizing:border-box}
+.dd-drill .dr-card{padding:14px 16px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:rgba(10,12,20,.78)}
+.dd-drill .dr-title{margin:0 0 4px;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}
+.dd-drill .dr-sub{margin:0 0 10px;opacity:.8;font-size:.9rem}
+.dd-drill .dr-h3{margin:12px 0 6px;font-size:.95rem}
+.dd-drill .dr-set{border:0;margin:0 0 10px;padding:0;display:grid;gap:2px}
+.dd-drill .dr-set legend{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75;padding:0;margin-bottom:2px}
+.dd-drill .dr-row{display:flex;flex-wrap:wrap;gap:2px 8px}
+.dd-drill .dr-row legend{width:100%}
+.dd-drill .dr-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;cursor:pointer}
+.dd-drill .dr-opt input{width:22px;height:22px;margin:0;accent-color:#f0b429}
+.dd-drill .dr-msg{min-height:1.2em;margin:4px 0;color:#ff8a8e;font-size:.9rem}
+.dd-drill .dr-btn{min-height:44px;min-width:44px;padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;font:inherit;cursor:pointer}
+.dd-drill .dr-primary{background:#f0b429;border-color:#f0b429;color:#161616;font-weight:700}
+.dd-drill .dr-top{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;opacity:.85;margin-bottom:8px}
+.dd-drill .dr-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:10px}
+.dd-drill .dr-bar i{display:block;height:100%;background:#f0b429;transform-origin:left;transform:scaleX(1)}
+.dd-drill .dr-stem{margin:0 0 12px;font-size:1.05rem;line-height:1.4}
+.dd-drill .dr-stem.long{font-size:.95rem}
+.dd-drill .dr-opts{display:grid;gap:8px}
+.dd-drill .dr-ans{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:10px 12px;text-align:left;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
+.dd-drill .dr-ans b{flex:0 0 26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:rgba(255,255,255,.16)}
+.dd-drill .dr-ans.right{border-color:#3ecf8e;background:rgba(62,207,142,.16)}
+.dd-drill .dr-ans.wrong{border-color:#e5484d;background:rgba(229,72,77,.16)}
+.dd-drill .dr-ans.dim{opacity:.55}
+.dd-drill .dr-ans:disabled{cursor:default;color:inherit}
+.dd-drill .dr-fb{margin-top:12px}
+.dd-drill .dr-fb:empty{display:none}
+.dd-drill .dr-fb p{margin:0 0 8px}
+.dd-drill .dr-head{font-weight:700}
+.dd-drill .dr-fb.good .dr-head{color:#3ecf8e}
+.dd-drill .dr-fb.bad .dr-head{color:#ff8a8e}
+.dd-drill .dr-why{line-height:1.4}
+.dd-drill .dr-x{font-style:italic;opacity:.9}
+.dd-drill .dr-src{font-size:.8rem;opacity:.7}
+.dd-drill .dr-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.dd-drill .dr-hint{font-size:.78rem;opacity:.65}
+.dd-drill .dr-score{margin:4px 0;font-size:1.2rem;font-weight:700}
+.dd-drill .dr-missed{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.dd-drill .dr-missed li{padding:8px 10px;border-left:3px solid #e5484d;background:rgba(255,255,255,.05);border-radius:6px;font-size:.88rem}
+.dd-drill .dr-missed li strong{display:block;margin-bottom:3px}
+.dd-drill button:focus-visible,.dd-drill input:focus-visible{outline:2px solid #f0b429;outline-offset:2px}
+@media (max-width:380px){.dd-drill{padding:8px}.dd-drill .dr-card{padding:12px}}
+@media (prefers-reduced-motion:reduce){.dd-drill *{transition:none!important;animation:none!important}}

@@ -1,0 +1,30 @@
+/* Settings panel and the body-class hooks set by settings.js. Colors come from base.css variables. */
+.settings{display:grid;gap:14px;max-width:420px;width:100%;padding:16px;background:var(--glass);border:1px solid var(--edge);border-radius:3px;color:var(--paper)}
+.st-title{margin:0;font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.st-field{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px}
+.st-label{flex:1 1 100%;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.st-hint{flex:1 1 100%;color:var(--muted);font-size:13px}
+.st-seg{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}
+.st-btn{flex:1 1 0;min-width:72px;min-height:44px;padding:8px 10px;background:var(--asphalt-2);border:2px solid var(--edge);border-radius:3px;font-weight:700}
+.st-btn.on,.st-btn[aria-pressed=true]{background:var(--taxi);border-color:var(--taxi);color:var(--asphalt)}
+.st-toggle{cursor:pointer;flex-wrap:wrap}
+.st-toggle .st-label{flex:1 1 0;order:2}
+.st-check{order:1;width:28px;height:28px;margin:0 8px 0 0;accent-color:var(--taxi)}
+.st-range{flex:1 1 0;min-width:0;min-height:44px;accent-color:var(--taxi)}
+.st-val{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.st-btn:focus-visible,.st-range:focus-visible,.st-check:focus-visible{outline:3px solid var(--taxi);outline-offset:2px}
+@media (max-width:380px){.settings{padding:12px}.st-btn{min-width:60px}}
+
+/* reduced motion (the switch in settings; the OS preference is handled by each file's own media query) */
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important}
+
+/* high contrast: stronger borders and text */
+body.hi-contrast{--edge:rgba(255,255,255,.85);--muted:#e6e8ee;--paper:#fff}
+body.hi-contrast :is(button,input,select,.ans,.card,.settings){border-width:2px;border-color:#fff}
+body.hi-contrast :is(.ans,.card,.settings,#hud,p,li,label,span){color:#fff}
+body.hi-contrast .card,body.hi-contrast .card :is(p,li,span,label){color:#000}
+body.hi-contrast :focus-visible{outline:4px solid #fff;box-shadow:0 0 0 7px #000}
+
+/* colorblind: no recoloring. cb-on is a hook for shape/icon cues; right/wrong answers get a text mark. */
+body.cb-on .ans.right::after{content:" \2713";font-weight:800}
+body.cb-on .ans.wrong::after{content:" \2717";font-weight:800}

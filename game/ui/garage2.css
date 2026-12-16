@@ -1,0 +1,38 @@
+/* Garage 2 / Customize (owner: Claude). Tokens from base.css; fallbacks keep it readable alone. */
+.g2{max-width:640px;margin:0 auto;padding:16px;background:var(--glass,rgba(10,12,16,.82));border:1px solid var(--edge,rgba(243,241,231,.2));border-radius:4px;color:var(--paper,#f3efe2);font-family:var(--body,Arial,sans-serif);display:flex;flex-direction:column;gap:12px}
+.g2-title{font-family:var(--display,Impact,sans-serif);font-weight:400;font-size:22px;margin:0;letter-spacing:.03em;color:var(--taxi,#f6c433)}
+.g2-top{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.g2-preview{min-height:140px;border:2px solid #4a4f5b;border-radius:4px;background:rgba(23,25,30,.4);display:grid;place-items:center;padding:8px}
+.g2-swatch{width:160px;height:70px;border-radius:16px 16px 8px 8px;border:6px solid;display:grid;place-items:center}
+.g2-swnum{font-family:var(--display,Impact,sans-serif);font-size:28px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.g2-caption{margin:0;font-weight:800;overflow-wrap:anywhere}
+.g2-balance{margin:0;font-weight:800;color:var(--taxi,#f6c433)}
+.g2-soon{margin:0;color:var(--paper,#f3efe2)}
+.g2-actions{display:flex;flex-wrap:wrap;gap:10px}
+.g2-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.g2-tab{appearance:none;font:inherit;font-weight:800;min-height:44px;min-width:44px;padding:6px 12px;color:var(--paper,#f3efe2);background:var(--asphalt-2,#23262d);border:3px solid #6a6f7b;border-radius:4px;cursor:pointer}
+.g2-tab.on,.g2-tab[aria-selected="true"]{background:var(--taxi,#f6c433);color:var(--asphalt,#17191e);border-color:var(--taxi,#f6c433)}
+.g2-tab:focus-visible,.g2-btn:focus-visible,.g2-item:focus-visible,.g2-input:focus-visible{outline:3px solid var(--paper,#f3efe2);outline-offset:3px;box-shadow:0 0 0 6px var(--asphalt,#17191e)}
+.g2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.g2-item{appearance:none;font:inherit;color:var(--paper,#f3efe2);text-align:left;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;background:var(--sign,#0a6a45);border:3px solid transparent;border-radius:4px;cursor:pointer;transition:transform .12s,filter .12s}
+.g2-item:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.g2-item.on,.g2-item[aria-checked="true"]{border-color:var(--taxi,#f6c433);box-shadow:0 0 0 2px var(--asphalt,#17191e)}
+.g2-item.locked{background:var(--asphalt-2,#23262d);border-color:#6a6f7b;border-style:dashed}
+.g2-dot{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid var(--paper,#f3efe2);box-shadow:0 0 0 2px var(--asphalt,#17191e)}
+.g2-iname{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+.g2-lock{flex:none;font-size:12px;font-weight:800;color:var(--taxi,#f6c433);white-space:nowrap}
+.g2-btn{appearance:none;font:inherit;font-weight:800;min-height:44px;min-width:44px;padding:8px 18px;border:3px solid var(--asphalt,#17191e);border-radius:4px;background:var(--taxi,#f6c433);color:var(--asphalt,#17191e);cursor:pointer}
+.g2-btn.g2-alt{background:var(--sign,#0a6a45);color:var(--paper,#f3efe2);border-color:var(--sign-edge,#f3f1e7)}
+.g2-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g2-label{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#a9adb8);margin-bottom:6px}
+.g2-input{font:inherit;font-size:18px;min-height:44px;padding:8px 12px;color:var(--paper,#f3efe2);background:var(--asphalt-2,#23262d);border:2px solid #6a6f7b;border-radius:4px;width:100%;max-width:320px}
+.g2-numin{width:88px;text-align:center;font-weight:800}
+.g2-step{font-size:22px;padding:4px 14px}
+.g2-confirm{padding:12px;background:var(--asphalt-2,#23262d);border:2px solid var(--taxi,#f6c433);border-radius:4px}
+.g2-confirm[hidden]{display:none}
+.g2-q{margin:0 0 4px;font-weight:800}
+.g2-qname{margin:0 0 10px;color:var(--muted,#a9adb8)}
+.g2-status{margin:0;padding:8px 12px;border-left:4px solid var(--taxi,#f6c433);background:var(--asphalt-2,#23262d);font-weight:700}
+.g2-status.empty{display:none}
+@media (prefers-reduced-motion:reduce){.g2-item{transition:none}.g2-item:hover{transform:none}}
+@media (max-width:480px){.g2{padding:12px}.g2-grid{grid-template-columns:1fr 1fr}.g2-btn{flex:1 1 120px}.g2-step{flex:none}}

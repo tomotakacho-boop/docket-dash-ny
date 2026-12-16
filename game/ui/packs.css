@@ -1,0 +1,37 @@
+/* Exam pack picker (ui/packs.js). Scoped to .dd-packs. */
+.dd-packs{max-width:560px;margin:0 auto;padding:12px;color:inherit}
+.dd-packs *{box-sizing:border-box}
+.dd-packs .pk-wrap{padding:14px 16px;border:1px solid var(--edge,rgba(243,241,231,.2));border-radius:12px;background:var(--glass,rgba(10,12,16,.82))}
+.dd-packs .pk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dd-packs .pk-title{margin:0 0 6px;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}
+.dd-packs .pk-disc{margin:0 0 12px;font-size:.82rem;color:var(--muted,#a9adb8)}
+.dd-packs .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dd-packs .pk-card{position:relative;display:flex;width:100%;min-height:44px;height:100%;padding:0;text-align:left;overflow:hidden;border-radius:10px;border:1px solid var(--edge,rgba(243,241,231,.25));background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer}
+.dd-packs .pk-card.active{border-color:var(--pk-accent,var(--taxi,#f6c433));box-shadow:0 0 0 2px var(--pk-accent,var(--taxi,#f6c433)) inset}
+.dd-packs .pk-card.soon{opacity:.5;filter:grayscale(.7);cursor:not-allowed}
+.dd-packs .pk-stripe{flex:0 0 8px}
+.dd-packs .pk-body{display:grid;gap:4px;padding:10px 12px;min-width:0}
+.dd-packs .pk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.dd-packs .pk-name{font-weight:700}
+.dd-packs .pk-badge{flex:none;padding:1px 8px;border-radius:99px;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor}
+.dd-packs .pk-badge.ready{color:#3ecf8e}
+.dd-packs .pk-badge.beta{color:var(--taxi,#f6c433)}
+.dd-packs .pk-badge.soon{color:var(--muted,#a9adb8)}
+.dd-packs .pk-blurb{font-size:.85rem;opacity:.85}
+.dd-packs .pk-meta{font-size:.75rem;opacity:.7}
+.dd-packs .pk-panel{margin-top:14px;padding-top:6px;border-top:1px solid var(--edge,rgba(243,241,231,.2))}
+.dd-packs .pk-h3{margin:8px 0;font-size:.95rem}
+.dd-packs .pk-set{border:0;margin:0 0 10px;padding:0;display:grid;gap:2px}
+.dd-packs .pk-set legend{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75;padding:0;margin-bottom:2px}
+.dd-packs .pk-row{display:flex;flex-wrap:wrap;gap:2px 8px}
+.dd-packs .pk-row legend{width:100%}
+.dd-packs .pk-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;cursor:pointer}
+.dd-packs .pk-opt input{width:22px;height:22px;margin:0;accent-color:var(--taxi,#f6c433)}
+.dd-packs .pk-date{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-height:44px}
+.dd-packs .pk-input{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--edge-strong,rgba(243,241,231,.55));background:rgba(255,255,255,.08);color:inherit;font:inherit}
+.dd-packs .pk-msg{min-height:1.2em;margin:4px 0;color:#ff8a8e;font-size:.9rem}
+.dd-packs .pk-btn{min-height:44px;min-width:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--edge-strong,rgba(243,241,231,.55));background:rgba(255,255,255,.08);color:inherit;font:inherit;cursor:pointer}
+.dd-packs button:focus-visible,.dd-packs input:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.dd-packs .pk-card{transition:box-shadow .15s,border-color .15s}}
+@media (prefers-reduced-motion:reduce){.dd-packs *{transition:none!important;animation:none!important}}
+@media (max-width:400px){.dd-packs{padding:8px}.dd-packs .pk-grid{grid-template-columns:1fr}}

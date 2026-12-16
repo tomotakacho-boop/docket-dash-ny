@@ -11,7 +11,7 @@
   function keyIndex(key) {
     if (typeof key !== 'string' || key.length !== 1) return -1;
     var k = key.toLowerCase(), i = '1234'.indexOf(k);
-    return i >= 0 ? i : 'abcd'.indexOf(k);
+    return i;
   }
 
   function $(s) { return doc ? doc.querySelector(s) : null; }

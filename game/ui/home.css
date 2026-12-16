@@ -1,0 +1,39 @@
+/* home.css - main-menu home layer. Load after menu-polish.css and hub.css. Class switches live on #menu (dh-home / dh-setup). */
+#menu .dh-home-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 16px}
+#menu .dh-group{display:flex;flex-direction:column;gap:8px}
+#menu .dh-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;position:relative;width:100%;min-height:64px;padding:12px 18px;text-align:left;font:inherit;color:var(--paper);background:var(--mp-panel,rgba(18,20,25,.78));border:1px solid var(--mp-line-2,rgba(243,239,226,.28));border-radius:3px;cursor:pointer}
+#menu .dh-btn:hover{border-color:var(--paper);background:var(--mp-panel-2,rgba(30,33,41,.86))}
+#menu .dh-label{font-family:var(--display);font-size:22px;letter-spacing:.03em;line-height:1.1}
+#menu .dh-sub{font-size:13px;color:var(--muted)}
+#menu .dh-primary{background:var(--taxi);color:var(--asphalt);border-color:var(--taxi);min-height:72px}
+#menu .dh-primary:hover{background:var(--taxi);filter:brightness(1.08)}
+#menu .dh-primary .dh-sub{color:rgba(23,25,30,.78)}
+#menu .dh-first{border-color:var(--taxi);box-shadow:0 0 0 2px var(--taxi)}
+#menu .dh-badge{position:absolute;top:8px;right:10px;padding:2px 8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--taxi);color:var(--asphalt);border-radius:2px}
+#menu .dh-choices{display:flex;flex-wrap:wrap;gap:8px}
+#menu .dh-choices[hidden]{display:none}
+#menu .dh-choice,#menu .dh-back{min-height:44px;min-width:44px;padding:8px 16px;font:inherit;font-weight:700;color:var(--paper);background:var(--mp-panel,rgba(18,20,25,.78));border:1px solid var(--mp-line-2,rgba(243,239,226,.28));border-radius:2px;cursor:pointer}
+#menu .dh-choice{flex:1 1 140px}
+#menu .dh-choice:hover,#menu .dh-back:hover{border-color:var(--paper)}
+#menu .dh-back{margin:0 0 14px}
+#menu .dh-btn:focus-visible,#menu .dh-choice:focus-visible,#menu .dh-back:focus-visible,#menu .dh-sum:focus-visible{outline:3px solid var(--taxi);outline-offset:2px}
+#menu .dh-status{min-height:0;margin:0 0 10px;font-size:13px;color:var(--muted)}
+#menu .dh-status:empty{display:none}
+#menu .dh-disc{margin:0 0 10px;border:1px solid var(--mp-line,rgba(243,239,226,.14));border-radius:3px;background:var(--mp-panel,rgba(18,20,25,.78))}
+#menu .dh-sum{display:flex;align-items:center;min-height:44px;padding:8px 16px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+#menu .dh-disc-body{padding:4px 16px 16px}
+
+/* mode switches */
+#menu.dh-home .ccrow,#menu.dh-home #pick,#menu.dh-home .scene,#menu.dh-home #tracks,#menu.dh-home #hub,#menu.dh-home .dh-back{display:none}
+#menu.dh-setup .dh-home-nav,#menu.dh-setup .dh-status,#menu.dh-setup .dh-info,#menu.dh-setup #daily,#menu.dh-setup #study,#menu.dh-setup #plan,#menu.dh-setup #dailych,#menu.dh-setup #hub{display:none}
+
+/* compact daily tile on the home screen */
+#menu.dh-home #daily{padding:12px 14px 12px 18px;margin:0 0 12px;gap:8px 16px}
+#menu.dh-home #daily h2{font-size:18px;margin:0 0 2px}
+#menu.dh-home #daily p{font-size:13px;margin:0}
+#menu.dh-home #daily .actions .btn:not(.alt){font-size:15px;padding:10px 20px}
+
+@media (max-width:480px){#menu .dh-home-nav{grid-template-columns:1fr}#menu .dh-label{font-size:20px}}
+@media (prefers-reduced-motion:no-preference){#menu .dh-btn{transition:background-color .12s,border-color .12s,transform .12s}#menu .dh-btn:hover{transform:translateY(-1px)}#menu .dh-first{animation:dh-pulse 2.4s ease-in-out infinite}}
+@keyframes dh-pulse{50%{box-shadow:0 0 0 5px rgba(246,196,51,.35)}}
+@media (prefers-reduced-motion:reduce){#menu .dh-btn,#menu .dh-first{transition:none;animation:none}}

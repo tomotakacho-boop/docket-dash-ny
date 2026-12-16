@@ -50,4 +50,4 @@ Add one complete object to `APP` (see an existing `cpa-*` entry): `{id, t, topic
 - Rules change. The 2028 NextGen exam, annual statute amendments and court decisions can make a question stale. Check dates.
 
 ## Regenerating the exports
-Run from game/: `node -e "global.window={};require('vm').runInThisContext(require('fs').readFileSync('questions.js','utf8'));require('fs').writeFileSync('../data/question-bank.json',JSON.stringify(window.BAR_DATA,null,1))"`.
+From the repo root run `node tools/export-data.js`. It writes `data/question-bank.json` and `data/question-bank.md` from the modular bank. Then run `node tools/check-data.js` and `node tools/check-links.js`. Each question can carry `lvl` (1 to 3, difficulty) and an optional `mnemonic` memory cue.

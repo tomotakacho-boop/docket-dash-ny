@@ -1,0 +1,14 @@
+/* Emotes UI (owner: Claude). Shown only during multiplayer (body[data-mp="1"]). */
+.em{position:fixed;right:12px;bottom:12px;z-index:30;display:none;flex-direction:column;align-items:flex-end;gap:8px;font-family:var(--body,Arial,sans-serif);pointer-events:none}
+body[data-mp="1"] .em{display:flex}
+.em-bar{display:grid;grid-template-columns:repeat(3,auto);gap:6px;pointer-events:auto}
+.em-btn{appearance:none;font:inherit;font-weight:800;font-size:14px;min-width:44px;min-height:44px;padding:4px 10px;display:flex;align-items:center;gap:6px;color:var(--paper,#f3efe2);background:var(--glass,rgba(10,12,16,.82));border:2px solid var(--edge,rgba(243,241,231,.4));border-radius:4px;cursor:pointer}
+.em-btn:hover{border-color:var(--taxi,#f6c433)}
+.em-btn:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:2px}
+.em-glyph{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--taxi,#f6c433);font-size:18px;line-height:1}
+.em-live{display:flex;flex-direction:column;gap:4px;align-items:flex-end;min-height:0}
+.em-bubble{padding:6px 12px;border-radius:4px;background:var(--sign,#0a6a45);color:var(--paper,#f3efe2);border:2px solid var(--sign-edge,#f3f1e7);font-weight:800;font-size:15px;max-width:60vw;overflow-wrap:anywhere}
+.em-who{color:var(--taxi,#f6c433)}
+@media (prefers-reduced-motion:no-preference){.em-bubble{animation:em-in .18s ease-out}}
+@keyframes em-in{from{transform:translateY(6px);opacity:0}}
+@media (max-width:520px){.em-label{display:none}}

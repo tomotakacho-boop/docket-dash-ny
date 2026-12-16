@@ -63,10 +63,11 @@ function blocks(held, kind) {
   return -1;
 }
 
+const has = id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(BY, id);
 window.DDItems = {
   MAX_HELD, defs: DEFS, roll, catchUp, use, blocks,
-  icon: id => (BY[id] ? BY[id].icon : ''),
-  label: id => BY[id] ? BY[id].article + ' ' + id : String(id),
-  blurb: id => (BY[id] ? BY[id].blurb : '')
+  icon: id => (has(id) ? BY[id].icon : ''),
+  label: id => has(id) ? BY[id].article + ' ' + id : String(id),
+  blurb: id => (has(id) ? BY[id].blurb : '')
 };
 })();

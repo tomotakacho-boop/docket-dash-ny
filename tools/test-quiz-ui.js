@@ -49,7 +49,7 @@ const idxOf = (w, t) => w.btns.findIndex(b => b.children[1].textContent === t);
 (function keys() {
   const w = world(), ask = create(w.win); let got = null;
   ask(Q, r => got = r, { shuffle: false });
-  w.win.listeners.keydown[0]({ key: 'a', preventDefault() {}, stopImmediatePropagation() {} });
+  w.win.listeners.keydown[0]({ key: '1', preventDefault() {}, stopImmediatePropagation() {} });
   w.ids.quizgo.click(); assert(got.correct && got.choice === 0);
 })();
 (function cancel() {

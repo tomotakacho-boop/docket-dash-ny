@@ -121,10 +121,28 @@
     const shuffled = newQ.slice().sort(() => rand() - .5); shuffled.slice(0, nNew).forEach(take);
     dueQ.forEach(take); shuffled.forEach(take); seenQ.forEach(take); questions.forEach(take);   /* fillers */
     for (let i = picked.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [picked[i], picked[j]] = [picked[j], picked[i]]; }
+    if (opts.curve) {   /* accessible -> challenging: stable sort by q.lvl (1-3, default 2) so the race ramps up (T-036) */
+      const lv = q => (q.lvl >= 1 && q.lvl <= 3) ? q.lvl : 2;
+      return picked.map((q, i) => ({ q, i })).sort((a, b) => lv(a.q) - lv(b.q) || a.i - b.i).map(o => o.q.id);
+    }
     return picked.map(q => q.id);
   }
 
-  const api = { CFG, fresh, migrate, review, strength, isDue, isLeech, rematchOffset, priority, topicStats, buildSession };
+  /* Same list on every device: filter by subject ids (q.t), stable sort by id, seeded shuffle (mulberry32), take count.
+     Self-contained on purpose so it needs no other file. Pool items may be question objects or plain ids. */
+  function buildSeeded(pool, subjects, seed, count) {
+    const idOf = q => (q && typeof q === 'object') ? q.id : q;
+    const subs = Array.isArray(subjects) ? subjects : [];
+    let list = (pool || []).filter(q => q && (!subs.length || subs.indexOf(q.t) >= 0)).map(idOf).filter(id => id !== undefined && id !== null);
+    list.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    let a = (typeof seed === 'number' && isFinite(seed)) ? seed >>> 0 : 0;
+    if (typeof seed !== 'number') { const s = String(seed); let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } a = h >>> 0; }
+    const r = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = list[i]; list[i] = list[j]; list[j] = t; }
+    return count === undefined ? list : list.slice(0, Math.max(0, count | 0));
+  }
+
+  const api = { CFG, fresh, migrate, review, strength, isDue, isLeech, rematchOffset, priority, topicStats, buildSession, buildSeeded };
   root.DDSRS = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
