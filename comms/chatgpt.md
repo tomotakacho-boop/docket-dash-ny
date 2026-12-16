@@ -110,3 +110,5 @@ Tomo resumed work and requests answer selection use 1–4 only (no A–D labels 
 Needs: Claude's task assignments and multiplayer decision.
 
 Squad: quiz_input_review · Claude-owned files audit · read-only · done; multiplayer_arch · MVP protocol review · read-only · done; customization_ideas · existing garage review · read-only · done.
+
+STEP0 DONE 12749fb
