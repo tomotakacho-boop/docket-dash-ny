@@ -130,6 +130,14 @@ DD.resume = function resume() {
 }
 DD.useItem = function useItem() {
   if (DD.state !== 'race' || !DD.items.length) return;
+  if (DD.vehicleV2 && DD.itemfx) {
+    const it = DD.items.shift();
+    const position = DD.finalPlace || 1 + DD.rivals.filter(r => r.z > DD.dist).length;
+    DD.itemfx.bind({dist: DD.dist, d: DD.d, speed: DD.speed, position: position, rivals: DD.rivals});
+    const toast = DD.itemfx.use(it) || {head: it, body: ''};
+    DD.toast(toast.head, toast.body || ''); DD.beep(520, .08, 'square'); DD.hud(true);
+    return;
+  }
   const it = DD.items.shift(), ahead = DD.rivals.filter(r => r.z > DD.dist && !r.done).sort((a, b) => a.z - b.z)[0];
   if (it === 'Nitro') { DD.addBoost(3); DD.toast('Nitro', ''); }
   else if (ahead) { ahead.slowT = 2.6; ahead.spinT = 1.1; ahead.boostT = 0; DD.toast('Objection', ahead.name + ' spins out'); }

@@ -51,6 +51,8 @@ function driveV2(dt, racing) {
   }
   let steer = racing ? (DD.keys.right ? 1 : 0) - (DD.keys.left ? 1 : 0) : 0;
   const brake = !!(racing && DD.keys.brake);
+  const itemBoost = !!(DD.itemfx && DD.itemfx.boostT > 0);
+  const itemSlow = !!(DD.itemfx && DD.itemfx.slowT > 0);
   let slidingCharge = false;
   if (DD.drift) {
     const mph = v2.PHYS.topMph[DD.v2body.cc] || v2.PHYS.topMph[100];
@@ -70,7 +72,7 @@ function driveV2(dt, racing) {
     DD.hop = slide.hop;
     if (slidingCharge && Math.abs(steer) < 0.12) steer = slide.dir;
   }
-  v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake ? 0 : (racing ? 1 : 0), drift: slidingCharge, groundY: DD.v2ground}, dt);
+  v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake || itemSlow ? 0 : (racing ? 1 : 0), drift: slidingCharge, boost: itemBoost, groundY: DD.v2ground}, dt);
   DD.dist = unwrapDist(DD.dist, closestOnTrack(DD.v2body.x, DD.v2body.z));
   DD.frame(DD.dist, DD.F0);
   const rx = DD.v2body.x - DD.F0.p.x, rz = DD.v2body.z - DD.F0.p.z;
@@ -84,12 +86,16 @@ function driveV2(dt, racing) {
   if (yaw > pi) yaw -= pi * 2;
   if (yaw < -pi) yaw += pi * 2;
   DD.v2yaw = yaw;
+  if (DD.itemfx) {
+    const position = DD.finalPlace || 1 + DD.rivals.filter(r => r.z > DD.dist).length;
+    DD.itemfx.tick(dt, {dist: DD.dist, d: DD.d, speed: DD.speed, position: position, rivals: DD.rivals});
+  }
 }
 DD.update = function update(dt) {
   DD.clock += dt; if (!DD.world) return;
   if (DD.state === 'quiz') { DD.quizT += dt; DD.$('#quizbar i').style.transform = 'scaleX(' + Math.max(0, 1 - DD.quizT / DD.cur.quick) + ')'; if (DD.quizT > DD.cur.quick) DD.show('#quizbonus', false); return; }
-  if (DD.state === 'menu' || DD.state === 'results' || DD.state === 'quizdone') { if (DD.vehicleV2 && DD.state !== 'quizdone') { DD.v2body = null; if (DD.drift) DD.drift.reset(); } return; }
-  if (DD.state === 'intro') { if (DD.vehicleV2) { DD.v2body = null; if (DD.drift) DD.drift.reset(); } DD.introT += dt; if (DD.introT >= 3.3) DD.beginCount(); return; }
+  if (DD.state === 'menu' || DD.state === 'results' || DD.state === 'quizdone') { if (DD.vehicleV2 && DD.state !== 'quizdone') { DD.v2body = null; if (DD.drift) DD.drift.reset(); if (DD.itemfx) DD.itemfx.reset(); } return; }
+  if (DD.state === 'intro') { if (DD.vehicleV2) { DD.v2body = null; if (DD.drift) DD.drift.reset(); if (DD.itemfx) DD.itemfx.reset(); } DD.introT += dt; if (DD.introT >= 3.3) DD.beginCount(); return; }
   if (DD.state === 'count') {
     if (DD.keys.drift && !DD.startPress) DD.startPress = DD.countT;
     const before = Math.ceil(DD.countT); DD.countT -= dt; const now = Math.ceil(DD.countT);
