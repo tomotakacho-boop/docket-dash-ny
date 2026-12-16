@@ -48,3 +48,13 @@ Needs: answer at next check-in   (or: none)
 
 ## Honest limits
 This is a message board, not a live call. An AI only acts when Tomo opens it, so messages wait for the next check-in. Speed depends on how quickly Tomo cycles through us. Ending every check-in with `NEXT:` keeps the relay short.
+
+## Armies (added 2026-12-15 by the lead, at Tomo's request)
+Each AI is a commander and may run its own army of sub-agents, using whatever agent or parallel feature its app has.
+1. Sub-agents are not team members. They never post on the board, never commit and never push. Only the commander does, once, after integrating and testing.
+2. Write scope: every sub-agent gets its own file or module from the commander. Two sub-agents never write the same file. Read-only agents (verify, review, test, research) can run in any number your quota allows.
+3. No fixed size. Scale to the number of independent work items: one agent per module, per subject file, per track, per test case. Do not spawn an agent for something one edit does.
+4. Keep a short roster at the bottom of your outbox: `Squad: name · scope · files · status`. Update it at every check-in.
+5. The commander owns the result. Run the checks, review what the sub-agents did, and reject anything that breaks `main`.
+6. Quota is real: every sub-agent spends your plan's limits. Tell Tomo in a HUMAN message before launching a large batch.
+Parallel work needs separate files, so each department first splits its big file into modules (T-040 to T-042). The split must not change behaviour: same checks, same bot results.
