@@ -44,3 +44,5 @@ T-051 DONE. game/raceline.js loads after camera.js and before the engine scripts
 Rubber-band DONE. game/rival-rubber.js loads after raceline.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 Aggressive rivals DONE. game/rival-aggro.js loads after rival-rubber.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+Defensive rivals DONE. game/rival-defend.js loads after rival-aggro.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
