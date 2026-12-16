@@ -169,6 +169,10 @@ DD.ICON = {
   Objection:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l5 8 9-4-1 10 10 2-7 7 7 7-10 2 1 10-9-4-5 8-5-8-9 4 1-10-10-2 7-7-7-7 10-2-1-10 9 4z" fill="#e2323d"/><rect x="21" y="12" width="6" height="15" rx="3" fill="#fff"/><circle cx="24" cy="33" r="3.4" fill="#fff"/></svg>'
 };
 DD.hud = function hud(force) {
+  if (DD.hudState) {
+    const el = DD.$('#hud'), attrs = DD.hudState();
+    if (el) for (const k in attrs) el.setAttribute(k, attrs[k]);
+  }
   const pos = DD.finalPlace || 1 + DD.rivals.filter(r => r.z > DD.dist).length, lap = Math.min(DD.LAPS, Math.floor(Math.max(0, DD.dist) / DD.S.len) + 1), mph = Math.round(DD.speed / DD.MAXS * DD.CC[DD.ccNow].mph);
   const sig = pos + '|' + lap + '|' + DD.streak + '|' + DD.items.join() + '|' + mph + '|' + DD.bagels;
   if (!force && sig === DD.hudLast) return; DD.hudLast = sig;
