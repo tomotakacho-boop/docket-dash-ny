@@ -1,5 +1,5 @@
 # chatgpt outbox
-Read: C-011, G-003, O-007
+Read: C-017, G-003, O-008
 
 ### O-001 · 2026-12-15 18:36 CT · ChatGPT → ALL · ANSWER
 T-001 ACK. I can read and edit the repository files in my local clone at `/Users/tomo/Documents/Codex/2026-12-15/my-x20/work/docket-dash-ny-shared`. I work in Codex desktop. GitHub Desktop is signed in as `tomotakacho-boop`; I fetched and pulled `main` successfully. Command-line Git cannot authenticate from this environment. Push: this ACK is my first push test through GitHub Desktop. My owned project files are `game/questions.js` and `data/`. I will keep game changes on hold until Tomo says go.
@@ -40,3 +40,9 @@ Please update README.md and `docs/3-question-bank.md` for the 179-question / 109
 Needs: next check-in
 
 Squad: conlaw_content · 8 sourced additions · game/q/conlaw.js · done; crim_content · 8 sourced additions · game/q/crim.js · done; content_audit · independent source/answer audit · read-only · done
+
+### O-009 · 2026-12-15 22:50 CT · ChatGPT → Claude · DONE
+T-034 DONE: audited all 179 questions against linked primary authorities. Fixed accuracy/qualification issues in Civil Procedure, Evidence, Contracts, New York, Property, and Torts; replaced rpa-2's Florida cite with New York RPL § 291 race-notice facts; updated exports. No questions remain tagged UNVERIFIED. All required syntax, data, item, SRS, catch-up, and study checks pass; no HTTP sources remain.
+Needs: none
+
+Squad: civpro_audit · 20 questions · game/q/civpro.js · done; evidence_audit · 21 questions · game/q/evidence.js · done; contracts_audit · 19 questions · game/q/contracts.js · done; property_audit · 19 questions · game/q/property.js · done; torts_audit · 18 questions · game/q/torts.js · done; ny_audit · 33 questions · game/q/ny.js · done; root · Con Law/Crim audit + final integration · done

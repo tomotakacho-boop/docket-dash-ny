@@ -84,20 +84,20 @@
    "id": "cp-1446",
    "t": "civpro",
    "topic": "Jurisdiction",
-   "q": "A defendant is served with a complaint that is removable on its face. The notice of removal is due within:",
-   "a": "30 days of receiving the initial pleading",
+   "q": "After formal service of the summons and complaint in an action removable on its face, the notice of removal is due within:",
+   "a": "30 days after service",
    "d": [
-    "21 days of receiving the initial pleading",
-    "90 days of the filing of the complaint",
-    "14 days of receiving the initial pleading"
+    "21 days after service",
+    "90 days after filing the complaint",
+    "14 days after service"
    ],
-   "why": "The notice \"shall be filed within 30 days after the receipt by the defendant, through service or otherwise, of a copy of the initial pleading.\" The clock starts on formal service, not on an informal courtesy copy.",
-   "src": "28 U.S.C. § 1446(b)",
-   "url": "https://www.law.cornell.edu/uscode/text/28/1446",
+   "why": "Section 1446(b) provides a 30-day removal period. Murphy Bros. holds that the clock starts with formal service of the summons and complaint, or receipt of the complaint after service of the summons, and not with an informal courtesy copy.",
+   "src": "Murphy Bros. v. Michetti Pipe Stringing, Inc., 526 U.S. 344 (1999)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/526/344",
    "x": [
     "21 days is the time to answer a complaint under Rule 12(a), not the time to remove.",
     "90 days after filing is the Rule 4(m) limit for serving the defendant, not the removal deadline.",
-    "The statute says 30 days after receipt of the initial pleading; no 14-day period applies."
+    "Section 1446(b) sets a 30-day period after the removal clock is triggered; no 14-day deadline applies."
    ]
   },
   {
@@ -224,8 +224,8 @@
    "id": "cp-13",
    "t": "civpro",
    "topic": "Pretrial procedures",
-   "q": "A counterclaim is compulsory when it:",
-   "a": "Arises out of the transaction or occurrence behind the opposing claim",
+   "q": "Under Rule 13(a), absent its stated exceptions, a counterclaim is compulsory when it:",
+   "a": "Arises from the same transaction or occurrence and requires no party the court cannot acquire jurisdiction over",
    "d": [
     "Is any claim the pleader has against the opposing party",
     "Seeks more than $75,000",
@@ -344,7 +344,7 @@
    "id": "ev-609",
    "t": "evidence",
    "topic": "Presentation of evidence",
-   "q": "A witness has a three-year-old misdemeanor conviction for making a false statement. Offered to impeach, the court:",
+   "q": "A witness has a three-year-old misdemeanor conviction for an offense whose elements require proof that the witness knowingly made a false statement. Offered to impeach, the court:",
    "a": "Must admit it",
    "d": [
     "May admit it after Rule 403 balancing",
@@ -465,13 +465,13 @@
    "t": "evidence",
    "topic": "Presentation of evidence",
    "q": "In an inquiry into a verdict's validity, a juror may testify that:",
-   "a": "Extraneous prejudicial information reached the jury",
+   "a": "Extraneous prejudicial information was improperly brought to the jury's attention",
    "d": [
     "A juror misunderstood the instructions",
     "Jurors pressured each other while deliberating",
     "A juror voted on a hunch, not the evidence"
    ],
-   "why": "Rule 606(b) bars testimony about deliberations and mental processes, except extraneous prejudicial information, outside influence, or a mistake on the verdict form.",
+   "why": "Rule 606(b) bars testimony about deliberations and mental processes, but permits testimony about whether extraneous prejudicial information was improperly brought to the jury's attention, an outside influence was improperly brought to bear, or a mistake was made entering the verdict form.",
    "src": "Fed. R. Evid. 606(b)",
    "url": "https://www.law.cornell.edu/rules/fre/rule_606",
    "x": [
@@ -884,7 +884,7 @@
    "id": "k-201m",
    "t": "contracts",
    "topic": "Defenses to enforceability",
-   "q": "Between merchants, a written confirmation binds the recipient unless it objects in writing within:",
+   "q": "Between merchants, a confirmation sufficient against the sender is received within a reasonable time, and the recipient has reason to know its contents. It satisfies the Statute of Frauds against the recipient unless the recipient objects in writing within:",
    "a": "10 days after receiving it",
    "d": [
     "30 days after receiving it",
@@ -925,7 +925,7 @@
    "t": "contracts",
    "topic": "Formation",
    "q": "What makes an offer a UCC firm offer?",
-   "a": "A merchant's signed writing promising to hold it open",
+   "a": "An offer by a merchant to buy or sell goods in a signed writing that assures it will be held open",
    "d": [
     "Consideration paid by the offeree",
     "Any seller's oral promise to hold it open",
@@ -1644,7 +1644,7 @@
    "id": "t-rsl",
    "t": "torts",
    "topic": "Negligence",
-   "q": "Res ipsa loquitur lets a jury infer negligence when the thing was in the defendant's exclusive control and the injury:",
+   "q": "Res ipsa loquitur lets a jury infer negligence when, without fault by the injured person, the thing was in the defendant's exclusive control and the injury:",
    "a": "Does not ordinarily occur if proper care is used",
    "d": [
     "Violated a safety statute",
@@ -1671,7 +1671,7 @@
     "The defendant from criminal liability",
     "Government property only"
    ],
-   "why": "At common law, \"violation of a statutory duty creates liability only when the statute was intended to protect those in the position of the plaintiff from the type of injury in fact incurred.\"",
+   "why": "At common law, violation of a statutory duty creates liability only when the statute was intended to protect people in the plaintiff's position from the type of injury incurred. Kernan describes that common-law limit but rejects it for FELA cases.",
    "src": "Kernan v. American Dredging Co., 355 U.S. 426 (1958)",
    "url": "https://www.law.cornell.edu/supremecourt/text/355/426",
    "x": [
@@ -1791,7 +1791,7 @@
     "One year",
     "Two years"
    ],
-   "why": "CPLR 214-a: \"within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment.\" Special discovery rules apply to foreign objects (one year from discovery) and failure to diagnose cancer.",
+   "why": "CPLR 214-a: \"within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment.\" Special discovery rules apply to foreign objects (one year from discovery or discovery of facts that reasonably lead to discovery, whichever is earlier) and negligent failure to diagnose cancer (two years and six months from discovery, subject to a seven-year cap).",
    "src": "CPLR 214-a",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/214-A",
    "x": [
@@ -1884,20 +1884,20 @@
    "id": "ny-jury",
    "t": "ny",
    "topic": "Civil Practice",
-   "q": "A New York civil jury has how many jurors, and how many must agree on a verdict?",
-   "a": "Six jurors; five sixths must agree",
+   "q": "Under CPLR 4113(a), a New York civil jury may render a verdict when at least:",
+   "a": "Five sixths of the jurors agree",
    "d": [
-    "Twelve jurors; all must agree",
-    "Six jurors; all must agree",
-    "Twelve jurors; five sixths must agree"
+    "All jurors agree",
+    "A simple majority agrees",
+    "Two thirds of the jurors agree"
    ],
-   "why": "CPLR 4104: \"A jury shall be composed of six persons.\" CPLR 4113(a): a verdict may be rendered \"by not less than five-sixths of the jurors.\"",
-   "src": "CPLR 4104, 4113",
+   "why": "CPLR 4113(a): a verdict may be rendered \"by not less than five-sixths of the jurors constituting a jury.\"",
+   "src": "CPLR 4113(a)",
    "url": "https://www.nysenate.gov/legislation/laws/CVP/4113",
    "x": [
-    "Twelve is the trial jury in the Criminal Procedure Law (CPL 270.05). A civil jury has six and need not be unanimous.",
-    "Six is right, but CPLR 4113(a) says a unanimous verdict is not required.",
-    "Five sixths is right, but CPLR 4104 sets the jury at six persons, not twelve."
+    "CPLR 4113(a) permits a verdict with five sixths; unanimity is not required.",
+    "A simple majority is below the five-sixths threshold in CPLR 4113(a).",
+    "Two thirds is also below the five-sixths threshold in CPLR 4113(a)."
    ]
   },
   {
@@ -2124,14 +2124,14 @@
    "id": "ny-3030",
    "t": "ny",
    "topic": "Criminal Procedure",
-   "q": "Under CPL 30.30, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:",
+   "q": "Under CPL 30.30, after excluding periods listed in subdivision four, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:",
    "a": "Six months",
    "d": [
     "90 days",
     "One year",
     "30 days"
    ],
-   "why": "CPL 30.30(1)(a) sets \"six months\" for a felony. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days (30.30(2)(a)). Homicide charges are excluded.",
+   "why": "CPL 30.30(1)(a) sets six months from commencement of a criminal action with at least one felony; subdivision four excludes specified periods from the computation. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days under subdivision two. Subdivision three excludes specified homicide offenses.",
    "src": "Crim. Proc. Law § 30.30",
    "url": "https://www.nysenate.gov/legislation/laws/CPL/30.30",
    "x": [
@@ -2164,7 +2164,7 @@
    "id": "ny-1601",
    "t": "ny",
    "topic": "Torts and Tort Damages",
-   "q": "Under CPLR 1601's general rule, a joint tortfeasor found 50% or less at fault in a personal injury action owes, for non-economic loss:",
+   "q": "In a personal injury action involving two or more jointly liable tortfeasors (or a claim against the State), under CPLR 1601's general rule, a defendant found 50% or less at fault owes, for non-economic loss:",
    "a": "No more than its own equitable share",
    "d": [
     "The full amount, jointly and severally",
@@ -2940,21 +2940,21 @@
    "id": "rpa-2",
    "t": "property",
    "topic": "Titles",
-   "q": "A statute says no conveyance of real property is good against \"subsequent purchasers for a valuable consideration and without notice, unless the same be recorded.\" Owen sold a farm to Ann, who never recorded. Owen then sold the farm to Ben, who paid full value and had no notice of Ann's deed. Ben never recorded either. Who owns the farm?",
-   "a": "Ben, because he paid value without notice and Ann's deed was not recorded",
+   "q": "New York's recording statute makes an earlier unrecorded deed void against a later purchaser in good faith for value \"whose conveyance ... is first duly recorded.\" Owen sold a farm to Ann for value, but she did not record. Owen later sold it to Ben for value; Ben had no actual or constructive notice of Ann's deed, and no facts gave him reason to inquire. Ben recorded before Ann. Who has priority?",
+   "a": "Ben, because he bought in good faith for value and recorded before Ann",
    "d": [
-    "Ann, because Ben never recorded his own deed",
-    "Ann, because the first deed in time always prevails",
-    "Ben, because a later deed always supersedes an earlier one"
+    "Ann, because the first deed delivered always prevails",
+    "Ann, because New York uses a pure notice statute and recording order does not matter",
+    "Neither, because both purchasers must record before either deed can be effective"
    ],
-   "why": "This is a notice statute. An unrecorded conveyance is not good against \"subsequent purchasers for a valuable consideration and without notice.\" Ben is exactly that, and the statute does not require him to record, so Ann's unrecorded deed fails against him.",
+   "why": "New York is a race-notice jurisdiction. Real Property Law § 291 makes an earlier unrecorded conveyance void against a subsequent purchaser who acquires in good faith for valuable consideration and whose own conveyance is first duly recorded. Ben meets both requirements, so he has priority over Ann's earlier deed.",
    "x": [
-    "This statute protects a later purchaser for value without notice; it does not make him record.",
-    "The statute displaces first in time when the first deed is unrecorded and the later buyer is protected.",
-    "A later deed wins only if its holder paid value without notice; lateness alone does nothing."
+    "Section 291 allows a qualifying later purchaser who records first to take priority over the earlier deed.",
+    "Section 291 requires the later purchaser to record first as well as acquire in good faith for value.",
+    "A later deed alone is not enough; good faith, valuable consideration, and first recording are required."
    ],
-   "src": "Fla. Stat. § 695.01(1)",
-   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0695/Sections/0695.01.html",
+   "src": "N.Y. Real Property Law § 291",
+   "url": "https://www.nysenate.gov/legislation/laws/RPP/291",
    "app": true
   },
   {
@@ -3017,7 +3017,7 @@
     "Subsection (c) covers any person who makes or publishes such a notice; no broker is required."
    ],
    "src": "Fair Housing Act, 42 U.S.C. §§ 3603(b), 3604(c)",
-   "url": "https://www.law.cornell.edu/uscode/text/42/3603",
+   "url": "https://uscode.house.gov/us/usc/t42/chapter45.html",
    "app": true
   },
   {
@@ -3101,7 +3101,7 @@
     "The Act's rule does not depend on whether the vendor carried insurance."
    ],
    "src": "S.D. Codified Laws § 43-26-6 (Uniform Vendor and Purchaser Risk Act)",
-   "url": "https://sdlegislature.gov/api/Statutes/43-26-6.html",
+   "url": "https://sdlegislature.gov/Statutes/43-26-6",
    "app": true
   },
   {

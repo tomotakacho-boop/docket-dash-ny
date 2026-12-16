@@ -6,14 +6,14 @@ const Q = (...args) => makeQ(rules, ...args);
 Q('k-201', 'contracts', 'Defenses to enforceability', 'Under UCC Article 2, a contract for the sale of goods needs a signed writing when the price is:',
   '$500 or more', '$5,000 or more', 'More than $1,000',
   'A contract for the sale of goods "for the price of $500 or more is not enforceable" without a writing signed by the party to be charged.', ucc('2-201'));
-Q('k-201m', 'contracts', 'Defenses to enforceability', 'Between merchants, a written confirmation binds the recipient unless it objects in writing within:',
+Q('k-201m', 'contracts', 'Defenses to enforceability', 'Between merchants, a confirmation sufficient against the sender is received within a reasonable time, and the recipient has reason to know its contents. It satisfies the Statute of Frauds against the recipient unless the recipient objects in writing within:',
   '10 days after receiving it', '30 days after receiving it', 'A reasonable time',
   'The confirmation satisfies the statute against the recipient "unless written notice of objection to its contents is given within 10 days after it is received."', ucc('2-201'));
 Q('k-205', 'contracts', 'Formation', 'A merchant\'s firm offer cannot stay irrevocable without consideration for longer than:',
   'Three months', 'Six months', 'One year',
   'The offer is irrevocable for the time stated or a reasonable time, "but in no event may such period of irrevocability exceed three months."', ucc('2-205'));
 Q('k-205b', 'contracts', 'Formation', 'What makes an offer a UCC firm offer?',
-  'A merchant\'s signed writing promising to hold it open', 'Consideration paid by the offeree', 'Any seller\'s oral promise to hold it open',
+  'An offer by a merchant to buy or sell goods in a signed writing that assures it will be held open', 'Consideration paid by the offeree', 'Any seller\'s oral promise to hold it open',
   'It is "an offer by a merchant to buy or sell goods in a signed writing which by its terms gives assurance that it will be held open." No consideration is needed.', ucc('2-205'));
 Q('k-209', 'contracts', 'Formation', 'Buyer and seller agree to modify their goods contract. Under the UCC the modification:',
   'Is binding without consideration', 'Needs new consideration', 'Binds only if both are merchants',

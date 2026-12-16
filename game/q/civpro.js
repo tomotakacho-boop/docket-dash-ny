@@ -15,9 +15,9 @@ Q('cp-4m', 'civpro', 'Pretrial procedures', 'How long does a plaintiff have to s
 Q('cp-12a', 'civpro', 'Pretrial procedures', 'A defendant is served with the summons and complaint. The answer is due within:',
   '21 days after service', '30 days after service', '14 days after service',
   'A defendant must answer "within 21 days after being served with the summons and complaint," unless a federal statute sets another time.', frcp('12(a)'));
-Q('cp-1446', 'civpro', 'Jurisdiction', 'A defendant wants to remove. The notice of removal is due within:',
-  '30 days of receiving the initial pleading', '21 days of receiving the initial pleading', '90 days of the filing of the complaint',
-  'The notice "shall be filed within 30 days after the receipt by the defendant, through service or otherwise, of a copy of the initial pleading."', usc('1446(b)'));
+Q('cp-1446', 'civpro', 'Jurisdiction', 'After formal service of the summons and complaint in an action removable on its face, the notice of removal is due within:',
+  '30 days after service', '21 days after service', '90 days after filing the complaint',
+  'The notice "shall be filed within 30 days" after the removal clock is triggered. Under Murphy Bros., a courtesy copy alone does not start the clock; formal service of the summons and complaint, or receipt of the complaint after service of the summons, does.', scotus('Murphy Bros. v. Michetti Pipe Stringing, Inc., 526 U.S. 344 (1999)', '526/344'));
 Q('cp-1441', 'civpro', 'Jurisdiction', 'A New York plaintiff sues a New Jersey defendant in New Jersey state court on a $200,000 state-law claim. Can the defendant remove?',
   'No. A forum-state defendant cannot remove on diversity', 'Yes. The parties are completely diverse', 'Yes, if removal is filed within 30 days',
   'A diversity-only case "may not be removed if any of the parties in interest properly joined and served as defendants is a citizen of the State in which such action is brought."', usc('1441(b)'));
@@ -36,8 +36,8 @@ Q('cp-11', 'civpro', 'Pretrial procedures', 'Before filing a Rule 11 sanctions m
 Q('cp-65', 'civpro', 'Pretrial procedures', 'A temporary restraining order issued without notice expires within:',
   '14 days, unless extended', '10 days, unless extended', '28 days, unless extended',
   'A no-notice TRO expires at the time the court sets, "not to exceed 14 days," unless extended for good cause or the adverse party consents.', frcp('65(b)'));
-Q('cp-13', 'civpro', 'Pretrial procedures', 'A counterclaim is compulsory when it:',
-  'Arises out of the transaction or occurrence behind the opposing claim', 'Is any claim the pleader has against the opposing party', 'Seeks more than $75,000',
+Q('cp-13', 'civpro', 'Pretrial procedures', 'Under Rule 13(a), absent its stated exceptions, a counterclaim is compulsory when it:',
+  'Arises from the same transaction or occurrence and requires no party the court cannot acquire jurisdiction over', 'Is any claim the pleader has against the opposing party', 'Seeks more than $75,000',
   'A pleading must state a counterclaim that "arises out of the transaction or occurrence that is the subject matter of the opposing party\'s claim" and needs no party beyond the court\'s jurisdiction.', frcp('13(a)'));
 const apps = [
  {
@@ -214,7 +214,7 @@ const d3 = {
  "cp-12h": "Failure to join a required party",
  "cp-4m": "30 days",
  "cp-12a": "28 days after service",
- "cp-1446": "14 days of receiving the initial pleading",
+ "cp-1446": "14 days after service",
  "cp-1441": "No. The amount in controversy is too low",
  "cp-38": "30 days before trial",
  "cp-50": "10 days after entry of judgment",
@@ -233,8 +233,8 @@ const fix = {
   "q": "How long does a plaintiff have to serve a defendant located in the United States after filing the complaint in federal court?"
  },
  "cp-1446": {
-  "q": "A defendant is served with a complaint that is removable on its face. The notice of removal is due within:",
-  "why": "The notice \"shall be filed within 30 days after the receipt by the defendant, through service or otherwise, of a copy of the initial pleading.\" The clock starts on formal service, not on an informal courtesy copy."
+  "q": "After formal service of the summons and complaint in an action removable on its face, the notice of removal is due within:",
+  "why": "Section 1446(b) provides a 30-day removal period. Murphy Bros. holds that the clock starts with formal service of the summons and complaint, or receipt of the complaint after service of the summons, and not with an informal courtesy copy."
  },
  "cp-1441": {
   "q": "A New York citizen sues a New Jersey citizen in New Jersey state court on a $200,000 state-law claim. After being served, can the defendant remove?"
@@ -268,7 +268,7 @@ const whyNot = {
  "cp-1446": [
   "21 days is the time to answer a complaint under Rule 12(a), not the time to remove.",
   "90 days after filing is the Rule 4(m) limit for serving the defendant, not the removal deadline.",
-  "The statute says 30 days after receipt of the initial pleading; no 14-day period applies."
+  "Section 1446(b) sets a 30-day period after the removal clock is triggered; no 14-day deadline applies."
  ],
  "cp-1441": [
   "Complete diversity is not enough here, because a properly joined and served defendant is a citizen of the forum state.",

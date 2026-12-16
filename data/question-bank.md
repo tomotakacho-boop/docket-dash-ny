@@ -60,16 +60,16 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### cp-1446 | Jurisdiction
 
-**Q:** A defendant is served with a complaint that is removable on its face. The notice of removal is due within:
+**Q:** After formal service of the summons and complaint in an action removable on its face, the notice of removal is due within:
 
-- RIGHT: 30 days of receiving the initial pleading
-- wrong: 21 days of receiving the initial pleading  (why wrong: 21 days is the time to answer a complaint under Rule 12(a), not the time to remove.)
-- wrong: 90 days of the filing of the complaint  (why wrong: 90 days after filing is the Rule 4(m) limit for serving the defendant, not the removal deadline.)
-- wrong: 14 days of receiving the initial pleading  (why wrong: The statute says 30 days after receipt of the initial pleading; no 14-day period applies.)
+- RIGHT: 30 days after service
+- wrong: 21 days after service  (why wrong: 21 days is the time to answer a complaint under Rule 12(a), not the time to remove.)
+- wrong: 90 days after filing the complaint  (why wrong: 90 days after filing is the Rule 4(m) limit for serving the defendant, not the removal deadline.)
+- wrong: 14 days after service  (why wrong: Section 1446(b) sets a 30-day period after the removal clock is triggered; no 14-day deadline applies.)
 
-**Rule:** The notice "shall be filed within 30 days after the receipt by the defendant, through service or otherwise, of a copy of the initial pleading." The clock starts on formal service, not on an informal courtesy copy.
+**Rule:** Section 1446(b) provides a 30-day removal period. Murphy Bros. holds that the clock starts with formal service of the summons and complaint, or receipt of the complaint after service of the summons, and not with an informal courtesy copy.
 
-**Source:** [28 U.S.C. § 1446(b)](https://www.law.cornell.edu/uscode/text/28/1446)
+**Source:** [Murphy Bros. v. Michetti Pipe Stringing, Inc., 526 U.S. 344 (1999)](https://www.law.cornell.edu/supremecourt/text/526/344)
 
 ### cp-1441 | Jurisdiction
 
@@ -151,9 +151,9 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### cp-13 | Pretrial procedures
 
-**Q:** A counterclaim is compulsory when it:
+**Q:** Under Rule 13(a), absent its stated exceptions, a counterclaim is compulsory when it:
 
-- RIGHT: Arises out of the transaction or occurrence behind the opposing claim
+- RIGHT: Arises from the same transaction or occurrence and requires no party the court cannot acquire jurisdiction over
 - wrong: Is any claim the pleader has against the opposing party  (why wrong: That is too broad; a claim unrelated to the opposing party's claim is a permissive counterclaim under Rule 13(b).)
 - wrong: Seeks more than $75,000  (why wrong: Rule 13(a) has no dollar threshold; $75,000 is the diversity jurisdiction amount.)
 - wrong: Is brought against a co-party  (why wrong: A claim against a co-party is a crossclaim under Rule 13(g), which a party may bring but need not.)
@@ -597,7 +597,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### k-201m | Defenses to enforceability
 
-**Q:** Between merchants, a written confirmation binds the recipient unless it objects in writing within:
+**Q:** Between merchants, a confirmation sufficient against the sender is received within a reasonable time, and the recipient has reason to know its contents. It satisfies the Statute of Frauds against the recipient unless the recipient objects in writing within:
 
 - RIGHT: 10 days after receiving it
 - wrong: 30 days after receiving it  (why wrong: The recipient has only 10 days after receipt to object in writing, not 30.)
@@ -625,7 +625,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 **Q:** What makes an offer a UCC firm offer?
 
-- RIGHT: A merchant's signed writing promising to hold it open
+- RIGHT: An offer by a merchant to buy or sell goods in a signed writing that assures it will be held open
 - wrong: Consideration paid by the offeree  (why wrong: A firm offer needs no consideration. Section 2-205 makes it irrevocable despite "lack of consideration.")
 - wrong: Any seller's oral promise to hold it open  (why wrong: Section 2-205 requires an offer by a merchant in a signed writing. An oral promise does not qualify.)
 - wrong: Any signed offer between two consumers  (why wrong: The offer must come from a merchant. A signed offer from a consumer is not a firm offer.)
@@ -1212,7 +1212,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### ev-609 | Presentation of evidence
 
-**Q:** A witness has a three-year-old misdemeanor conviction for making a false statement. Offered to impeach, the court:
+**Q:** A witness has a three-year-old misdemeanor conviction for an offense whose elements require proof that the witness knowingly made a false statement. Offered to impeach, the court:
 
 - RIGHT: Must admit it
 - wrong: May admit it after Rule 403 balancing  (why wrong: Rule 403 balancing applies to felony convictions under Rule 609(a)(1); a false statement crime must be admitted.)
@@ -1292,12 +1292,12 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 **Q:** In an inquiry into a verdict's validity, a juror may testify that:
 
-- RIGHT: Extraneous prejudicial information reached the jury
+- RIGHT: Extraneous prejudicial information was improperly brought to the jury's attention
 - wrong: A juror misunderstood the instructions  (why wrong: Whether a juror misunderstood an instruction goes to the juror's mental processes, which Rule 606(b) bars.)
 - wrong: Jurors pressured each other while deliberating  (why wrong: That is testimony about statements or incidents during deliberations, which Rule 606(b) bars; only outside influence is excepted.)
 - wrong: A juror voted on a hunch, not the evidence  (why wrong: Why a juror voted as they did is that juror's mental process, which Rule 606(b) bars.)
 
-**Rule:** Rule 606(b) bars testimony about deliberations and mental processes, except extraneous prejudicial information, outside influence, or a mistake on the verdict form.
+**Rule:** Rule 606(b) bars testimony about deliberations and mental processes, but permits testimony about whether extraneous prejudicial information was improperly brought to the jury's attention, an outside influence was improperly brought to bear, or a mistake was made entering the verdict form.
 
 **Source:** [Fed. R. Evid. 606(b)](https://www.law.cornell.edu/rules/fre/rule_606)
 
@@ -1526,16 +1526,16 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### rpa-2 | Titles
 
-**Q:** A statute says no conveyance of real property is good against "subsequent purchasers for a valuable consideration and without notice, unless the same be recorded." Owen sold a farm to Ann, who never recorded. Owen then sold the farm to Ben, who paid full value and had no notice of Ann's deed. Ben never recorded either. Who owns the farm?
+**Q:** New York's recording statute makes an earlier unrecorded deed void against a later purchaser in good faith for value "whose conveyance ... is first duly recorded." Owen sold a farm to Ann for value, but she did not record. Owen later sold it to Ben for value; Ben had no actual or constructive notice of Ann's deed, and no facts gave him reason to inquire. Ben recorded before Ann. Who has priority?
 
-- RIGHT: Ben, because he paid value without notice and Ann's deed was not recorded
-- wrong: Ann, because Ben never recorded his own deed  (why wrong: This statute protects a later purchaser for value without notice; it does not make him record.)
-- wrong: Ann, because the first deed in time always prevails  (why wrong: The statute displaces first in time when the first deed is unrecorded and the later buyer is protected.)
-- wrong: Ben, because a later deed always supersedes an earlier one  (why wrong: A later deed wins only if its holder paid value without notice; lateness alone does nothing.)
+- RIGHT: Ben, because he bought in good faith for value and recorded before Ann
+- wrong: Ann, because the first deed delivered always prevails  (why wrong: Section 291 allows a qualifying later purchaser who records first to take priority over the earlier deed.)
+- wrong: Ann, because New York uses a pure notice statute and recording order does not matter  (why wrong: Section 291 requires the later purchaser to record first as well as acquire in good faith for value.)
+- wrong: Neither, because both purchasers must record before either deed can be effective  (why wrong: A later deed alone is not enough; good faith, valuable consideration, and first recording are required.)
 
-**Rule:** This is a notice statute. An unrecorded conveyance is not good against "subsequent purchasers for a valuable consideration and without notice." Ben is exactly that, and the statute does not require him to record, so Ann's unrecorded deed fails against him.
+**Rule:** New York is a race-notice jurisdiction. Real Property Law § 291 makes an earlier unrecorded conveyance void against a subsequent purchaser who acquires in good faith for valuable consideration and whose own conveyance is first duly recorded. Ben meets both requirements, so he has priority over Ann's earlier deed.
 
-**Source:** [Fla. Stat. § 695.01(1)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0695/Sections/0695.01.html)
+**Source:** [N.Y. Real Property Law § 291](https://www.nysenate.gov/legislation/laws/RPP/291)
 
 ### rpa-3 | Titles
 
@@ -1574,7 +1574,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 **Rule:** The exemption for small owner-occupied buildings applies to section 3604 "(other than subsection (c))." Subsection (c) bars any advertisement for a rental "that indicates any preference, limitation, or discrimination based on" religion. The listing is not exempt.
 
-**Source:** [Fair Housing Act, 42 U.S.C. §§ 3603(b), 3604(c)](https://www.law.cornell.edu/uscode/text/42/3603)
+**Source:** [Fair Housing Act, 42 U.S.C. §§ 3603(b), 3604(c)](https://uscode.house.gov/us/usc/t42/chapter45.html)
 
 ### rpa-6 | Rights in real property
 
@@ -1626,7 +1626,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 **Rule:** Under the Act, if "neither the legal title nor the possession" has been transferred and a material part is destroyed without the purchaser's fault, "the vendor cannot enforce the contract, and the purchaser is entitled to recover any portion of the price that he has paid."
 
-**Source:** [S.D. Codified Laws § 43-26-6 (Uniform Vendor and Purchaser Risk Act)](https://sdlegislature.gov/api/Statutes/43-26-6.html)
+**Source:** [S.D. Codified Laws § 43-26-6 (Uniform Vendor and Purchaser Risk Act)](https://sdlegislature.gov/Statutes/43-26-6)
 
 ### rpa-10 | Mortgages
 
@@ -1697,7 +1697,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### t-rsl | Negligence
 
-**Q:** Res ipsa loquitur lets a jury infer negligence when the thing was in the defendant's exclusive control and the injury:
+**Q:** Res ipsa loquitur lets a jury infer negligence when, without fault by the injured person, the thing was in the defendant's exclusive control and the injury:
 
 - RIGHT: Does not ordinarily occur if proper care is used
 - wrong: Violated a safety statute  (why wrong: A statute violation is a different route to liability. Res ipsa turns on the kind of accident it was.)
@@ -1717,7 +1717,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 - wrong: The defendant from criminal liability  (why wrong: The test asks whom the statute protects from injury, not whether it shields the defendant.)
 - wrong: Government property only  (why wrong: The rule looks to protection of people in the plaintiff's position, not government property.)
 
-**Rule:** At common law, "violation of a statutory duty creates liability only when the statute was intended to protect those in the position of the plaintiff from the type of injury in fact incurred."
+**Rule:** At common law, violation of a statutory duty creates liability only when the statute was intended to protect people in the plaintiff's position from the type of injury incurred. Kernan describes that common-law limit but rejects it for FELA cases.
 
 **Source:** [Kernan v. American Dredging Co., 355 U.S. 426 (1958)](https://www.law.cornell.edu/supremecourt/text/355/426)
 
@@ -1940,7 +1940,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 - wrong: One year  (why wrong: One year applies only to a foreign object left in the body, and it runs from discovery.)
 - wrong: Two years  (why wrong: Two years falls six months short of the CPLR 214-a period.)
 
-**Rule:** CPLR 214-a: "within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment." Special discovery rules apply to foreign objects (one year from discovery) and failure to diagnose cancer.
+**Rule:** CPLR 214-a: "within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment." Special discovery rules apply to foreign objects (one year from discovery or discovery of facts that reasonably lead to discovery, whichever is earlier) and negligent failure to diagnose cancer (two years and six months from discovery, subject to a seven-year cap).
 
 **Source:** [CPLR 214-a](https://www.nysenate.gov/legislation/laws/CVP/214-A)
 
@@ -1998,16 +1998,16 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### ny-jury | Civil Practice
 
-**Q:** A New York civil jury has how many jurors, and how many must agree on a verdict?
+**Q:** Under CPLR 4113(a), a New York civil jury may render a verdict when at least:
 
-- RIGHT: Six jurors; five sixths must agree
-- wrong: Twelve jurors; all must agree  (why wrong: Twelve is the trial jury in the Criminal Procedure Law (CPL 270.05). A civil jury has six and need not be unanimous.)
-- wrong: Six jurors; all must agree  (why wrong: Six is right, but CPLR 4113(a) says a unanimous verdict is not required.)
-- wrong: Twelve jurors; five sixths must agree  (why wrong: Five sixths is right, but CPLR 4104 sets the jury at six persons, not twelve.)
+- RIGHT: Five sixths of the jurors agree
+- wrong: All jurors agree  (why wrong: CPLR 4113(a) permits a verdict with five sixths; unanimity is not required.)
+- wrong: A simple majority agrees  (why wrong: A simple majority is below the five-sixths threshold in CPLR 4113(a).)
+- wrong: Two thirds of the jurors agree  (why wrong: Two thirds is also below the five-sixths threshold in CPLR 4113(a).)
 
-**Rule:** CPLR 4104: "A jury shall be composed of six persons." CPLR 4113(a): a verdict may be rendered "by not less than five-sixths of the jurors."
+**Rule:** CPLR 4113(a): a verdict may be rendered "by not less than five-sixths of the jurors constituting a jury."
 
-**Source:** [CPLR 4104, 4113](https://www.nysenate.gov/legislation/laws/CVP/4113)
+**Source:** [CPLR 4113(a)](https://www.nysenate.gov/legislation/laws/CVP/4113)
 
 ### ny-3212 | Civil Practice
 
@@ -2154,14 +2154,14 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### ny-3030 | Criminal Procedure
 
-**Q:** Under CPL 30.30, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:
+**Q:** Under CPL 30.30, after excluding periods listed in subdivision four, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:
 
 - RIGHT: Six months
 - wrong: 90 days  (why wrong: Ninety days is the readiness period for misdemeanors punishable by more than three months, and the release deadline for jailed felony defendants.)
 - wrong: One year  (why wrong: The felony period is six months, half of this.)
 - wrong: 30 days  (why wrong: Thirty days is the readiness period when the top charge is a violation.)
 
-**Rule:** CPL 30.30(1)(a) sets "six months" for a felony. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days (30.30(2)(a)). Homicide charges are excluded.
+**Rule:** CPL 30.30(1)(a) sets six months from commencement of a criminal action with at least one felony; subdivision four excludes specified periods from the computation. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days under subdivision two. Subdivision three excludes specified homicide offenses.
 
 **Source:** [Crim. Proc. Law § 30.30](https://www.nysenate.gov/legislation/laws/CPL/30.30)
 
@@ -2180,7 +2180,7 @@ Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ### ny-1601 | Torts and Tort Damages
 
-**Q:** Under CPLR 1601's general rule, a joint tortfeasor found 50% or less at fault in a personal injury action owes, for non-economic loss:
+**Q:** In a personal injury action involving two or more jointly liable tortfeasors (or a claim against the State), under CPLR 1601's general rule, a defendant found 50% or less at fault owes, for non-economic loss:
 
 - RIGHT: No more than its own equitable share
 - wrong: The full amount, jointly and severally  (why wrong: Full joint and several liability for non-economic loss is exactly what CPLR 1601 removes for a defendant at 50% or less.)

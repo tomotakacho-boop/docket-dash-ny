@@ -50,21 +50,21 @@ const apps = [
   "id": "rpa-2",
   "t": "property",
   "topic": "Titles",
-  "q": "A statute says no conveyance of real property is good against \"subsequent purchasers for a valuable consideration and without notice, unless the same be recorded.\" Owen sold a farm to Ann, who never recorded. Owen then sold the farm to Ben, who paid full value and had no notice of Ann's deed. Ben never recorded either. Who owns the farm?",
-  "a": "Ben, because he paid value without notice and Ann's deed was not recorded",
+  "q": "New York's recording statute makes an earlier unrecorded deed void against a later purchaser in good faith for value \"whose conveyance ... is first duly recorded.\" Owen sold a farm to Ann for value, but she did not record. Owen later sold it to Ben for value; Ben had no actual or constructive notice of Ann's deed, and no facts gave him reason to inquire. Ben recorded before Ann. Who has priority?",
+  "a": "Ben, because he bought in good faith for value and recorded before Ann",
   "d": [
-   "Ann, because Ben never recorded his own deed",
-   "Ann, because the first deed in time always prevails",
-   "Ben, because a later deed always supersedes an earlier one"
+   "Ann, because the first deed delivered always prevails",
+   "Ann, because New York uses a pure notice statute and recording order does not matter",
+   "Neither, because both purchasers must record before either deed can be effective"
   ],
-  "why": "This is a notice statute. An unrecorded conveyance is not good against \"subsequent purchasers for a valuable consideration and without notice.\" Ben is exactly that, and the statute does not require him to record, so Ann's unrecorded deed fails against him.",
+  "why": "New York is a race-notice jurisdiction. Real Property Law § 291 makes an earlier unrecorded conveyance void against a subsequent purchaser who acquires in good faith for valuable consideration and whose own conveyance is first duly recorded. Ben meets both requirements, so he has priority over Ann's earlier deed.",
   "x": [
-   "This statute protects a later purchaser for value without notice; it does not make him record.",
-   "The statute displaces first in time when the first deed is unrecorded and the later buyer is protected.",
-   "A later deed wins only if its holder paid value without notice; lateness alone does nothing."
+   "Section 291 allows a qualifying later purchaser who records first to take priority over the earlier deed.",
+   "Section 291 requires the later purchaser to record first as well as acquire in good faith for value.",
+   "A later deed alone is not enough; good faith, valuable consideration, and first recording are required."
   ],
-  "src": "Fla. Stat. § 695.01(1)",
-  "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0695/Sections/0695.01.html",
+  "src": "N.Y. Real Property Law § 291",
+  "url": "https://www.nysenate.gov/legislation/laws/RPP/291",
   "app": true
  },
  {
@@ -127,7 +127,7 @@ const apps = [
    "Subsection (c) covers any person who makes or publishes such a notice; no broker is required."
   ],
   "src": "Fair Housing Act, 42 U.S.C. §§ 3603(b), 3604(c)",
-  "url": "https://www.law.cornell.edu/uscode/text/42/3603",
+  "url": "https://uscode.house.gov/us/usc/t42/chapter45.html",
   "app": true
  },
  {
@@ -211,7 +211,7 @@ const apps = [
    "The Act's rule does not depend on whether the vendor carried insurance."
   ],
   "src": "S.D. Codified Laws § 43-26-6 (Uniform Vendor and Purchaser Risk Act)",
-  "url": "https://sdlegislature.gov/api/Statutes/43-26-6.html",
+  "url": "https://sdlegislature.gov/Statutes/43-26-6",
   "app": true
  },
  {

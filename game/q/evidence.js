@@ -18,7 +18,7 @@ Q('ev-803-2', 'evidence', 'Hearsay', 'Which statement is an excited utterance?',
 Q('ev-804', 'evidence', 'Hearsay', 'The dying declaration exception applies in which proceedings?',
   'Homicide prosecutions and civil cases', 'Any criminal prosecution', 'Only cases where the declarant in fact died',
   'Rule 804(b)(2) applies "in a prosecution for homicide or in a civil case." The declarant must be unavailable but need not have died.', fre('804(b)(2)'));
-Q('ev-609', 'evidence', 'Presentation of evidence', 'A witness has a three-year-old misdemeanor conviction for making a false statement. Offered to impeach, the court:',
+Q('ev-609', 'evidence', 'Presentation of evidence', 'A witness has a three-year-old misdemeanor conviction for an offense whose elements require proof that the witness knowingly made a false statement. Offered to impeach, the court:',
   'Must admit it', 'May admit it after Rule 403 balancing', 'Must exclude it because it is not a felony',
   'For any crime "regardless of the punishment," the evidence "must be admitted" if the court can readily determine that an element was a dishonest act or false statement.', fre('609(a)(2)'));
 Q('ev-409', 'evidence', 'Relevancy', '"I\'ll pay your hospital bill. I ran the red light." Offered to prove liability, what does Rule 409 keep out?',
@@ -37,8 +37,8 @@ Q('ev-1002', 'evidence', 'Writings, recordings, photographs', 'To prove the cont
   'The original', 'Testimony from anyone who read it', 'A sworn summary',
   'Rule 1002: "An original writing, recording, or photograph is required in order to prove its content unless these rules or a federal statute provides otherwise."', fre('1002'));
 Q('ev-606', 'evidence', 'Presentation of evidence', 'In an inquiry into a verdict\'s validity, a juror may testify that:',
-  'Extraneous prejudicial information reached the jury', 'A juror misunderstood the instructions', 'Jurors pressured each other while deliberating',
-  'Rule 606(b) bars testimony about deliberations and mental processes, except extraneous prejudicial information, outside influence, or a mistake on the verdict form.', fre('606(b)'));
+  'Extraneous prejudicial information was improperly brought to the jury\'s attention', 'A juror misunderstood the instructions', 'Jurors pressured each other while deliberating',
+  'Rule 606(b) bars testimony about deliberations and mental processes, but permits testimony about whether extraneous prejudicial information was improperly brought to the jury\'s attention, an outside influence was improperly brought to bear, or a mistake was made entering the verdict form.', fre('606(b)'));
 Q('ev-601', 'evidence', 'Presentation of evidence', 'In a federal diversity case on a state-law claim, which law governs a witness\'s competency?',
   'State law', 'Federal common law', 'The trial judge\'s discretion',
   'Rule 601: "in a civil case, state law governs the witness\'s competency regarding a claim or defense for which state law supplies the rule of decision."', fre('601'));

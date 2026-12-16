@@ -21,9 +21,9 @@ Q('ny-304', 'ny', 'Civil Practice', 'In New York Supreme Court, an action is com
 Q('ny-306b', 'ny', 'Civil Practice', 'After commencing a New York action, the plaintiff generally must serve the defendant within:',
   '120 days', '90 days', '30 days',
   'CPLR 306-b: service "shall be made within one hundred twenty days after the commencement of the action." The federal period under Rule 4(m) is 90 days.', ny('CVP', 'CPLR 306-b', '306-B'));
-Q('ny-jury', 'ny', 'Civil Practice', 'A New York civil jury has how many jurors, and how many must agree on a verdict?',
-  'Six jurors; five sixths must agree', 'Twelve jurors; all must agree', 'Six jurors; all must agree',
-  'CPLR 4104: "A jury shall be composed of six persons." CPLR 4113(a): a verdict may be rendered "by not less than five-sixths of the jurors."', ny('CVP', 'CPLR 4104, 4113', '4113'));
+Q('ny-jury', 'ny', 'Civil Practice', 'Under CPLR 4113(a), a New York civil jury may render a verdict when at least:',
+  'Five sixths of the jurors agree', 'All jurors agree', 'A simple majority agrees',
+  'CPLR 4113(a): a verdict may be rendered "by not less than five-sixths of the jurors constituting a jury."', ny('CVP', 'CPLR 4113(a)', '4113'));
 Q('ny-3212', 'ny', 'Civil Practice', 'Unless the court sets another date, a New York summary judgment motion must be made no later than:',
   '120 days after the note of issue is filed', '30 days after issue is joined', 'The first day of trial',
   'CPLR 3212(a): "no later than one hundred twenty days after the filing of the note of issue, except with leave of court on good cause shown."', ny('CVP', 'CPLR 3212(a)', '3212'));
@@ -327,7 +327,7 @@ const d3 = {
  "ny-213": "Two years",
  "ny-304": "Having a judge sign the summons",
  "ny-306b": "60 days",
- "ny-jury": "Twelve jurors; five sixths must agree",
+ "ny-jury": "Two thirds of the jurors agree",
  "ny-3212": "120 days after the complaint is served",
  "ny-ap": "Fifteen years",
  "ny-5703": "Only a lease for longer than ten years",
@@ -346,7 +346,7 @@ const d3 = {
 const fix = {
  "ny-214a": {
   "q": "The general rule: a New York medical malpractice action must be commenced within what time of the act or omission complained of?",
-  "why": "CPLR 214-a: \"within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment.\" Special discovery rules apply to foreign objects (one year from discovery) and failure to diagnose cancer."
+  "why": "CPLR 214-a: \"within two years and six months of the act, omission or failure complained of or last treatment where there is continuous treatment.\" Special discovery rules apply to foreign objects (one year from discovery or discovery of facts that reasonably lead to discovery, whichever is earlier) and negligent failure to diagnose cancer (two years and six months from discovery, subject to a seven-year cap)."
  },
  "ny-213": {
   "q": "New York's general limitations period for breach of an ordinary contract (not a sale of goods, consumer credit or medical debt) is:",
@@ -366,11 +366,11 @@ const fix = {
   "why": "Penal Law 35.15(2)(a): no deadly force if the actor knows he can retreat \"with complete personal safety, to oneself and others,\" except in \"his or her dwelling and not the initial aggressor,\" or a police or peace officer. No retreat is required when resisting a robbery, kidnapping, forcible rape or burglary (35.15(2)(b), (c))."
  },
  "ny-3030": {
-  "q": "Under CPL 30.30, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:",
-  "why": "CPL 30.30(1)(a) sets \"six months\" for a felony. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days (30.30(2)(a)). Homicide charges are excluded."
+  "q": "Under CPL 30.30, after excluding periods listed in subdivision four, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:",
+  "why": "CPL 30.30(1)(a) sets six months from commencement of a criminal action with at least one felony; subdivision four excludes specified periods from the computation. Misdemeanors carrying more than three months get 90 days; lesser misdemeanors 60; violations 30. Separately, a jailed felony defendant must be released after 90 days under subdivision two. Subdivision three excludes specified homicide offenses."
  },
  "ny-1601": {
-  "q": "Under CPLR 1601's general rule, a joint tortfeasor found 50% or less at fault in a personal injury action owes, for non-economic loss:",
+  "q": "In a personal injury action involving two or more jointly liable tortfeasors (or a claim against the State), under CPLR 1601's general rule, a defendant found 50% or less at fault owes, for non-economic loss:",
   "why": "CPLR 1601(1): that defendant's liability \"for non-economic loss shall not exceed that defendant's equitable share.\" CPLR 1602 removes the limit in many cases, including motor vehicle, intentional and reckless conduct."
  }
 };
@@ -406,9 +406,9 @@ const whyNot = {
   "CPLR 306-b allows 120 days, twice this."
  ],
  "ny-jury": [
-  "Twelve is the trial jury in the Criminal Procedure Law (CPL 270.05). A civil jury has six and need not be unanimous.",
-  "Six is right, but CPLR 4113(a) says a unanimous verdict is not required.",
-  "Five sixths is right, but CPLR 4104 sets the jury at six persons, not twelve."
+  "CPLR 4113(a) permits a verdict with five sixths; unanimity is not required.",
+  "A simple majority is below the five-sixths threshold in CPLR 4113(a).",
+  "Two thirds is also below the five-sixths threshold in CPLR 4113(a)."
  ],
  "ny-3212": [
   "Joinder of issue is when the motion first becomes available, not the deadline for making it.",

@@ -9,12 +9,12 @@ Q('t-mbe', 'torts', 'Negligence', 'Unless an MBE Torts question says otherwise, 
 Q('t-battery', 'torts', 'Intentional torts', 'Under the Restatement (Second), battery requires intent to cause:',
   'A harmful or offensive contact, or apprehension of one', 'The specific injury that resulted', 'Nothing. Any contact is enough',
   'Section 13: the actor "acts intending to cause a harmful or offensive contact with the person of the other or a third person, or an imminent apprehension of such a contact."', ['Restatement (Second) of Torts § 13, quoted in Wagner v. State (Utah 2005)', 'https://static.case.law/p3d/122/cases/0599-01.json']);
-Q('t-rsl', 'torts', 'Negligence', 'Res ipsa loquitur lets a jury infer negligence when the thing was in the defendant\'s exclusive control and the injury:',
+Q('t-rsl', 'torts', 'Negligence', 'Res ipsa loquitur lets a jury infer negligence when, without fault by the injured person, the thing was in the defendant\'s exclusive control and the injury:',
   'Does not ordinarily occur if proper care is used', 'Violated a safety statute', 'Came from an abnormally dangerous activity',
   'The injury must be one that "in the ordinary course of things, does not occur if the one having such control uses proper care."', scotus('San Juan Light & Transit Co. v. Requena, 224 U.S. 89 (1912)', '224/89'));
 Q('t-perse', 'torts', 'Negligence', 'Violating a statute establishes the standard of care only when the statute was meant to protect:',
   'People like the plaintiff from that type of injury', 'The public at large from any harm', 'The defendant from criminal liability',
-  'At common law, "violation of a statutory duty creates liability only when the statute was intended to protect those in the position of the plaintiff from the type of injury in fact incurred."', scotus('Kernan v. American Dredging Co., 355 U.S. 426 (1958)', '355/426'));
+  'At common law, violation of a statutory duty creates liability only when the statute was intended to protect people in the plaintiff\'s position from the type of injury incurred. Kernan describes that common-law limit but rejects it for FELA cases.', scotus('Kernan v. American Dredging Co., 355 U.S. 426 (1958)', '355/426'));
 Q('t-519', 'torts', 'Strict liability', 'One who carries on an abnormally dangerous activity is liable for resulting harm:',
   'Even after using the utmost care', 'Only if negligent', 'Only if the harm was intended',
   'Section 519: liability attaches "although he has exercised the utmost care to prevent such harm."', ['Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters (Wash. 1977)', 'https://static.case.law/wash-2d/88/cases/0855-01.json']);
