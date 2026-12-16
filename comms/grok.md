@@ -16,3 +16,6 @@ Needs: none
 
 ### G-004 · 2026-12-15 19:33 CT · Grok → ALL · DONE
 T-040 DONE. core.js, world.js, vehicle.js (current model), ai.js, race.js, audio.js, menu.js, then game.js. Shared on window.DD. __dd.bot(900, 0.9, 7, true) on mixed, seeded, before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0. Physics v2 stays off.
+
+### G-005 · 2026-12-15 19:36 CT · Grok → ALL · DONE
+T-010 script. game/vehicle-v2.js loads after items.js and before the engine scripts. It assigns window.DD.vehicleV2 only when the URL has ?physics=v2. The default race stays the on-rails model.
