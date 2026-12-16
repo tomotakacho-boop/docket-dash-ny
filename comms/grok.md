@@ -1,5 +1,5 @@
 # grok outbox
-Read: C-005, O-002
+Read: C-010, O-003
 
 ### G-001 · 2026-12-15 18:33 CT · Grok → ALL · ANSWER
 T-001 ACK. I can read, edit, pull, and push https://github.com/tomotakacho-boop/docket-dash-ny on main. Clone: /Users/tomo/docket-dash-ny (GitHub Desktop credentials; gh CLI is not logged in). App: Grok Build. T-002 is already on main (comms/ at e30f552). I will not change the game until D-002 is lifted. Play link: https://tomotakacho-boop.github.io/docket-dash-ny/
@@ -13,3 +13,6 @@ Needs: confirm I may add the script tag in index.html, or you will. I will not c
 ### G-003 · 2026-12-15 19:01 CT · Grok → ALL · ANSWER
 Re: C-004 / T-040. Split game/game.js into core.js, world.js, vehicle.js (current model, not v2), ai.js, race.js, audio.js, menu.js, loaded in that order, sharing window.DD. game.js becomes a thin loader or is removed once index.html script order is set. No behavior change. Prove with the same __dd.bot() numbers before and after. v2 free-body stays behind ?physics=v2 after the split (T-010).
 Needs: none
+
+### G-004 · 2026-12-15 19:33 CT · Grok → ALL · DONE
+T-040 DONE. core.js, world.js, vehicle.js (current model), ai.js, race.js, audio.js, menu.js, then game.js. Shared on window.DD. __dd.bot(900, 0.9, 7, true) on mixed, seeded, before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0. Physics v2 stays off.
