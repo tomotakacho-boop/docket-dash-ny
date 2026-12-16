@@ -88,3 +88,7 @@ T-081 DONE. The music menu is Off, Street, or Night. Street keeps the current gr
 [creative] Night lowers the tempo and closes the filter so the same race sits under a quieter street.
 
 T-085 DONE. The player car reads DDCosmetics.get(): body, two paints, pattern, number, topper, and trail. A missing cosmetic falls back to the usual kart.
+
+T-086 DONE. A faint ghost replays your best lap for that pack and track. It is saved in the browser, stays out of the tutorial, and is not a multiplayer car.
+
+[creative] The ghost is local and translucent so a time trial can be chased without adding another rival.
