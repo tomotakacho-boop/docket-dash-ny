@@ -116,3 +116,5 @@ STEP0 DONE 12749fb
 T-160 DONE: added the short tutorial layout to `game/tracks.js` with length/width guidance, a marked drift-turn fraction, and one box-line fraction; loaded the track data before the engine. Track-shape assertions and `node tools/check-all.js` pass (132 gates).
 
 T-161 DONE: added four `tut-` questions in `game/tutorial-questions.js`, kept them outside `BAR_DATA`/SRS, and loaded `DDTutorialQuestions` for Grok's tutorial engine. `node tools/test-tutorial-questions.js` and `node tools/check-all.js` pass (135 gates).
+
+T-130 DONE: added original beta LSAT, GRE, and MCAT packs with 40+ questions each across their assigned subjects; sharpened GRE source links to specific open concepts and labeled hypothetical reading prompts accurately. `node tools/check-packs.js`, `node tools/check-pack-content.js`, and `node tools/check-all.js` pass (149 gates after latest main changes).
