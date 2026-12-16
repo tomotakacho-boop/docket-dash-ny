@@ -192,6 +192,17 @@ DD.update = function update(dt) {
     if (!r.done && r.z >= DD.finishS()) r.done = DD.raceT || .001;
     if (racing && Math.abs(r.z - DD.dist) < 3.8 && Math.abs(r.off - DD.d) * DD.HALF < 2.5) { const bump = (DD.d < r.off ? -1 : 1); DD.d += bump * dt * .9; DD.slip += bump * .85; if (r.z > DD.dist && DD.speed > r.speed) DD.speed = r.speed * .96; }
   });
+  if (DD.vehicleV2 && DD.v2body && DD.contact) {
+    DD.frame(DD.dist, DD.F0);
+    const along = DD.v2body.vx * DD.F0.t.x + DD.v2body.vz * DD.F0.t.z;
+    const lat = DD.v2body.vx * DD.F0.r.x + DD.v2body.vz * DD.F0.r.z;
+    const player = {dist: DD.dist, d: DD.d, speed: along, slip: lat / DD.HALF, heading: -DD.v2yaw};
+    DD.contact.race(player, DD.rivals, {half: DD.HALF, loop: DD.S.len});
+    DD.v2body.vx = DD.F0.t.x * player.speed + DD.F0.r.x * player.slip * DD.HALF;
+    DD.v2body.vz = DD.F0.t.z * player.speed + DD.F0.r.z * player.slip * DD.HALF;
+    DD.speed = DD.vehicleV2.speed(DD.v2body);
+    DD.rivals.forEach(r => { if (r.vl) r.off += r.vl / DD.HALF * dt; });
+  }
 
   if (DD.incomingT > 0) { DD.incomingT -= dt; if (DD.incomingT <= 0 && racing) { const i = DD.items.indexOf('Objection'); if (i >= 0) { DD.items.splice(i, 1); DD.toast('Overruled', 'Your Objection blocked ' + DD.incomingFrom); DD.beep(880, .12); DD.hud(true); } else { DD.spinP = .9; DD.speed *= .55; DD.boostT = 0; DD.toast('Sustained', DD.incomingFrom + ' spun you out'); DD.beep(200, .25, 'sawtooth'); } } }
   DD.spinP = Math.max(0, DD.spinP - dt);
