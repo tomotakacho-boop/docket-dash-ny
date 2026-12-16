@@ -1,0 +1,25 @@
+/* On-screen controls (ui/controls-hint.js). Desktop only; touch screens use the labelled touch buttons. */
+#hud #ctl-hint{position:fixed;z-index:5;pointer-events:none;font-family:var(--body,inherit);color:var(--paper)}
+#ctl-hint[data-view=none]{display:none}
+#ctl-hint .ch-full{display:none}
+#ctl-hint .ch-list{display:none}
+#ctl-hint[data-view=full] .ch-full{display:block;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(92vw,560px);padding:16px 18px;background:var(--glass);border:1px solid var(--edge);border-radius:4px;animation:ch-in .25s ease-out}
+#ctl-hint[data-view=compact] .ch-list{display:grid;position:fixed;left:14px;top:60px;gap:5px;padding:8px 10px;background:var(--glass);border:1px solid var(--edge);border-radius:3px}
+#ctl-hint h3{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--taxi)}
+#ctl-hint .ch-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;padding:5px 0;font-size:14px}
+#ctl-hint .ch-caps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#ctl-hint kbd{display:inline-block;min-width:26px;padding:3px 7px;border:1px solid var(--edge);border-bottom-width:3px;border-radius:4px;background:var(--asphalt-2,#23262d);font:800 12px/1.2 var(--body,inherit);text-align:center;color:var(--paper)}
+#ctl-hint .ch-alt{font-size:11px;color:var(--muted)}
+#ctl-hint .ch-tip{margin:10px 0 0;font-size:12px;color:var(--muted)}
+#ctl-hint .ch-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#ctl-hint .ch-hide{font-size:10px;letter-spacing:.1em;color:var(--muted);opacity:.7;text-align:right}
+/* contextual cues: the item key lights up when you hold one; the drift key lights while you slide */
+#ctl-hint.has-item .ch-item[data-id=item]{color:var(--taxi)}
+#ctl-hint.has-item .ch-item[data-id=item] kbd{border-color:var(--taxi);color:var(--taxi);animation:ch-pulse 1.1s ease-in-out infinite}
+#ctl-hint.is-drifting .ch-item[data-id=drift]{color:var(--mt-2,#39e5ff)}
+#ctl-hint.is-drifting .ch-item[data-id=drift] kbd{border-color:var(--mt-2,#39e5ff)}
+@keyframes ch-in{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes ch-pulse{50%{box-shadow:0 0 0 3px rgba(246,196,51,.35)}}
+@media (prefers-reduced-motion:reduce){#ctl-hint[data-view=full] .ch-full{animation:none}#ctl-hint .ch-item kbd{animation:none!important}}
+@media (pointer:coarse){#ctl-hint{display:none!important}}
+@media (max-width:760px){#ctl-hint[data-view=compact] .ch-list{top:auto;bottom:14px}}

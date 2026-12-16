@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Docket Dash New York</title>
 <meta name="claude:search" content="Docket Dash is a kart racing study game for the New York bar exam. You drive a kart around a three-lap track; crossing a line of docket boxes freezes the race and shows a four-option law question (short rule recall or a fact pattern), and a right answer wins an item such as a nitro boost. Missed rules come back within a lap, and a race report lists every rule with its source. A cartoon 3D arcade racer with animal drivers, drifting, boost pads, music and a different New York setting for each subject, from a courthouse square to a neon avenue at night. Also called a bar exam racing game, MBE quiz racer or law flashcard kart game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +21,14 @@
 <link rel="stylesheet" href="ui/garage.css">
 <link rel="stylesheet" href="ui/carpreview.css">
 <link rel="stylesheet" href="ui/menu-polish.css">
+<link rel="stylesheet" href="ui/study.css">
+<link rel="stylesheet" href="ui/phone.css">
+<link rel="stylesheet" href="ui/a11y.css">
+<link rel="stylesheet" href="ui/controls-hint.css">
 <link rel="stylesheet" href="ui/results.css">
 </head>
 <body>
-<canvas id="cv" aria-label="Race track"></canvas>
+<canvas id="cv" tabindex="-1" aria-label="Race track"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <p id="nogl" class="hidden">This game needs WebGL, which this browser or device has switched off.</p>
 
@@ -44,6 +48,7 @@
 
     <section aria-labelledby="pick">
       <section id="daily" aria-label="Today's Docket"></section>
+      <section id="study" aria-label="Study progress"></section>
       <div class="ccrow"><span class="cclabel">Driver</span><div id="drivers" role="group" aria-label="Driver"></div></div>
       <h2 id="pick">Pick a track</h2>
       <p class="scene" style="margin:0 0 12px">Now showing: <span id="scene"></span></p>
@@ -52,6 +57,7 @@
     </section>
 
     <div class="keys" aria-label="Controls">
+      <span class="keys-touch">Touch: left and right to steer, DRIFT to hop and hold, ITEM to use, BRAKE to slow, tap an answer.</span>
       <span><kbd>←</kbd> <kbd>→</kbd> steer</span>
       <span><kbd>↓</kbd> brake</span>
       <span><kbd>Shift</kbd> or <kbd>Z</kbd> hop into a drift</span>
@@ -108,7 +114,7 @@
       <button class="ans" type="button"><b>C</b><span></span></button>
       <button class="ans" type="button"><b>D</b><span></span></button>
     </div>
-    <div id="quizout" class="hidden">
+    <div id="quizout" class="hidden" role="group" aria-labelledby="quizhead" aria-describedby="quizwhy">
       <h3 id="quizhead"></h3>
       <p id="quizwhy"></p><p id="quizx" class="hidden"></p>
       <p style="font-size:14px">Source: <a id="quizsrc" target="_blank" rel="noopener"></a></p>
@@ -164,6 +170,7 @@
 <script src="engine-audio.js"></script>
 <script src="liveries.js"></script>
 <script src="tracks.js"></script>
+<script src="srs.js"></script>
 <script src="core.js"></script>
 <script src="world.js"></script>
 <script src="vehicle.js"></script>
@@ -183,5 +190,7 @@
 <script src="ui/garage.js"></script>
 <script src="ui/carpreview.js"></script>
 <script src="ui/results.js"></script>
+<script src="ui/study.js"></script>
+<script src="ui/controls-hint.js"></script>
 </body>
 </html>
