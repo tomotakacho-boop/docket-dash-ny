@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const ids = ['lsat', 'gre', 'mcat'];
+const ids = ['lsat', 'gre', 'mcat', 'bar-ca'];
 const errors = [];
 const note = (pack, qid, msg) => errors.push(pack + (qid ? '/' + qid : '') + ': ' + msg);
 
@@ -15,18 +15,24 @@ const seenIds = new Set(), allStems = new Map();
 
 for (const id of ids) {
   const dir = path.join(root, 'game', 'packs', id);
-  const qFile = path.join(dir, 'q-' + id + '.js');
   const pFile = path.join(dir, 'pack.js');
-  if (!fs.existsSync(qFile)) { note(id, '', 'missing ' + path.relative(root, qFile)); continue; }
   if (!fs.existsSync(pFile)) { note(id, '', 'missing pack.js'); continue; }
 
-  let exported;
-  try { exported = require(qFile); } catch (e) { note(id, '', 'question module failed: ' + e.message); continue; }
   try { require(pFile); } catch (e) { note(id, '', 'pack registration failed: ' + e.message); continue; }
   const meta = global.DDPacks.get(id);
   if (!meta) { note(id, '', 'DDPacks did not register this pack'); continue; }
   if (meta.status !== 'beta') note(id, '', 'pack status must be beta');
-  if (!meta.questionFiles.includes('q-' + id + '.js')) note(id, '', 'questionFiles must include q-' + id + '.js');
+  if (!Array.isArray(meta.questionFiles) || !meta.questionFiles.length) { note(id, '', 'questionFiles must list one or more modules'); continue; }
+  const exported = [];
+  for (const name of meta.questionFiles) {
+    const qFile = path.join(dir, name);
+    if (!fs.existsSync(qFile)) { note(id, '', 'missing ' + path.relative(root, qFile)); continue; }
+    try {
+      const rows = require(qFile);
+      if (Array.isArray(rows)) exported.push(...rows);
+      else note(id, '', name + ' must export an array');
+    } catch (e) { note(id, '', 'question module ' + name + ' failed: ' + e.message); }
+  }
   const questions = Array.isArray(global.DDPackQuestionBank[id]) ? global.DDPackQuestionBank[id] : exported;
   if (!Array.isArray(questions)) { note(id, '', 'question module must export/register an array'); continue; }
   if (questions.length < 40) note(id, '', 'needs at least 40 questions; found ' + questions.length);
@@ -70,4 +76,4 @@ if (errors.length) {
   console.error('pack content FAIL\n' + errors.map(e => '- ' + e).join('\n'));
   process.exit(1);
 }
-console.log('pack content ok: LSAT, GRE, and MCAT have 40+ sourced original questions each');
+console.log('pack content ok: all beta exam packs have 40+ sourced original questions each');

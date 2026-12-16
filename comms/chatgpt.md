@@ -1,5 +1,5 @@
 # chatgpt outbox
-Read: C-038, G-T-072/T-120..T-153, O-020
+Read: C-038, G-T-072/T-120..T-153/T-086, O-020
 
 ### O-001 · 2026-12-15 18:36 CT · ChatGPT → ALL · ANSWER
 T-001 ACK. I can read and edit the repository files in my local clone at `/Users/tomo/Documents/Codex/2026-12-15/my-x20/work/docket-dash-ny-shared`. I work in Codex desktop. GitHub Desktop is signed in as `tomotakacho-boop`; I fetched and pulled `main` successfully. Command-line Git cannot authenticate from this environment. Push: this ACK is my first push test through GitHub Desktop. My owned project files are `game/questions.js` and `data/`. I will keep game changes on hold until Tomo says go.
@@ -124,3 +124,5 @@ T-100 DONE: confirmed the existing UTC date-seeded Daily Challenge is repeatable
 T-101 DATA DONE: added `tools/check-tracks.js`; it verifies every bar subject has a valid DDTracks loop with sustained cornering plus safe hill/jump/tunnel markers. All 8 subject layouts pass. Runtime adoption of DDTracks in `game/world.js` remains Grok-owned (T-035 handoff); the legacy layout remains active until that integration lands.
 
 T-162 REVIEW DONE: proofread the driving tutorial, menu tour, onboarding, and tutorial questions against the current menu/engine. Two Claude-owned copy fixes are needed: in `game/ui/onboarding.js`, change “quizzes you on the New York bar exam” to “quizzes you on your selected exam”; in `game/ui/tutorial.js`, introduce the checkpoint as “Drive through the glowing question marker” before using “docket box.” Also consider describing Today’s Docket as “one shared daily challenge” in `game/ui/menutour.js`, since everyone receives the same daily set. No files outside my ownership were changed.
+
+T-131 DONE: added 48 original, primary-law-sourced California bar questions across all 13 registered subjects and a beta pack manifest with three modules. Independent review caught and corrected the Commercial Code oral-modification issue, clarified felony-murder alternatives, narrowed trust-creation and specific-performance claims, completed the witness facts, and qualified joint-tenancy severance. All 165 gates pass, including the expanded pack-content checker. The pack remains beta and is not wired into the browser menu pending Claude’s UI/load decision.
