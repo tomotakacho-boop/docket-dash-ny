@@ -35,7 +35,7 @@ function unwrapDist(prev, s) {
   if (prev - cand > len * 0.5) cand += len;
   return cand;
 }
-/* Arrow keys through the existing vehicleV2 API. Not called unless that API is present. */
+/* Arrow keys through vehicleV2. Shift/Z charges DD.drift, and that charge is what makes the v2 car slide. Neither call runs unless vehicleV2 is present. */
 function driveV2(dt, racing) {
   const v2 = DD.vehicleV2;
   if (!DD.v2body) {
@@ -47,10 +47,30 @@ function driveV2(dt, racing) {
     });
     DD.v2ground = DD.F0.p.y;
     DD.v2yaw = 0;
+    if (DD.drift) DD.drift.reset();
   }
-  const steer = racing ? (DD.keys.right ? 1 : 0) - (DD.keys.left ? 1 : 0) : 0;
+  let steer = racing ? (DD.keys.right ? 1 : 0) - (DD.keys.left ? 1 : 0) : 0;
   const brake = !!(racing && DD.keys.brake);
-  v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake ? 0 : (racing ? 1 : 0), groundY: DD.v2ground}, dt);
+  let slidingCharge = false;
+  if (DD.drift) {
+    const mph = v2.PHYS.topMph[DD.v2body.cc] || v2.PHYS.topMph[100];
+    const top = mph / v2.PHYS.mphPerUnit;
+    const speedFrac = top > 0 ? v2.speed(DD.v2body) / top : 0;
+    DD.frame(DD.dist, DD.F0);
+    const dirNow = DD.drift.dir();
+    const onRoad = Math.abs(DD.d) < (DD.WALL - 1.6) / DD.HALF;
+    const sliding = onRoad && (Math.abs(DD.F0.k) > 0.0035 || steer === dirNow || (steer && steer !== dirNow));
+    const slide = DD.drift.step({
+      dt: dt, racing: !!racing, airborne: !!DD.v2body.airborne, speedFrac: speedFrac,
+      steer: steer, drift: !!(racing && DD.keys.drift), brake: brake, sliding: sliding
+    });
+    slidingCharge = slide.dir !== 0;
+    DD.driftDir = slide.dir;
+    DD.driftT = slide.charge;
+    DD.hop = slide.hop;
+    if (slidingCharge && Math.abs(steer) < 0.12) steer = slide.dir;
+  }
+  v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake ? 0 : (racing ? 1 : 0), drift: slidingCharge, groundY: DD.v2ground}, dt);
   DD.dist = unwrapDist(DD.dist, closestOnTrack(DD.v2body.x, DD.v2body.z));
   DD.frame(DD.dist, DD.F0);
   const rx = DD.v2body.x - DD.F0.p.x, rz = DD.v2body.z - DD.F0.p.z;
@@ -68,8 +88,8 @@ function driveV2(dt, racing) {
 DD.update = function update(dt) {
   DD.clock += dt; if (!DD.world) return;
   if (DD.state === 'quiz') { DD.quizT += dt; DD.$('#quizbar i').style.transform = 'scaleX(' + Math.max(0, 1 - DD.quizT / DD.cur.quick) + ')'; if (DD.quizT > DD.cur.quick) DD.show('#quizbonus', false); return; }
-  if (DD.state === 'menu' || DD.state === 'results' || DD.state === 'quizdone') { if (DD.vehicleV2 && DD.state !== 'quizdone') DD.v2body = null; return; }
-  if (DD.state === 'intro') { if (DD.vehicleV2) DD.v2body = null; DD.introT += dt; if (DD.introT >= 3.3) DD.beginCount(); return; }
+  if (DD.state === 'menu' || DD.state === 'results' || DD.state === 'quizdone') { if (DD.vehicleV2 && DD.state !== 'quizdone') { DD.v2body = null; if (DD.drift) DD.drift.reset(); } return; }
+  if (DD.state === 'intro') { if (DD.vehicleV2) { DD.v2body = null; if (DD.drift) DD.drift.reset(); } DD.introT += dt; if (DD.introT >= 3.3) DD.beginCount(); return; }
   if (DD.state === 'count') {
     if (DD.keys.drift && !DD.startPress) DD.startPress = DD.countT;
     const before = Math.ceil(DD.countT); DD.countT -= dt; const now = Math.ceil(DD.countT);
