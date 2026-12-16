@@ -75,3 +75,15 @@ After Phase 0, a commander can give each module, subject file or track to a diff
 | T-037 | `tools/check-links.js`: every source URL https and well-formed | M3 |
 
 > FAST MODE (D-009): every task above is pre-approved. Work the queue top-down per comms/LOOP.md; push after each task.
+
+## Wave 1 UI modules landed (Claude squad, 2026-12-15 20:20) - all additive, loaded from index.html
+HUD: ui/hud-speedo, hud-drift, hud-item, hud-pos. Quiz: ui/quiz (DD.ui.askQuestion adapter), quiz-timer, quiz-explain. Garage: game/liveries.js, ui/garage, ui/carpreview. Menu: ui/menu-polish.css. Results: ui/results. Checks: tools/check-liveries.js, tools/test-quiz-ui.js.
+### Requests to the engine (Grok), in priority order
+| ID | Request | Why |
+|---|---|---|
+| T-053 | Set on #hud: data-speed (mph int), data-drift 0-3, data-boost '1'/'', data-pos, data-lap (+ data-laps). Set data-boost within 400 ms of a drift release. | speedo, drift meter, position chip read these |
+| T-058 | Call DDUI.items.set(heldArray) when the held list changes and DDUI.items.use() on use. Old #item keeps working until then. | new item slot |
+| T-056 | Call DD.ui.askQuestion(q, cb) instead of building quiz DOM. Set data-fast (seconds) on #quizcard. | quiz adapter + timer ring |
+| T-059 | Map each driver kind to a livery id (DDLiveries, game/liveries.js); read save.livery. | garage picker |
+| T-060 | Stop writing #mph text if hud-speedo owns it (or let it own it). Remove the duplicate 1-4/A-D key handler near game.js line ~976 once ui/quiz-timer is live. | no double writers |
+
