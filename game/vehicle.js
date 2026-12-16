@@ -1,14 +1,75 @@
-/* Docket Dash vehicle. Current on-rails model. Physics v2 stays off. */
+/* Docket Dash vehicle. On-rails model by default. ?physics=v2 steps window.DD.vehicleV2 for the player. */
 'use strict';
 window.DD = window.DD || {};
 var DD = window.DD;
 if (!DD.noGl) {
 DD.tmpP = new DD.T.Vector3();
+/* Closest distance along the built spline. Used only while vehicleV2 is driving. */
+function closestOnTrack(x, z) {
+  const P = DD.S.P, NS = DD.NS, ds = DD.S.ds;
+  let best = 0, bestD = Infinity;
+  for (let i = 0; i < NS; i += 8) {
+    const p = P[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  for (let k = best - 8; k <= best + 8; k++) {
+    const i = (k % NS + NS) % NS, p = P[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  let bestS = best * ds, bestAlong = bestD;
+  for (const i0 of [best, (best + NS - 1) % NS]) {
+    const j = (i0 + 1) % NS, a = P[i0], b = P[j];
+    const abx = b.x - a.x, abz = b.z - a.z, ab2 = abx * abx + abz * abz || 1;
+    let t = ((x - a.x) * abx + (z - a.z) * abz) / ab2;
+    if (t < 0) t = 0; else if (t > 1) t = 1;
+    const cx = a.x + abx * t, cz = a.z + abz * t, d = (cx - x) * (cx - x) + (cz - z) * (cz - z);
+    if (d < bestAlong) { bestAlong = d; bestS = (i0 + t) * ds; }
+  }
+  if (bestS >= DD.S.len) bestS -= DD.S.len;
+  return bestS;
+}
+function unwrapDist(prev, s) {
+  const len = DD.S.len, base = prev - ((prev % len) + len) % len;
+  let cand = base + s;
+  if (cand - prev > len * 0.5) cand -= len;
+  if (prev - cand > len * 0.5) cand += len;
+  return cand;
+}
+/* Arrow keys through the existing vehicleV2 API. Not called unless that API is present. */
+function driveV2(dt, racing) {
+  const v2 = DD.vehicleV2;
+  if (!DD.v2body) {
+    DD.frame(DD.dist, DD.F0);
+    const lat = DD.d * DD.HALF, heading = Math.atan2(DD.F0.t.x, DD.F0.t.z);
+    DD.v2body = v2.create({
+      x: DD.F0.p.x + DD.F0.r.x * lat, y: DD.F0.p.y, z: DD.F0.p.z + DD.F0.r.z * lat,
+      heading: heading, speed: DD.speed, cc: DD.ccNow
+    });
+    DD.v2ground = DD.F0.p.y;
+    DD.v2yaw = 0;
+  }
+  const steer = racing ? (DD.keys.right ? 1 : 0) - (DD.keys.left ? 1 : 0) : 0;
+  const brake = !!(racing && DD.keys.brake);
+  v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake ? 0 : (racing ? 1 : 0), groundY: DD.v2ground}, dt);
+  DD.dist = unwrapDist(DD.dist, closestOnTrack(DD.v2body.x, DD.v2body.z));
+  DD.frame(DD.dist, DD.F0);
+  const rx = DD.v2body.x - DD.F0.p.x, rz = DD.v2body.z - DD.F0.p.z;
+  DD.d = (rx * DD.F0.r.x + rz * DD.F0.r.z) / DD.HALF;
+  DD.v2body.y = DD.F0.p.y;
+  DD.v2ground = DD.F0.p.y;
+  DD.speed = v2.speed(DD.v2body);
+  DD.steerV = steer;
+  let yaw = Math.atan2(DD.F0.t.x, DD.F0.t.z) - DD.v2body.heading;
+  const pi = Math.PI;
+  if (yaw > pi) yaw -= pi * 2;
+  if (yaw < -pi) yaw += pi * 2;
+  DD.v2yaw = yaw;
+}
 DD.update = function update(dt) {
   DD.clock += dt; if (!DD.world) return;
   if (DD.state === 'quiz') { DD.quizT += dt; DD.$('#quizbar i').style.transform = 'scaleX(' + Math.max(0, 1 - DD.quizT / DD.cur.quick) + ')'; if (DD.quizT > DD.cur.quick) DD.show('#quizbonus', false); return; }
-  if (DD.state === 'menu' || DD.state === 'results' || DD.state === 'quizdone') return;
-  if (DD.state === 'intro') { DD.introT += dt; if (DD.introT >= 3.3) DD.beginCount(); return; }
+  if (DD.state === 'menu' || DD.state === 'results' || DD.state === 'quizdone') { if (DD.vehicleV2 && DD.state !== 'quizdone') DD.v2body = null; return; }
+  if (DD.state === 'intro') { if (DD.vehicleV2) DD.v2body = null; DD.introT += dt; if (DD.introT >= 3.3) DD.beginCount(); return; }
   if (DD.state === 'count') {
     if (DD.keys.drift && !DD.startPress) DD.startPress = DD.countT;
     const before = Math.ceil(DD.countT); DD.countT -= dt; const now = Math.ceil(DD.countT);
@@ -20,6 +81,9 @@ DD.update = function update(dt) {
   }
   const racing = DD.state === 'race';
   if (racing) DD.raceT += dt; else DD.finT += dt;
+  const prev = DD.dist;
+  if (DD.vehicleV2) driveV2(dt, racing);
+  else {
   DD.frame(DD.dist, DD.F0); const sp = DD.speed / DD.MAXS, steer = racing ? (DD.keys.right ? 1 : 0) - (DD.keys.left ? 1 : 0) : 0;
   /* drift: hop in (Shift/Z or trail-brake), hold a slide to charge mini-turbo, release to snap out. Boost is earned, not given. */
   const wantDrift = racing && DD.airT < 0 && sp > .38 && (DD.keys.drift || (DD.keys.brake && steer && sp > .5));
@@ -78,7 +142,8 @@ DD.update = function update(dt) {
     DD.speed = Math.min(cap, DD.speed + DD.ACCEL * (DD.boostT > 0 ? 1.85 : 1) * (.38 + .62 * load) * dt);
     if (DD.driftDir) DD.speed -= DD.MAXS * .12 * dt;
   } else if (DD.airT >= 0) DD.speed = Math.max(DD.speed * (1 - dt * .08), DD.speed - DD.ACCEL * .15 * dt);
-  const prev = DD.dist; DD.dist += DD.speed * dt;
+  DD.dist += DD.speed * dt;
+  }
 
   DD.rivals.forEach(r => {
     r.boostT = Math.max(0, r.boostT - dt); r.slowT = Math.max(0, r.slowT - dt); r.spinT = Math.max(0, r.spinT - dt);
@@ -133,7 +198,7 @@ DD.placeAll = function placeAll(dt) {
     DD.camP.lerp(DD.wantP, DD.camInit ? 1 - Math.exp(-dt * 2) : 1); DD.camL.lerp(DD.wantL, DD.camInit ? 1 - Math.exp(-dt * 2) : 1); DD.camInit = true; DD.fov = DD.lerp(DD.fov, base, .05);
   } else {
     const sp = DD.speed / DD.MAXS, pk = DD.live.player; pk.g.visible = true;
-    const air = DD.airT >= 0 ? DD.airT / DD.AIR : 0, yaw = DD.steerV * .16 + DD.driftDir * .38 + DD.clamp(DD.slip, -1.4, 1.4) * .26 + (air ? air * air * (3 - 2 * air) * Math.PI * (DD.trick ? 4 : 2) : 0) + (DD.spinP > 0 ? (1 - DD.spinP / .9) * Math.PI * 4 : 0), lift = (DD.hop > 0 ? Math.sin((1 - DD.hop / DD.HOP) * Math.PI) * .35 : 0) + (air ? Math.sin(air * Math.PI) * 4.6 : 0);
+    const air = DD.airT >= 0 ? DD.airT / DD.AIR : 0, yaw = DD.vehicleV2 && DD.v2body ? DD.v2yaw : DD.steerV * .16 + DD.driftDir * .38 + DD.clamp(DD.slip, -1.4, 1.4) * .26 + (air ? air * air * (3 - 2 * air) * Math.PI * (DD.trick ? 4 : 2) : 0) + (DD.spinP > 0 ? (1 - DD.spinP / .9) * Math.PI * 4 : 0), lift = (DD.hop > 0 ? Math.sin((1 - DD.hop / DD.HOP) * Math.PI) * .35 : 0) + (air ? Math.sin(air * Math.PI) * 4.6 : 0);
     const blink = DD.stunT > 0 && Math.floor(DD.clock * 14) % 2; pk.body.visible = !blink;
     DD.placeKart(pk, DD.dist, DD.d, yaw, -DD.steerV * .05 - DD.driftDir * .08 - DD.clamp(DD.slip, -1.2, 1.2) * .11, lift + (DD.speed > 1 ? Math.sin(DD.clock * 38) * .015 : 0) + (DD.state === 'finish' && DD.finalPlace <= 3 ? Math.abs(Math.sin(DD.finT * 7)) * .9 : 0));
     pk.wheels.forEach(w => w.g.rotation.x += DD.speed * dt / w.r); pk.pivots.forEach(p => p.rotation.y = -DD.steerV * .4); pk.head.rotation.y = -DD.steerV * .45; pk.head.rotation.z = DD.steerV * .12; if (pk.g.userData.tassel) pk.g.userData.tassel.rotation.z = Math.sin(DD.clock * 9) * .25 * sp + DD.steerV * .5; if (pk.g.userData.scarf) { pk.g.userData.scarf.rotation.x = -.15 - Math.min(1.2, sp) * .28 + Math.sin(DD.clock * 16) * .06 * sp; pk.g.userData.scarf.rotation.y = DD.steerV * .4; }
