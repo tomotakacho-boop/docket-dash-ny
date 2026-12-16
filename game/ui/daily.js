@@ -1,23 +1,37 @@
-/* Daily Challenge card (owner: Claude). window.DDUI.daily = { render(host, api), seedForDay(day), ids(day), result(), record(res) }.
-   Same 12 questions for everyone on a calendar day: DDSRS.buildSeeded(pool, [], seedForDay(day), 12), then easy to hard by q.lvl (stable).
-   Results: localStorage 'docketdash.daily' = [{day, correct, total}], last 30 days. Builds DOM with createElement/textContent only. */
+/* Daily Challenge card. window.DDUI.daily = { render(host, api), seedForDay(day, packId), ids(day), result(), record(res) }.
+   A stable set is generated per exam pack and UTC day, then ordered easy to hard. Bar-NY keeps its existing seed and storage key.
+   Other packs use isolated local histories at docketdash.<packId>.daily. */
 (function (root) {
   'use strict';
   var KEY = 'docketdash.daily', COUNT = 12, KEEP = 30, DAY_MS = 864e5;
   var dayNow = function () { return Math.floor(Date.now() / DAY_MS); };   /* UTC day: same 12 questions everywhere */
 
+  function activePackId() {
+    try { if (root.DD && typeof root.DD.packId === 'function') return root.DD.packId() || 'bar-ny'; } catch (e) {}
+    try { var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active(); if (p && p.id) return p.id; } catch (e) {}
+    return 'bar-ny';
+  }
+  function storageKey(id) { return !id || id === 'bar-ny' ? KEY : 'docketdash.' + id + '.daily'; }
+  function poolNow() {
+    var data = root.DD && root.DD.D;
+    if (data && Array.isArray(data.questions)) return data.questions;
+    return root.BAR_DATA && Array.isArray(root.BAR_DATA.questions) ? root.BAR_DATA.questions : [];
+  }
+
   /* Fixed string hash (FNV-1a) of 'ddny-daily-' + day. Same on every device. */
-  function seedForDay(day) {
-    var s = 'ddny-daily-' + Math.floor(Number(day) || 0), h = 2166136261;
+  function seedForDay(day, packId) {
+    var id = packId || activePackId();
+    /* Preserve the original flagship seed exactly so current players keep today’s existing bar-NY set. */
+    var s = id === 'bar-ny' ? 'ddny-daily-' + Math.floor(Number(day) || 0) : 'ddny-daily-' + id + '-' + Math.floor(Number(day) || 0), h = 2166136261;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
 
   function ids(day) {
-    var srs = root.DDSRS, data = root.BAR_DATA;
-    if (!srs || !srs.buildSeeded || !data || !data.questions) return [];
+    var srs = root.DDSRS, pool = poolNow();
+    if (!srs || !srs.buildSeeded || !pool.length) return [];
     try {
-      var pool = data.questions, order = srs.buildSeeded(pool, [], seedForDay(day), COUNT), lvl = {};
+      var order = srs.buildSeeded(pool, [], seedForDay(day), COUNT), lvl = {};
       pool.forEach(function (q) { if (q && typeof q === 'object') lvl[q.id] = (q.lvl >= 1 && q.lvl <= 3) ? q.lvl : 2; });
       return order.map(function (id, i) { return { id: id, i: i }; })
         .sort(function (a, b) { return (lvl[a.id] || 2) - (lvl[b.id] || 2) || a.i - b.i; })
@@ -29,20 +43,20 @@
     return !!r && typeof r === 'object' && Number.isInteger(r.day) && r.day >= 0 && Number.isInteger(r.total) && r.total > 0 && r.total <= 100 &&
       Number.isInteger(r.correct) && r.correct >= 0 && r.correct <= r.total;
   }
-  function load() {
+  function load(id) {
     try {
-      var v = JSON.parse(root.localStorage.getItem(KEY) || '[]'), seen = {};
+      var v = JSON.parse(root.localStorage.getItem(storageKey(id || activePackId())) || '[]'), seen = {};
       if (!Array.isArray(v)) return [];
       return v.filter(function (r) { if (!valid(r) || seen[r.day]) return false; seen[r.day] = 1; return true; })
         .map(function (r) { return { day: r.day, correct: r.correct, total: r.total }; });
     } catch (e) { return []; }
   }
-  function save(list) {
-    try { list.sort(function (a, b) { return a.day - b.day; }); root.localStorage.setItem(KEY, JSON.stringify(list.slice(-KEEP))); return true; } catch (e) { return false; }
+  function save(list, id) {
+    try { list.sort(function (a, b) { return a.day - b.day; }); root.localStorage.setItem(storageKey(id || activePackId()), JSON.stringify(list.slice(-KEEP))); return true; } catch (e) { return false; }
   }
 
   function result() {
-    var d = dayNow(), l = load();
+    var d = dayNow(), l = load(activePackId());
     for (var i = 0; i < l.length; i++) if (l[i].day === d) return l[i];
     return null;
   }
@@ -50,12 +64,13 @@
   /* res: {correct, total, day?}. Day defaults to today. A better score on the same day replaces the old one. */
   function record(res) {
     if (!res || typeof res !== 'object') return false;
+    var packId = res.packId || activePackId();
     var r = { day: res.day === undefined ? dayNow() : res.day, correct: res.correct, total: res.total };
     if (!valid(r)) return false;
-    var l = load(), i, found = false;
+    var l = load(packId), i, found = false;
     for (i = 0; i < l.length; i++) if (l[i].day === r.day) { found = true; if (r.correct > l[i].correct) l[i] = r; }
     if (!found) l.push(r);
-    var ok = save(l);
+    var ok = save(l, packId);
     try { if (root.DDProgress && root.DDProgress.checkIn) root.DDProgress.checkIn(r.day); } catch (e) {}
     try { if (host0 && api0) draw(); } catch (e) {}
     return ok;
@@ -82,7 +97,7 @@
   function el(tag, cls, text) { var e = root.document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
   function draw() {
-    var host = host0, day = dayNow(), list = load(), res = null, i;
+    var host = host0, day = dayNow(), packId = activePackId(), list = load(packId), res = null, i;
     if (timer && root.clearInterval) { root.clearInterval(timer); timer = null; }
     host.textContent = '';
     for (i = 0; i < list.length; i++) if (list[i].day === day) res = list[i];
@@ -117,7 +132,8 @@
     return host;
   }
 
-  var pub = { render: render, seedForDay: seedForDay, ids: ids, result: result, record: record, _streak: streak };
+  var pub = { render: render, seedForDay: seedForDay, ids: ids, result: result, record: record, keyFor: storageKey, _streak: streak };
   root.DDUI = root.DDUI || {}; root.DDUI.daily = pub;
+  try { if (root.DDPacks && typeof root.DDPacks.onChange === 'function') root.DDPacks.onChange(function () { if (host0 && api0) draw(); }); } catch (e) {}
   if (typeof module !== 'undefined' && module.exports) module.exports = pub;
 })(typeof window !== 'undefined' ? window : globalThis);

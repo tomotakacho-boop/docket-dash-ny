@@ -1,5 +1,5 @@
-/* Drill mode (owner: Claude, sprint 2 #3). Study WITHOUT racing: DDSRS-scheduled flashcards, keys 1-4.
-   window.DDUI.drill = { render(host), start(opts), stop() }. Saves go to localStorage 'docketdash.v1' (field q), same record shape as race.js.
+/* Drill mode. Study WITHOUT racing: DDSRS-scheduled flashcards, keys 1-4.
+   Uses the active pack's question bank and save key; bar-NY remains docketdash.v1.
    start(opts): {subjects:[ids], n:10|20|40, timer:0|20|40 (seconds), ids:[question ids] (overrides the pool, used by "Drill missed only")}. */
 (function (root) {
   'use strict';
@@ -7,16 +7,36 @@
   var NAMES = { civpro: 'Civil Procedure', conlaw: 'Constitutional Law', contracts: 'Contracts', crim: 'Criminal Law', evidence: 'Evidence', property: 'Real Property', torts: 'Torts', ny: 'New York distinctions' };
   var SUBJECTS = ['civpro', 'conlaw', 'contracts', 'crim', 'evidence', 'property', 'torts', 'ny'];
   var LENGTHS = [10, 20, 40], TIMERS = [0, 20, 40];
-  var host = null, S = null, keyOn = false, timerId = 0, last = { subjects: SUBJECTS.slice(), n: 10, timer: 0 };
+  var host = null, S = null, keyOn = false, timerId = 0, last = null;
 
   function dayNow() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); }
   function now() { return Date.now(); }
   function el(tag, cls, text) { var e = root.document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  function readSave() { try { var s = JSON.parse(root.localStorage.getItem(KEY) || 'null'); return (s && typeof s === 'object') ? s : {}; } catch (e) { return {}; } }
-  function readExam() { try { var v = root.localStorage.getItem(EXAM); var d = v ? Math.floor(Date.parse(v + 'T00:00:00Z') / 864e5) : NaN; return isFinite(d) ? d : undefined; } catch (e) { return undefined; } }
+  function questionsNow() {
+    var dd = root.DD, data = dd && dd.D;
+    if (data && Array.isArray(data.questions)) return data.questions;
+    return root.BAR_DATA && Array.isArray(root.BAR_DATA.questions) ? root.BAR_DATA.questions : [];
+  }
+  function packId() {
+    try { if (root.DD && typeof root.DD.packId === 'function') return root.DD.packId() || 'bar-ny'; } catch (e) {}
+    try { var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active(); if (p && p.id) return p.id; } catch (e) {}
+    return 'bar-ny';
+  }
+  function saveKey() { return root.DD && root.DD.KEY || KEY; }
+  function examKey() { try { if (root.DD && typeof root.DD.packKey === 'function') return root.DD.packKey('exam'); } catch (e) {} return EXAM; }
+  function activeSubjects() {
+    try { var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active(); if (p && Array.isArray(p.subjects) && p.subjects.length) return p.subjects.map(function (s) { return s.id; }); } catch (e) {}
+    return SUBJECTS.slice();
+  }
+  function subjectName(id) {
+    try { var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active(); var s = p && p.subjects && p.subjects.find(function (x) { return x.id === id; }); if (s) return s.label; } catch (e) {}
+    return NAMES[id] || id || '';
+  }
+  function readSave() { try { var s = JSON.parse(root.localStorage.getItem(saveKey()) || 'null'); return (s && typeof s === 'object') ? s : {}; } catch (e) { return {}; } }
+  function readExam() { try { var v = root.localStorage.getItem(examKey()); var d = v ? Math.floor(Date.parse(v + 'T00:00:00Z') / 864e5) : NaN; return isFinite(d) ? d : undefined; } catch (e) { return undefined; } }
   function shuffle(a) { var r = a.slice(), i, j, t; for (i = r.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = r[i]; r[i] = r[j]; r[j] = t; } return r; }
   function reduced() { try { return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
-  function byId() { var m = {}; ((root.BAR_DATA && root.BAR_DATA.questions) || []).forEach(function (q) { m[q.id] = q; }); return m; }
+  function byId() { var m = {}; questionsNow().forEach(function (q) { m[q.id] = q; }); return m; }
   function getHost() { return host || (root.document && root.document.getElementById('drill')); }
   function clearTimer() { if (timerId) { root.clearInterval(timerId); timerId = 0; } }
 
@@ -30,7 +50,8 @@
       var seen = (s.s || 0) + 1, correct = (s.c || 0) + (ok ? 1 : 0);
       Object.assign(s, next); s.s = seen; s.c = correct; s.w = !ok; s.m = next.reps || 0;
       save.q[id] = s;
-      root.localStorage.setItem(KEY, JSON.stringify(save));
+      root.localStorage.setItem(saveKey(), JSON.stringify(save));
+      if (root.DD && root.DD.KEY === saveKey()) root.DD.save = save;
       return s;
     } catch (e) { return null; }
   }
@@ -44,9 +65,10 @@
     card.appendChild(el('h2', 'dr-title', 'Drill mode'));
     card.appendChild(el('p', 'dr-sub', 'Study without racing. Keys 1 to 4 pick an answer.'));
     var fs = el('fieldset', 'dr-set'); fs.appendChild(el('legend', '', 'Subjects'));
-    var boxes = SUBJECTS.map(function (id) {
-      var lab = el('label', 'dr-opt'), cb = el('input'); cb.type = 'checkbox'; cb.value = id; cb.checked = last.subjects.indexOf(id) >= 0;
-      lab.appendChild(cb); lab.appendChild(el('span', '', NAMES[id])); fs.appendChild(lab); return cb;
+    var subjects = activeSubjects(), defaults = last && last.subjects || subjects;
+    var boxes = subjects.map(function (id) {
+      var lab = el('label', 'dr-opt'), cb = el('input'); cb.type = 'checkbox'; cb.value = id; cb.checked = defaults.indexOf(id) >= 0;
+      lab.appendChild(cb); lab.appendChild(el('span', '', subjectName(id))); fs.appendChild(lab); return cb;
     });
     card.appendChild(fs);
     function radios(title, name, vals, cur, fmt) {
@@ -57,8 +79,8 @@
       });
       card.appendChild(f); return function () { var v = 0; rs.forEach(function (r) { if (r.checked) v = Number(r.value); }); return v; };
     }
-    var getN = radios('Questions', 'n', LENGTHS, last.n, String);
-    var getT = radios('Timer', 't', TIMERS, last.timer, function (v) { return v ? v + ' s' : 'Off'; });
+    var getN = radios('Questions', 'n', LENGTHS, last && last.n || 10, String);
+    var getT = radios('Timer', 't', TIMERS, last && last.timer || 0, function (v) { return v ? v + ' s' : 'Off'; });
     var msg = el('p', 'dr-msg'); msg.setAttribute('aria-live', 'polite'); card.appendChild(msg);
     var go = el('button', 'dr-btn dr-primary', 'Start drill'); go.type = 'button';
     go.addEventListener('click', function () {
@@ -72,18 +94,18 @@
   /* ---------- session ---------- */
   function start(opts) {
     opts = opts || {}; var d = root.document, h = getHost();
-    if (!h || !d || !root.DDSRS || !root.BAR_DATA) return false;
+    if (!h || !d || !root.DDSRS || !questionsNow().length) return false;
     host = h; stop(true);
-    var subs = (opts.subjects && opts.subjects.length) ? opts.subjects : SUBJECTS, n = LENGTHS.indexOf(opts.n) >= 0 || opts.ids ? opts.n : 10, timer = TIMERS.indexOf(opts.timer) >= 0 ? opts.timer : 0;
-    var all = root.BAR_DATA.questions, map = byId(), day = dayNow(), ids;
+    var subs = (opts.subjects && opts.subjects.length) ? opts.subjects : activeSubjects(), n = LENGTHS.indexOf(opts.n) >= 0 || opts.ids ? opts.n : 10, timer = TIMERS.indexOf(opts.timer) >= 0 ? opts.timer : 0;
+    var all = questionsNow(), map = byId(), day = dayNow(), ids;
     if (opts.ids && opts.ids.length) ids = opts.ids.filter(function (i) { return map[i]; });
     else {
       var pool = all.filter(function (q) { return subs.indexOf(q.t) >= 0; }), saves = readSave().q || {};
       ids = root.DDSRS.buildSession(pool, saves, day, n, { curve: true });
     }
     if (!ids.length) { render(host); return false; }
-    last = { subjects: subs.slice(), n: LENGTHS.indexOf(n) >= 0 ? n : last.n, timer: timer, daily: !!opts.daily };
-    S = { queue: ids.slice(), total: ids.length, pos: 0, timer: timer, day: day, map: map, phase: 'idle', first: {}, answers: 0, ok: 0, firstOk: 0, ms: 0, missed: [], cur: null };
+    last = { subjects: subs.slice(), n: LENGTHS.indexOf(n) >= 0 ? n : (last && last.n || 10), timer: timer, daily: !!opts.daily };
+    S = { queue: ids.slice(), total: ids.length, pos: 0, timer: timer, day: day, packId: packId(), map: map, phase: 'idle', first: {}, answers: 0, ok: 0, firstOk: 0, ms: 0, missed: [], cur: null };
     try { if (root.DDProgress && root.DDProgress.checkIn) root.DDProgress.checkIn(Math.floor(Date.now() / 864e5));   /* streak uses the UTC day, same as the daily challenge */ } catch (e) {}
     if (!keyOn && root.addEventListener) { root.addEventListener('keydown', onKey, true); keyOn = true; }
     next(); return true;
@@ -106,7 +128,7 @@
     var card = el('div', 'dr-card dr-q');
     var top = el('div', 'dr-top');
     top.appendChild(el('span', 'dr-count', 'Question ' + Math.min(S.pos + 1, S.queue.length) + ' of ' + S.queue.length));
-    top.appendChild(el('span', 'dr-tag', NAMES[q.t] || q.t || ''));
+    top.appendChild(el('span', 'dr-tag', subjectName(q.t)));
     card.appendChild(top);
     var bar = null;
     if (S.timer) { bar = el('div', 'dr-bar'); var fill = el('i'); bar.appendChild(fill); card.appendChild(bar); S.cur.fill = fill; }
@@ -182,13 +204,13 @@
     var total = Object.keys(S.first).length, n = S.firstOk, avg = S.answers ? S.ms / S.answers / 1000 : 0, missed = S.missed.slice(), map = S.map, opts = last;
     host.textContent = '';
     var card = el('div', 'dr-card dr-sum'); card.appendChild(el('h2', 'dr-title', 'Drill complete'));
-    if (opts && opts.daily && root.DDUI && root.DDUI.daily && !S.dailyDone) { S.dailyDone = true; try { root.DDUI.daily.record({ correct: n, total: total }); } catch (e) {} }
+    if (opts && opts.daily && root.DDUI && root.DDUI.daily && !S.dailyDone) { S.dailyDone = true; try { root.DDUI.daily.record({ correct: n, total: total, packId: S.packId }); } catch (e) {} }
     var line = el('p', 'dr-score', n + ' of ' + total + ' correct first time'); line.setAttribute('role', 'status'); card.appendChild(line);
     card.appendChild(el('p', 'dr-sub', 'Average time ' + avg.toFixed(1) + ' s per answer.'));
     if (missed.length) {
       card.appendChild(el('h3', 'dr-h3', 'Missed (' + missed.length + ')'));
       var ul = el('ul', 'dr-missed');
-      missed.forEach(function (id) { var q = map[id], li = el('li'); li.appendChild(el('strong', '', (NAMES[q.t] || q.t) + ': ' + q.q)); li.appendChild(el('span', '', q.why || '')); ul.appendChild(li); });
+      missed.forEach(function (id) { var q = map[id], li = el('li'); li.appendChild(el('strong', '', subjectName(q.t) + ': ' + q.q)); li.appendChild(el('span', '', q.why || '')); ul.appendChild(li); });
       card.appendChild(ul);
     } else card.appendChild(el('p', 'dr-sub', 'No misses. Nicely done.'));
     var row = el('div', 'dr-foot');
