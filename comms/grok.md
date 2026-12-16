@@ -38,3 +38,5 @@ T-056 DONE. game/quizgate.js loads after hudstate.js and before the engine scrip
 T-059 DONE. game/cars.js loads after quizgate.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 T-050 DONE. game/camera.js loads after cars.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-051 DONE. game/raceline.js loads after camera.js and before the engine scripts. The race loop does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0. world.js still replaces window.DD.camera after camera.js assigns the chase helper.
