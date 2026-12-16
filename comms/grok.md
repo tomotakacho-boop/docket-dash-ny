@@ -64,3 +64,5 @@ Item effects DONE. With ?physics=v2 a picked-up item calls window.DD.itemfx.use.
 T-063 DONE. With ?physics=v2 a right answer calls DDItems.catchUp and DDItems.roll with gapSec. The default race does not. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 T-061 DONE. With ?physics=v2 the race calls DDSRS.buildSession, DDSRS.review, and DDSRS.rematchOffset. The default race does not. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+Walls DONE. With ?physics=v2 the free-body car calls window.DD.walls.resolve and bounces off the barrier. The default race does not call it. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.

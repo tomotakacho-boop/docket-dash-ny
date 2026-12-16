@@ -75,6 +75,13 @@ function driveV2(dt, racing) {
   v2.step(DD.v2body, {steer: steer, brake: brake, throttle: brake || itemSlow ? 0 : (racing ? 1 : 0), drift: slidingCharge, boost: itemBoost, groundY: DD.v2ground}, dt);
   DD.dist = unwrapDist(DD.dist, closestOnTrack(DD.v2body.x, DD.v2body.z));
   DD.frame(DD.dist, DD.F0);
+  if (DD.walls) {
+    const bounced = DD.walls.resolve(DD.v2body, {x: DD.F0.p.x, z: DD.F0.p.z, rx: DD.F0.r.x, rz: DD.F0.r.z, half: DD.WALL}, dt);
+    DD.v2body.x = bounced.x; DD.v2body.z = bounced.z; DD.v2body.vx = bounced.vx; DD.v2body.vz = bounced.vz;
+    if (typeof bounced.heading === 'number') DD.v2body.heading = bounced.heading;
+    DD.dist = unwrapDist(DD.dist, closestOnTrack(DD.v2body.x, DD.v2body.z));
+    DD.frame(DD.dist, DD.F0);
+  }
   const rx = DD.v2body.x - DD.F0.p.x, rz = DD.v2body.z - DD.F0.p.z;
   DD.d = (rx * DD.F0.r.x + rz * DD.F0.r.z) / DD.HALF;
   DD.v2body.y = DD.F0.p.y;
