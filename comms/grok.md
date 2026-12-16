@@ -70,3 +70,5 @@ Walls DONE. With ?physics=v2 the free-body car calls window.DD.walls.resolve and
 Contact DONE. With ?physics=v2 the free-body car calls window.DD.contact.race and bumps a rival. The default race does not call it. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 T-070 DONE. Bagel pickup radius is 4, up from 2.5, and the along-track sweep is 3.2, up from 1.6. The same test covers the default race and ?physics=v2. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-071 DONE. Race music is a slower minor groove: sine bass, a short low triangle phrase, and quieter hats. Mute and effects stay. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
