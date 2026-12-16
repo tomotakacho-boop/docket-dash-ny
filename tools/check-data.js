@@ -21,9 +21,13 @@ d.questions.forEach(q => {
   if (!/^https?:\/\//.test(q.url || '')) fail(q.id + ' bad url');
   if (/^http:\/\//.test(q.url || '')) console.log('WARN', q.id, 'uses a non-https source link:', q.url);
 });
-if (d.questions.length !== 163) fail('expected 163 questions, got ' + d.questions.length);
+if (d.questions.length !== 179) fail('expected 179 questions, got ' + d.questions.length);
 if (d.questions.filter(q => q.app).length !== 70) fail('expected 70 fact patterns');
 if (d.facts.length !== 8) fail('expected 8 exam facts');
+for (const subject of ['conlaw', 'crim']) {
+  const count = d.questions.filter(q => q.t === subject).length;
+  if (count !== 24) fail('expected 24 ' + subject + ' questions, got ' + count);
+}
 console.log(d.questions.length + ' questions, ' + d.questions.filter(q => q.app).length + ' fact patterns, ' + d.facts.length + ' facts');
 console.log(bad ? bad + ' problem(s)' : 'All data checks passed');
 process.exit(bad ? 1 : 0);

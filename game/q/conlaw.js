@@ -33,6 +33,30 @@ Q('cl-11', 'conlaw', 'Nation and states', 'By its text, the Eleventh Amendment b
 Q('cl-young', 'conlaw', 'Separation of powers', 'In Justice Jackson\'s Youngstown framework, presidential power is "at its lowest ebb" when the President acts:',
   'Against the expressed or implied will of Congress', 'Where Congress has said nothing', 'Without first asking a court',
   'Jackson\'s third category: "measures incompatible with the expressed or implied will of Congress." Silence is the "zone of twilight."', scotus('Youngstown Sheet & Tube Co. v. Sawyer, 343 U.S. 579 (1952)', '343/579'));
+Q('cl-rucho', 'conlaw', 'Judicial review', 'Under Rucho v. Common Cause, a federal constitutional challenge to partisan gerrymandering is generally:',
+  'Nonjusticiable in federal court', 'Justiciable whenever plaintiffs show partisan intent', 'Justiciable whenever a map gives one party a durable advantage',
+  'Rucho held that claims challenging partisan gerrymandering present political questions beyond the reach of the federal courts; the Court distinguished other redistricting claims.', scotus('Rucho v. Common Cause, 588 U.S. 684 (2019)', '18-422'));
+Q('cl-race', 'conlaw', 'Individual rights', 'A governmental racial classification is reviewed under:',
+  'Strict scrutiny, regardless of the government level or the race burdened', 'Intermediate scrutiny if the classification is remedial', 'Rational-basis review unless the classification burdens a minority group',
+  'Adarand states that all racial classifications imposed by any federal, state, or local governmental actor are subject to strict scrutiny.', scotus('Adarand Constructors, Inc. v. Peña, 515 U.S. 200 (1995)', '515/200'));
+Q('cl-sex', 'conlaw', 'Individual rights', 'Under United States v. Virginia, a sex-based classification must be supported by:',
+  'An exceedingly persuasive justification, with means substantially related to important objectives', 'A rational relationship to a legitimate objective', 'A compelling interest and the least restrictive means',
+  'Virginia applied intermediate scrutiny: the State must provide an exceedingly persuasive justification, and the classification must serve important objectives through substantially related means.', scotus('United States v. Virginia, 518 U.S. 515 (1996)', '518/515'));
+Q('cl-content', 'conlaw', 'Individual rights', 'A law that restricts speech based on its topic or message is ordinarily subject to:',
+  'Strict scrutiny', 'Intermediate scrutiny whenever it is content neutral in purpose', 'Rational-basis review if the government says its purpose is benign',
+  'Reed holds that a facially content-based restriction is subject to strict scrutiny, even if the government claims a benign motive.', scotus('Reed v. Town of Gilbert, 576 U.S. 155 (2015)', '13-502'));
+Q('cl-exempt', 'conlaw', 'Individual rights', 'A government rule burdens religious exercise and gives officials discretion to grant individualized exemptions. Under Fulton, the rule must satisfy:',
+  'Strict scrutiny', 'Rational-basis review because exemptions are discretionary', 'Intermediate scrutiny only if the rule targets a named religion',
+  'Fulton held that a rule is not generally applicable when it permits individualized exemptions; burdening religious exercise in that setting triggers strict scrutiny.', scotus('Fulton v. City of Philadelphia, 593 U.S. 522 (2021)', '19-123'));
+Q('cl-preempt', 'conlaw', 'Nation and states', 'When federal law occupies the field of alien registration, a state may:',
+  'Not impose its own registration penalties, even if they are complementary to federal law', 'Add matching penalties if they do not conflict with federal penalties', 'Regulate registration unless Congress expressly forbids state penalties',
+  'Arizona held that federal alien-registration law occupies the field and preempts state penalties, including provisions that add to or complement the federal scheme.', scotus('Arizona v. United States, 567 U.S. 387 (2012)', '11-182'));
+Q('cl-np', 'conlaw', 'Nation and states', 'Under McCulloch v. Maryland, Congress may choose means that are:',
+  'Appropriate and plainly adapted to a legitimate constitutional end, not prohibited, and consistent with the Constitution', 'Absolutely necessary in the sense that no other means could work', 'Convenient to a legitimate end even if another constitutional provision prohibits them',
+  'McCulloch permits means appropriate and plainly adapted to an enumerated legitimate end, provided they are not prohibited and are consistent with the Constitution.', scotus('McCulloch v. Maryland, 17 U.S. 316 (1819)', '17/316'));
+Q('cl-priv', 'conlaw', 'Separation of powers', 'A President asserts a generalized confidentiality privilege against a specific evidentiary subpoena in a criminal trial. Under United States v. Nixon, the claim:',
+  'Must yield to a demonstrated, specific need for evidence in the pending criminal trial', 'Is absolute whenever the President asserts confidentiality', 'Can be overcome only by proof that the President personally committed a crime',
+  'Nixon rejected an absolute, generalized privilege against the demonstrated specific need for relevant evidence in a criminal trial and required in-camera review of the materials.', scotus('United States v. Nixon, 418 U.S. 683 (1974)', '418/683'));
 const apps = [
  {
   "id": "cla-1",
@@ -171,7 +195,15 @@ const d3 = {
  "cl-lujan": "Injury in fact, exhaustion, mootness",
  "cl-brand": "Deeply offensive to those who hear it",
  "cl-11": "The state's own citizens",
- "cl-young": "With express authorization from Congress"
+ "cl-young": "With express authorization from Congress",
+ "cl-rucho": "Justiciable whenever challengers invoke the Constitution",
+ "cl-race": "Rational-basis review if the classification is imposed by a state",
+ "cl-sex": "A substantial relation to any legitimate governmental interest",
+ "cl-content": "Rational-basis review if the same law covers every speaker",
+ "cl-exempt": "Strict scrutiny only when a rule expressly names religious conduct",
+ "cl-preempt": "Regulate registration if state penalties are less severe than federal penalties",
+ "cl-np": "Expressly enumerated as a separate congressional power",
+ "cl-priv": "Is unreviewable by courts because it concerns the executive branch"
 };
 const fix = {
  "cl-13": {
@@ -235,6 +267,46 @@ const whyNot = {
   "Congressional silence is Jackson's middle category, the \"zone of twilight,\" not the lowest ebb.",
   "Jackson's categories turn on what Congress has done, not on whether the President asked a court first.",
   "That is the opposite end. With congressional authorization the President's authority is \"at its maximum.\""
+ ],
+ "cl-rucho": [
+  "Partisan intent alone does not supply a judicially manageable standard; Rucho held these claims nonjusticiable in federal court.",
+  "A durable partisan advantage is not itself a federal judicial standard for resolving the claim.",
+  "Rucho did not make all redistricting disputes nonjusticiable; it addressed partisan-gerrymandering claims."
+ ],
+ "cl-race": [
+  "Strict scrutiny applies to racial classifications even when the government describes them as remedial.",
+  "Adarand rejects intermediate scrutiny for governmental racial classifications.",
+  "Strict scrutiny applies to all governmental racial classifications, not only those burdening minority groups."
+ ],
+ "cl-sex": [
+  "Virginia requires more than rational-basis review: important objectives and substantially related means.",
+  "The standard is intermediate scrutiny, not strict scrutiny's compelling-interest and least-restrictive-means test.",
+  "An exceedingly persuasive justification is required even when the State asserts a benign purpose."
+ ],
+ "cl-content": [
+  "A facially content-based rule triggers strict scrutiny even if the government offers a benign purpose.",
+  "A restriction based on topic or message is not content neutral merely because the purpose is benign.",
+  "A benign purpose does not reduce scrutiny of a facially content-based speech restriction."
+ ],
+ "cl-exempt": [
+  "Individualized exemptions defeat general applicability; under Fulton, strict scrutiny applies.",
+  "Fulton did not require targeting a named religion; discretionary exemptions are enough to trigger scrutiny.",
+  "The exemption structure matters even if the rule does not name or target a religion."
+ ],
+ "cl-preempt": [
+  "Arizona found a federal field; a state cannot add penalties even when they complement federal rules.",
+  "Complementary state penalties remain preempted when Congress has occupied the field.",
+  "Arizona found field preemption without requiring an express congressional prohibition of every state penalty."
+ ],
+ "cl-np": [
+  "McCulloch rejected a reading that limits Congress to means absolutely indispensable to its ends.",
+  "The means must be appropriate and plainly adapted, but need not be the only possible means.",
+  "The Necessary and Proper Clause does not authorize a means prohibited by the Constitution."
+ ],
+ "cl-priv": [
+  "Nixon rejected an absolute privilege against the specific evidentiary need shown in a criminal trial.",
+  "A generalized confidentiality claim does not require proof that the President committed a crime before evidence can be reviewed.",
+  "Nixon recognized a presumptive privilege but held that specific need can overcome it, with in-camera review."
  ]
 };
 window.DDQuestionModules.conlaw = {rules, apps, d3, fix, whyNot};

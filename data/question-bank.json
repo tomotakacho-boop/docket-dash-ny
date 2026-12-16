@@ -701,6 +701,166 @@
    ]
   },
   {
+   "id": "cl-rucho",
+   "t": "conlaw",
+   "topic": "Judicial review",
+   "q": "Under Rucho v. Common Cause, a federal constitutional challenge to partisan gerrymandering is generally:",
+   "a": "Nonjusticiable in federal court",
+   "d": [
+    "Justiciable whenever plaintiffs show partisan intent",
+    "Justiciable whenever a map gives one party a durable advantage",
+    "Justiciable whenever challengers invoke the Constitution"
+   ],
+   "why": "Rucho held that claims challenging partisan gerrymandering present political questions beyond the reach of the federal courts; the Court distinguished other redistricting claims.",
+   "src": "Rucho v. Common Cause, 588 U.S. 684 (2019)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/18-422",
+   "x": [
+    "Partisan intent alone does not supply a judicially manageable standard; Rucho held these claims nonjusticiable in federal court.",
+    "A durable partisan advantage is not itself a federal judicial standard for resolving the claim.",
+    "Rucho did not make all redistricting disputes nonjusticiable; it addressed partisan-gerrymandering claims."
+   ]
+  },
+  {
+   "id": "cl-race",
+   "t": "conlaw",
+   "topic": "Individual rights",
+   "q": "A governmental racial classification is reviewed under:",
+   "a": "Strict scrutiny, regardless of the government level or the race burdened",
+   "d": [
+    "Intermediate scrutiny if the classification is remedial",
+    "Rational-basis review unless the classification burdens a minority group",
+    "Rational-basis review if the classification is imposed by a state"
+   ],
+   "why": "Adarand states that all racial classifications imposed by any federal, state, or local governmental actor are subject to strict scrutiny.",
+   "src": "Adarand Constructors, Inc. v. Peña, 515 U.S. 200 (1995)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/515/200",
+   "x": [
+    "Strict scrutiny applies to racial classifications even when the government describes them as remedial.",
+    "Adarand rejects intermediate scrutiny for governmental racial classifications.",
+    "Strict scrutiny applies to all governmental racial classifications, not only those burdening minority groups."
+   ]
+  },
+  {
+   "id": "cl-sex",
+   "t": "conlaw",
+   "topic": "Individual rights",
+   "q": "Under United States v. Virginia, a sex-based classification must be supported by:",
+   "a": "An exceedingly persuasive justification, with means substantially related to important objectives",
+   "d": [
+    "A rational relationship to a legitimate objective",
+    "A compelling interest and the least restrictive means",
+    "A substantial relation to any legitimate governmental interest"
+   ],
+   "why": "Virginia applied intermediate scrutiny: the State must provide an exceedingly persuasive justification, and the classification must serve important objectives through substantially related means.",
+   "src": "United States v. Virginia, 518 U.S. 515 (1996)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/518/515",
+   "x": [
+    "Virginia requires more than rational-basis review: important objectives and substantially related means.",
+    "The standard is intermediate scrutiny, not strict scrutiny's compelling-interest and least-restrictive-means test.",
+    "An exceedingly persuasive justification is required even when the State asserts a benign purpose."
+   ]
+  },
+  {
+   "id": "cl-content",
+   "t": "conlaw",
+   "topic": "Individual rights",
+   "q": "A law that restricts speech based on its topic or message is ordinarily subject to:",
+   "a": "Strict scrutiny",
+   "d": [
+    "Intermediate scrutiny whenever it is content neutral in purpose",
+    "Rational-basis review if the government says its purpose is benign",
+    "Rational-basis review if the same law covers every speaker"
+   ],
+   "why": "Reed holds that a facially content-based restriction is subject to strict scrutiny, even if the government claims a benign motive.",
+   "src": "Reed v. Town of Gilbert, 576 U.S. 155 (2015)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/13-502",
+   "x": [
+    "A facially content-based rule triggers strict scrutiny even if the government offers a benign purpose.",
+    "A restriction based on topic or message is not content neutral merely because the purpose is benign.",
+    "A benign purpose does not reduce scrutiny of a facially content-based speech restriction."
+   ]
+  },
+  {
+   "id": "cl-exempt",
+   "t": "conlaw",
+   "topic": "Individual rights",
+   "q": "A government rule burdens religious exercise and gives officials discretion to grant individualized exemptions. Under Fulton, the rule must satisfy:",
+   "a": "Strict scrutiny",
+   "d": [
+    "Rational-basis review because exemptions are discretionary",
+    "Intermediate scrutiny only if the rule targets a named religion",
+    "Strict scrutiny only when a rule expressly names religious conduct"
+   ],
+   "why": "Fulton held that a rule is not generally applicable when it permits individualized exemptions; burdening religious exercise in that setting triggers strict scrutiny.",
+   "src": "Fulton v. City of Philadelphia, 593 U.S. 522 (2021)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/19-123",
+   "x": [
+    "Individualized exemptions defeat general applicability; under Fulton, strict scrutiny applies.",
+    "Fulton did not require targeting a named religion; discretionary exemptions are enough to trigger scrutiny.",
+    "The exemption structure matters even if the rule does not name or target a religion."
+   ]
+  },
+  {
+   "id": "cl-preempt",
+   "t": "conlaw",
+   "topic": "Nation and states",
+   "q": "When federal law occupies the field of alien registration, a state may:",
+   "a": "Not impose its own registration penalties, even if they are complementary to federal law",
+   "d": [
+    "Add matching penalties if they do not conflict with federal penalties",
+    "Regulate registration unless Congress expressly forbids state penalties",
+    "Regulate registration if state penalties are less severe than federal penalties"
+   ],
+   "why": "Arizona held that federal alien-registration law occupies the field and preempts state penalties, including provisions that add to or complement the federal scheme.",
+   "src": "Arizona v. United States, 567 U.S. 387 (2012)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/11-182",
+   "x": [
+    "Arizona found a federal field; a state cannot add penalties even when they complement federal rules.",
+    "Complementary state penalties remain preempted when Congress has occupied the field.",
+    "Arizona found field preemption without requiring an express congressional prohibition of every state penalty."
+   ]
+  },
+  {
+   "id": "cl-np",
+   "t": "conlaw",
+   "topic": "Nation and states",
+   "q": "Under McCulloch v. Maryland, Congress may choose means that are:",
+   "a": "Appropriate and plainly adapted to a legitimate constitutional end, not prohibited, and consistent with the Constitution",
+   "d": [
+    "Absolutely necessary in the sense that no other means could work",
+    "Convenient to a legitimate end even if another constitutional provision prohibits them",
+    "Expressly enumerated as a separate congressional power"
+   ],
+   "why": "McCulloch permits means appropriate and plainly adapted to an enumerated legitimate end, provided they are not prohibited and are consistent with the Constitution.",
+   "src": "McCulloch v. Maryland, 17 U.S. 316 (1819)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/17/316",
+   "x": [
+    "McCulloch rejected a reading that limits Congress to means absolutely indispensable to its ends.",
+    "The means must be appropriate and plainly adapted, but need not be the only possible means.",
+    "The Necessary and Proper Clause does not authorize a means prohibited by the Constitution."
+   ]
+  },
+  {
+   "id": "cl-priv",
+   "t": "conlaw",
+   "topic": "Separation of powers",
+   "q": "A President asserts a generalized confidentiality privilege against a specific evidentiary subpoena in a criminal trial. Under United States v. Nixon, the claim:",
+   "a": "Must yield to a demonstrated, specific need for evidence in the pending criminal trial",
+   "d": [
+    "Is absolute whenever the President asserts confidentiality",
+    "Can be overcome only by proof that the President personally committed a crime",
+    "Is unreviewable by courts because it concerns the executive branch"
+   ],
+   "why": "Nixon rejected an absolute, generalized privilege against the demonstrated specific need for relevant evidence in a criminal trial and required in-camera review of the materials.",
+   "src": "United States v. Nixon, 418 U.S. 683 (1974)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/418/683",
+   "x": [
+    "Nixon rejected an absolute privilege against the specific evidentiary need shown in a criminal trial.",
+    "A generalized confidentiality claim does not require proof that the President committed a crime before evidence can be reviewed.",
+    "Nixon recognized a presumptive privilege but held that specific need can overcome it, with in-camera review."
+   ]
+  },
+  {
    "id": "k-201",
    "t": "contracts",
    "topic": "Defenses to enforceability",
@@ -1138,6 +1298,166 @@
     "The text requires probable cause, a higher standard, and support by oath or affirmation.",
     "The text asks for probable cause supported by oath or affirmation, not a prosecutor's certification.",
     "The text sets probable cause as the standard and gives a jury no role in issuing warrants."
+   ]
+  },
+  {
+   "id": "cr-gant",
+   "t": "crim",
+   "topic": "Vehicle searches",
+   "q": "Police arrest a driver for a suspended license, handcuff him, and secure him in a patrol car. They search his vehicle but have no reason to believe it contains evidence of the offense. Is the search valid as incident to arrest?",
+   "a": "No. He could not reach the vehicle, and the offense gave no reason to expect evidence there.",
+   "d": [
+    "Yes. Any arrest of a recent vehicle occupant permits a search of the passenger compartment.",
+    "No. Police may never search a vehicle without a warrant.",
+    "The vehicle was parked on a public road"
+   ],
+   "why": "Gant permits a vehicle search incident to arrest only when the arrestee could access the passenger compartment at the time, or officers reasonably believe it contains evidence of the offense of arrest.",
+   "src": "Arizona v. Gant, 556 U.S. 332 (2009)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/07-542",
+   "x": [
+    "Gant does not permit a categorical search after every recent occupant’s arrest.",
+    "The search-incident-to-arrest exception is limited; it does not mean all warrantless vehicle searches are forbidden.",
+    "The car’s location does not replace either Gant condition: possible access or evidence related to the arrest offense."
+   ]
+  },
+  {
+   "id": "cr-rodriguez",
+   "t": "crim",
+   "topic": "Traffic stops",
+   "q": "An officer finishes issuing a traffic warning, returns the driver’s documents, and then holds the driver for a dog sniff. There is no reasonable suspicion of other criminal activity. Is the added detention permitted?",
+   "a": "No. Once the traffic mission is complete, the officer may not prolong the stop for the sniff without reasonable suspicion.",
+   "d": [
+    "Yes. A brief extension for a dog sniff is always permissible.",
+    "No. A dog sniff is prohibited during any traffic stop.",
+    "A dog sniff is part of every traffic stop’s mission"
+   ],
+   "why": "Rodriguez: once traffic tasks are complete, an officer may not extend the stop for a dog sniff absent reasonable suspicion; there is no de minimis exception.",
+   "src": "Rodriguez v. United States, 575 U.S. 348 (2015)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/13-9972",
+   "x": [
+    "The stop cannot be extended for an unrelated sniff without reasonable suspicion once its traffic mission is complete.",
+    "A sniff that does not add time may occur during a stop, but it is not part of the traffic mission.",
+    "Rodriguez does not ban all sniffs; it limits added detention after the traffic work is done."
+   ]
+  },
+  {
+   "id": "cr-brigham",
+   "t": "crim",
+   "topic": "Warrant exceptions",
+   "q": "Through a home window, officers see one person strike another, who then spits blood into a sink. May officers enter without a warrant to address the situation?",
+   "a": "Yes, if the observed facts give them an objectively reasonable basis to believe someone is seriously injured or imminently threatened with injury.",
+   "d": [
+    "No. A home may be entered without a warrant only to arrest a fleeing felon.",
+    "Yes. Any report of a loud argument permits warrantless entry.",
+    "A loud argument was reported by a neighbor"
+   ],
+   "why": "Brigham City permits warrantless home entry when officers have an objectively reasonable basis to believe an occupant is seriously injured or imminently threatened with injury.",
+   "src": "Brigham City v. Stuart, 547 U.S. 398 (2006)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/05-502",
+   "x": [
+    "The emergency-aid rule turns on an objectively reasonable belief of serious or imminent injury, not whether injury has already occurred.",
+    "Hot pursuit of a fleeing felon is a separate exception, not the only basis for emergency entry.",
+    "A loud argument alone does not establish that an occupant is seriously injured or imminently threatened."
+   ]
+  },
+  {
+   "id": "cr-kyllo",
+   "t": "crim",
+   "topic": "Home searches",
+   "q": "Without entering a home, officers use uncommon thermal imaging to learn details about its interior that would otherwise require physical entry to discover. Is that a Fourth Amendment search?",
+   "a": "Yes. Using technology not in general public use to obtain that kind of information about a home is a search.",
+   "d": [
+    "No. Observation from a public street can never be a search.",
+    "Yes, but only if the device physically touches the home.",
+    "The device was used from a public street"
+   ],
+   "why": "Kyllo treats as a search technology not in general public use that reveals otherwise unknowable information about a home’s interior.",
+   "src": "Kyllo v. United States, 533 U.S. 27 (2001)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/99-8508",
+   "x": [
+    "A public location does not defeat the rule when the technology reveals otherwise unknowable details of the home’s interior.",
+    "Kyllo does not require physical contact; the technology-based search can occur without entering or touching the home.",
+    "The rule concerns technology not in general public use that reveals otherwise unknowable interior information."
+   ]
+  },
+  {
+   "id": "cr-quarles",
+   "t": "crim",
+   "topic": "Miranda",
+   "q": "An arrested suspect has not received Miranda warnings. Officers ask where he left a loaded gun in a crowded store, where a customer might find it. May the answer be admitted?",
+   "a": "Yes, if the question was reasonably prompted by an immediate public-safety concern.",
+   "d": [
+    "No. Miranda warnings are required before every custodial question, without exception.",
+    "Yes. Police may omit warnings whenever they believe the suspect is guilty.",
+    "The officer had probable cause to arrest"
+   ],
+   "why": "Quarles recognizes an exception for custodial questions reasonably prompted by an immediate public-safety concern; officer motivation does not control.",
+   "src": "New York v. Quarles, 467 U.S. 649 (1984)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/467/649",
+   "x": [
+    "Quarles creates a narrow exception for immediate public-safety questions.",
+    "The exception is not a general guilt-based dispensation from Miranda.",
+    "Probable cause to arrest does not itself excuse Miranda warnings."
+   ]
+  },
+  {
+   "id": "cr-schneckloth",
+   "t": "crim",
+   "topic": "Consent searches",
+   "q": "An officer asks a person who is not in custody for permission to search a car. The person agrees but says they did not know they could refuse. Is that fact alone enough to invalidate consent?",
+   "a": "No. Whether consent was voluntary depends on all the circumstances; knowledge of the right to refuse is a factor, not a prerequisite.",
+   "d": [
+    "Yes. Consent is valid only if the person was expressly told they could refuse.",
+    "No. Consent can never justify a warrantless search.",
+    "The person signed a written consent form"
+   ],
+   "why": "Schneckloth assesses consent under the totality of circumstances; knowledge of the right to refuse is relevant but not a prerequisite.",
+   "src": "Schneckloth v. Bustamonte, 412 U.S. 218 (1973)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/412/218",
+   "x": [
+    "The Court rejected a rule requiring proof that the person knew of the right to refuse.",
+    "A warrantless consent search is a recognized exception when consent is voluntary.",
+    "A signed form may be evidence of consent, but voluntariness still depends on the totality of circumstances."
+   ]
+  },
+  {
+   "id": "cr-brady",
+   "t": "crim",
+   "topic": "Disclosure",
+   "q": "Before trial, prosecutors withhold evidence favorable to the accused that is material to guilt or punishment. The defense did not request it. Does suppression violate due process?",
+   "a": "Yes. Material favorable evidence must be disclosed even without a defense request.",
+   "d": [
+    "No. Due process requires disclosure only when the defense specifically requests the evidence.",
+    "Yes, but only if the prosecutor acted in bad faith.",
+    "The prosecutor acted in good faith"
+   ],
+   "why": "Brady and Bagley: suppression of favorable, material evidence violates due process regardless of prosecutorial good or bad faith, and no defense request is required.",
+   "src": "United States v. Bagley, 473 U.S. 667 (1985)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/473/667",
+   "x": [
+    "Bagley explains that the disclosure duty does not require a defense request.",
+    "Bad faith is not required for a due-process violation under Brady.",
+    "A prosecutor’s good faith does not excuse suppression of material favorable evidence."
+   ]
+  },
+  {
+   "id": "cr-garner",
+   "t": "crim",
+   "topic": "Use of force",
+   "q": "An apparently unarmed, nondangerous suspect flees. May an officer use deadly force solely to stop the escape?",
+   "a": "No. Deadly force requires necessity to prevent escape and probable cause to believe the suspect poses a significant threat of death or serious physical injury.",
+   "d": [
+    "Yes. Deadly force is allowed whenever a fleeing suspect is suspected of a felony.",
+    "No. Deadly force is never allowed to stop a fleeing suspect.",
+    "The suspect was fleeing after a suspected felony"
+   ],
+   "why": "Garner permits deadly force to prevent escape only when necessary and when the officer has probable cause to believe the suspect poses a significant threat of death or serious physical injury.",
+   "src": "Tennessee v. Garner, 471 U.S. 1 (1985)",
+   "url": "https://www.law.cornell.edu/supremecourt/text/471/1",
+   "x": [
+    "Fleeing after a felony suspicion alone does not justify deadly force; the significant-threat requirement still applies.",
+    "Garner permits deadly force in the narrow circumstances it identifies; it does not impose a categorical ban.",
+    "Felony suspicion and flight alone do not establish the required significant threat."
    ]
   },
   {
@@ -3453,5 +3773,5 @@
    "url": "https://www.nybarexam.org/"
   }
  ],
- "note": "Prototype with 163 questions: 93 quick rule-recall and 70 fact-pattern. Each rule was checked on 14 December 2026 against the source linked beside it. Tracks 1 to 7 follow the MBE subjects and assume the federal rules and UCC text the MBE assumes; track 8 covers New York distinctions tested on the New York Law Exam. The fact patterns are shorter than real MBE questions, and this is a study aid, not legal advice. Progress is saved in this browser only."
+ "note": "Prototype with 179 questions: 109 quick rule-recall and 70 fact-pattern. Original rules were checked on 14 December 2026; new questions were checked on 15 December 2026 against the primary opinion linked beside each one. Tracks 1 to 7 follow the MBE subjects and assume the federal rules and UCC text the MBE assumes; track 8 covers New York distinctions tested on the New York Law Exam. The fact patterns are shorter than real MBE questions, and this is a study aid, not legal advice. Progress is saved in this browser only."
 }

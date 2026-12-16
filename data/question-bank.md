@@ -1,12 +1,13 @@
-# Question bank, full dump (generated from questions.js, final form)
+# Question bank, full dump (generated from game/q modules, final form)
 
-Read-only reference. The source of truth is game/questions.js. Each entry: id, topic, question, the RIGHT answer, the 3 wrong options with why each is wrong, the rule, and the source.
+Read-only reference. The source of truth is the subject modules in game/q/. Each entry: id, topic, question, the RIGHT answer, three wrong options with why each is wrong, the rule, and its source.
 
-Total: 163 questions (93 rule-recall, 70 fact-pattern).
+Total: 179 questions (109 rule-recall, 70 fact-pattern).
 
 ## Civil Procedure (20)
 
 ### cp-1332 | Jurisdiction
+
 **Q:** A diversity plaintiff claims exactly $75,000. Is the amount in controversy met?
 
 - RIGHT: No. It must exceed $75,000
@@ -19,6 +20,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [28 U.S.C. § 1332(a)](https://www.law.cornell.edu/uscode/text/28/1332)
 
 ### cp-12h | Motions
+
 **Q:** A pre-answer motion argues only failure to state a claim. Which then-available defense has the defendant now waived?
 
 - RIGHT: Lack of personal jurisdiction
@@ -31,6 +33,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 12(h)](https://www.law.cornell.edu/rules/frcp/rule_12)
 
 ### cp-4m | Pretrial procedures
+
 **Q:** How long does a plaintiff have to serve a defendant located in the United States after filing the complaint in federal court?
 
 - RIGHT: 90 days
@@ -43,6 +46,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 4(m)](https://www.law.cornell.edu/rules/frcp/rule_4)
 
 ### cp-12a | Pretrial procedures
+
 **Q:** A defendant is served with the summons and complaint. The answer is due within:
 
 - RIGHT: 21 days after service
@@ -55,6 +59,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 12(a)](https://www.law.cornell.edu/rules/frcp/rule_12)
 
 ### cp-1446 | Jurisdiction
+
 **Q:** A defendant is served with a complaint that is removable on its face. The notice of removal is due within:
 
 - RIGHT: 30 days of receiving the initial pleading
@@ -67,6 +72,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [28 U.S.C. § 1446(b)](https://www.law.cornell.edu/uscode/text/28/1446)
 
 ### cp-1441 | Jurisdiction
+
 **Q:** A New York citizen sues a New Jersey citizen in New Jersey state court on a $200,000 state-law claim. After being served, can the defendant remove?
 
 - RIGHT: No. A forum-state defendant cannot remove on diversity
@@ -79,6 +85,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [28 U.S.C. § 1441(b)](https://www.law.cornell.edu/uscode/text/28/1441)
 
 ### cp-38 | Jury trials
+
 **Q:** A written jury demand must be served no later than:
 
 - RIGHT: 14 days after the last pleading on the issue
@@ -91,6 +98,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 38(b)](https://www.law.cornell.edu/rules/frcp/rule_38)
 
 ### cp-50 | Motions
+
 **Q:** A renewed motion for judgment as a matter of law must be filed no later than:
 
 - RIGHT: 28 days after entry of judgment
@@ -103,6 +111,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 50(b)](https://www.law.cornell.edu/rules/frcp/rule_50)
 
 ### cp-56 | Motions
+
 **Q:** A court grants summary judgment when the movant shows:
 
 - RIGHT: No genuine dispute of material fact, and entitlement to judgment as a matter of law
@@ -115,6 +124,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 56(a)](https://www.law.cornell.edu/rules/frcp/rule_56)
 
 ### cp-11 | Pretrial procedures
+
 **Q:** Unless the court sets another time, a served Rule 11 sanctions motion may be filed only after:
 
 - RIGHT: 21 days for the paper to be withdrawn or corrected
@@ -127,6 +137,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 11(c)](https://www.law.cornell.edu/rules/frcp/rule_11)
 
 ### cp-65 | Pretrial procedures
+
 **Q:** A temporary restraining order issued without notice expires within:
 
 - RIGHT: 14 days, unless extended
@@ -139,6 +150,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Civ. P. 65(b)](https://www.law.cornell.edu/rules/frcp/rule_65)
 
 ### cp-13 | Pretrial procedures
+
 **Q:** A counterclaim is compulsory when it:
 
 - RIGHT: Arises out of the transaction or occurrence behind the opposing claim
@@ -150,7 +162,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Civ. P. 13(a)](https://www.law.cornell.edu/rules/frcp/rule_13)
 
-### cpa-1 (fact pattern) | Jurisdiction and venue
+### cpa-1 | Jurisdiction and venue
+
 **Q:** Pat, an Ohio citizen, sues Dell, a Michigan citizen, in federal court for $200,000 in negligence, based only on diversity. Dell impleads Tran, an Ohio citizen, under Rule 14. Pat then adds a $200,000 state-law negligence claim against Tran arising from the same accident. Tran moves to dismiss that claim for lack of subject-matter jurisdiction. Should the court grant the motion?
 
 - RIGHT: Yes, because it is a plaintiff's claim against a non-diverse party joined under Rule 14
@@ -162,7 +175,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [28 U.S.C. § 1367(b)](https://www.law.cornell.edu/uscode/text/28/1367)
 
-### cpa-2 (fact pattern) | Jurisdiction and venue
+### cpa-2 | Jurisdiction and venue
+
 **Q:** Paula, who lives in Oregon, sues two individual drivers in the federal District of Oregon over a three-car crash that happened entirely in Utah. One defendant is domiciled in Nevada and the other in Idaho. Neither has any other connection to Oregon. Both timely move to dismiss for improper venue. Is venue proper in the District of Oregon?
 
 - RIGHT: No, because no defendant resides in Oregon and none of the events occurred there
@@ -174,7 +188,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [28 U.S.C. § 1391(b)](https://www.law.cornell.edu/uscode/text/28/1391)
 
-### cpa-3 (fact pattern) | Law applied by federal courts
+### cpa-3 | Law applied by federal courts
+
 **Q:** A Texas buyer sues a Delaware seller in federal court in Delaware, based on diversity, for breach of a contract signed and performed in New York. The parties dispute whether New York or Delaware contract law governs. Whose choice-of-law rules must the federal court use to decide which state's contract law applies?
 
 - RIGHT: Delaware's, because a federal court in diversity uses the forum state's conflict rules
@@ -186,7 +201,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Klaxon Co. v. Stentor Elec. Mfg. Co., 313 U.S. 487 (1941)](https://www.law.cornell.edu/supremecourt/text/313/487)
 
-### cpa-4 (fact pattern) | Pretrial procedures
+### cpa-4 | Pretrial procedures
+
 **Q:** On May 1, 2023, a driver hit Lee's car. Lee timely sued the driver in federal court for personal injuries from the crash. After the limitations period for all claims from the crash expired, the court allowed Lee to amend the complaint to add a claim against the driver for damage to her car in the same crash. The driver moves to dismiss the new claim as time-barred. Should the court grant the motion?
 
 - RIGHT: No, because the new claim arose out of the same occurrence set out in the original complaint
@@ -198,7 +214,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Civ. P. 15(c)(1)(B)](https://www.law.cornell.edu/rules/frcp/rule_15)
 
-### cpa-5 (fact pattern) | Jury trials
+### cpa-5 | Jury trials
+
 **Q:** A federal civil trial began with six jurors. During trial the court excused one juror for illness. The parties made no stipulation about jury size or unanimity. The five remaining jurors unanimously returned a verdict for the plaintiff, and the defendant promptly objected. Is the verdict valid?
 
 - RIGHT: No, because without a stipulation a verdict must be returned by at least six jurors
@@ -210,7 +227,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Civ. P. 48](https://www.law.cornell.edu/rules/frcp/rule_48)
 
-### cpa-6 (fact pattern) | Motions
+### cpa-6 | Motions
+
 **Q:** In a federal jury trial, the defendant made no motion for judgment as a matter of law at any time before the case went to the jury. The jury found for the plaintiff. Ten days after judgment was entered, the defendant filed a "renewed" motion for judgment as a matter of law, arguing the evidence was legally insufficient. The plaintiff objects that no earlier motion was made. Should the court grant the motion?
 
 - RIGHT: No, because the defendant made no motion for judgment as a matter of law before the verdict
@@ -222,7 +240,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Civ. P. 50(b) and advisory committee note](https://www.law.cornell.edu/rules/frcp/rule_50)
 
-### cpa-7 (fact pattern) | Verdicts and judgments
+### cpa-7 | Verdicts and judgments
+
 **Q:** A complaint in federal court demands $100,000 in damages for breach of contract. The defendant, properly served, never responds, and the clerk enters default. At the damages hearing, the plaintiff proves losses of $150,000 and asks for a default judgment in that amount. The complaint was never amended. May the court enter a default judgment for $150,000?
 
 - RIGHT: No, because a default judgment may not exceed the amount demanded in the pleadings
@@ -234,7 +253,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Civ. P. 54(c)](https://www.law.cornell.edu/rules/frcp/rule_54)
 
-### cpa-8 (fact pattern) | Appealability and review
+### cpa-8 | Appealability and review
+
 **Q:** A company sues a former employee in federal court and moves for a preliminary injunction barring him from working for a competitor while the case is pending. The district court denies the motion, and the case remains set for trial. The company immediately files a notice of appeal from the denial. The employee moves to dismiss the appeal because no final judgment has been entered. Should the court of appeals dismiss the appeal?
 
 - RIGHT: No, because interlocutory orders refusing injunctions are immediately appealable
@@ -246,9 +266,10 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [28 U.S.C. § 1292(a)(1)](https://www.law.cornell.edu/uscode/text/28/1292)
 
-## Constitutional Law (16)
+## Constitutional Law (24)
 
 ### cl-veto | Separation of powers
+
 **Q:** Congress overrides a presidential veto with:
 
 - RIGHT: Two thirds of each House
@@ -261,6 +282,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [U.S. Const. art. I, § 7](https://www.archives.gov/founding-docs/constitution-transcript)
 
 ### cl-treaty | Separation of powers
+
 **Q:** The President makes a treaty with the consent of:
 
 - RIGHT: Two thirds of the Senators present
@@ -273,6 +295,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [U.S. Const. art. II, § 2](https://www.archives.gov/founding-docs/constitution-transcript)
 
 ### cl-contracts | Individual rights
+
 **Q:** By its text, the Contracts Clause of Article I, § 10 restricts:
 
 - RIGHT: The states
@@ -285,6 +308,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [U.S. Const. art. I, § 10](https://www.archives.gov/founding-docs/constitution-transcript)
 
 ### cl-13 | Individual rights
+
 **Q:** Which is not limited by its text to action by a state: the Thirteenth Amendment or the Equal Protection Clause?
 
 - RIGHT: The Thirteenth Amendment
@@ -297,6 +321,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [U.S. Const. amends. XIII, XIV](https://www.archives.gov/founding-docs/amendments-11-27)
 
 ### cl-orig | Judicial review
+
 **Q:** The Supreme Court has original jurisdiction over:
 
 - RIGHT: Cases in which a State is a party
@@ -309,6 +334,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [U.S. Const. art. III, § 2](https://www.archives.gov/founding-docs/constitution-transcript)
 
 ### cl-lopez | Nation and states
+
 **Q:** Under Lopez, Congress may regulate the channels and instrumentalities of interstate commerce, and:
 
 - RIGHT: Activities that substantially affect interstate commerce
@@ -321,6 +347,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [United States v. Lopez, 514 U.S. 549 (1995)](https://www.law.cornell.edu/supremecourt/text/514/549)
 
 ### cl-lujan | Judicial review
+
 **Q:** The constitutional minimum for standing is:
 
 - RIGHT: Injury in fact, causation, redressability
@@ -333,6 +360,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Lujan v. Defenders of Wildlife, 504 U.S. 555 (1992)](https://www.law.cornell.edu/supremecourt/text/504/555)
 
 ### cl-brand | Individual rights
+
 **Q:** A state may punish advocacy of force or lawbreaking only when the advocacy is:
 
 - RIGHT: Directed to, and likely to produce, imminent lawless action
@@ -345,6 +373,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Brandenburg v. Ohio, 395 U.S. 444 (1969)](https://www.law.cornell.edu/supremecourt/text/395/444)
 
 ### cl-11 | Nation and states
+
 **Q:** By its text, the Eleventh Amendment bars federal suits against a state brought by:
 
 - RIGHT: Citizens of another state or of a foreign state
@@ -357,6 +386,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [U.S. Const. amend. XI](https://www.archives.gov/founding-docs/amendments-11-27)
 
 ### cl-young | Separation of powers
+
 **Q:** In Justice Jackson's Youngstown framework, presidential power is "at its lowest ebb" when the President acts:
 
 - RIGHT: Against the expressed or implied will of Congress
@@ -368,7 +398,112 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Youngstown Sheet & Tube Co. v. Sawyer, 343 U.S. 579 (1952)](https://www.law.cornell.edu/supremecourt/text/343/579)
 
-### cla-1 (fact pattern) | The nature of judicial review
+### cl-rucho | Judicial review
+
+**Q:** Under Rucho v. Common Cause, a federal constitutional challenge to partisan gerrymandering is generally:
+
+- RIGHT: Nonjusticiable in federal court
+- wrong: Justiciable whenever plaintiffs show partisan intent  (why wrong: Partisan intent alone does not supply a judicially manageable standard; Rucho held these claims nonjusticiable in federal court.)
+- wrong: Justiciable whenever a map gives one party a durable advantage  (why wrong: A durable partisan advantage is not itself a federal judicial standard for resolving the claim.)
+- wrong: Justiciable whenever challengers invoke the Constitution  (why wrong: Rucho did not make all redistricting disputes nonjusticiable; it addressed partisan-gerrymandering claims.)
+
+**Rule:** Rucho held that claims challenging partisan gerrymandering present political questions beyond the reach of the federal courts; the Court distinguished other redistricting claims.
+
+**Source:** [Rucho v. Common Cause, 588 U.S. 684 (2019)](https://www.law.cornell.edu/supremecourt/text/18-422)
+
+### cl-race | Individual rights
+
+**Q:** A governmental racial classification is reviewed under:
+
+- RIGHT: Strict scrutiny, regardless of the government level or the race burdened
+- wrong: Intermediate scrutiny if the classification is remedial  (why wrong: Strict scrutiny applies to racial classifications even when the government describes them as remedial.)
+- wrong: Rational-basis review unless the classification burdens a minority group  (why wrong: Adarand rejects intermediate scrutiny for governmental racial classifications.)
+- wrong: Rational-basis review if the classification is imposed by a state  (why wrong: Strict scrutiny applies to all governmental racial classifications, not only those burdening minority groups.)
+
+**Rule:** Adarand states that all racial classifications imposed by any federal, state, or local governmental actor are subject to strict scrutiny.
+
+**Source:** [Adarand Constructors, Inc. v. Peña, 515 U.S. 200 (1995)](https://www.law.cornell.edu/supremecourt/text/515/200)
+
+### cl-sex | Individual rights
+
+**Q:** Under United States v. Virginia, a sex-based classification must be supported by:
+
+- RIGHT: An exceedingly persuasive justification, with means substantially related to important objectives
+- wrong: A rational relationship to a legitimate objective  (why wrong: Virginia requires more than rational-basis review: important objectives and substantially related means.)
+- wrong: A compelling interest and the least restrictive means  (why wrong: The standard is intermediate scrutiny, not strict scrutiny's compelling-interest and least-restrictive-means test.)
+- wrong: A substantial relation to any legitimate governmental interest  (why wrong: An exceedingly persuasive justification is required even when the State asserts a benign purpose.)
+
+**Rule:** Virginia applied intermediate scrutiny: the State must provide an exceedingly persuasive justification, and the classification must serve important objectives through substantially related means.
+
+**Source:** [United States v. Virginia, 518 U.S. 515 (1996)](https://www.law.cornell.edu/supremecourt/text/518/515)
+
+### cl-content | Individual rights
+
+**Q:** A law that restricts speech based on its topic or message is ordinarily subject to:
+
+- RIGHT: Strict scrutiny
+- wrong: Intermediate scrutiny whenever it is content neutral in purpose  (why wrong: A facially content-based rule triggers strict scrutiny even if the government offers a benign purpose.)
+- wrong: Rational-basis review if the government says its purpose is benign  (why wrong: A restriction based on topic or message is not content neutral merely because the purpose is benign.)
+- wrong: Rational-basis review if the same law covers every speaker  (why wrong: A benign purpose does not reduce scrutiny of a facially content-based speech restriction.)
+
+**Rule:** Reed holds that a facially content-based restriction is subject to strict scrutiny, even if the government claims a benign motive.
+
+**Source:** [Reed v. Town of Gilbert, 576 U.S. 155 (2015)](https://www.law.cornell.edu/supremecourt/text/13-502)
+
+### cl-exempt | Individual rights
+
+**Q:** A government rule burdens religious exercise and gives officials discretion to grant individualized exemptions. Under Fulton, the rule must satisfy:
+
+- RIGHT: Strict scrutiny
+- wrong: Rational-basis review because exemptions are discretionary  (why wrong: Individualized exemptions defeat general applicability; under Fulton, strict scrutiny applies.)
+- wrong: Intermediate scrutiny only if the rule targets a named religion  (why wrong: Fulton did not require targeting a named religion; discretionary exemptions are enough to trigger scrutiny.)
+- wrong: Strict scrutiny only when a rule expressly names religious conduct  (why wrong: The exemption structure matters even if the rule does not name or target a religion.)
+
+**Rule:** Fulton held that a rule is not generally applicable when it permits individualized exemptions; burdening religious exercise in that setting triggers strict scrutiny.
+
+**Source:** [Fulton v. City of Philadelphia, 593 U.S. 522 (2021)](https://www.law.cornell.edu/supremecourt/text/19-123)
+
+### cl-preempt | Nation and states
+
+**Q:** When federal law occupies the field of alien registration, a state may:
+
+- RIGHT: Not impose its own registration penalties, even if they are complementary to federal law
+- wrong: Add matching penalties if they do not conflict with federal penalties  (why wrong: Arizona found a federal field; a state cannot add penalties even when they complement federal rules.)
+- wrong: Regulate registration unless Congress expressly forbids state penalties  (why wrong: Complementary state penalties remain preempted when Congress has occupied the field.)
+- wrong: Regulate registration if state penalties are less severe than federal penalties  (why wrong: Arizona found field preemption without requiring an express congressional prohibition of every state penalty.)
+
+**Rule:** Arizona held that federal alien-registration law occupies the field and preempts state penalties, including provisions that add to or complement the federal scheme.
+
+**Source:** [Arizona v. United States, 567 U.S. 387 (2012)](https://www.law.cornell.edu/supremecourt/text/11-182)
+
+### cl-np | Nation and states
+
+**Q:** Under McCulloch v. Maryland, Congress may choose means that are:
+
+- RIGHT: Appropriate and plainly adapted to a legitimate constitutional end, not prohibited, and consistent with the Constitution
+- wrong: Absolutely necessary in the sense that no other means could work  (why wrong: McCulloch rejected a reading that limits Congress to means absolutely indispensable to its ends.)
+- wrong: Convenient to a legitimate end even if another constitutional provision prohibits them  (why wrong: The means must be appropriate and plainly adapted, but need not be the only possible means.)
+- wrong: Expressly enumerated as a separate congressional power  (why wrong: The Necessary and Proper Clause does not authorize a means prohibited by the Constitution.)
+
+**Rule:** McCulloch permits means appropriate and plainly adapted to an enumerated legitimate end, provided they are not prohibited and are consistent with the Constitution.
+
+**Source:** [McCulloch v. Maryland, 17 U.S. 316 (1819)](https://www.law.cornell.edu/supremecourt/text/17/316)
+
+### cl-priv | Separation of powers
+
+**Q:** A President asserts a generalized confidentiality privilege against a specific evidentiary subpoena in a criminal trial. Under United States v. Nixon, the claim:
+
+- RIGHT: Must yield to a demonstrated, specific need for evidence in the pending criminal trial
+- wrong: Is absolute whenever the President asserts confidentiality  (why wrong: Nixon rejected an absolute privilege against the specific evidentiary need shown in a criminal trial.)
+- wrong: Can be overcome only by proof that the President personally committed a crime  (why wrong: A generalized confidentiality claim does not require proof that the President committed a crime before evidence can be reviewed.)
+- wrong: Is unreviewable by courts because it concerns the executive branch  (why wrong: Nixon recognized a presumptive privilege but held that specific need can overcome it, with in-camera review.)
+
+**Rule:** Nixon rejected an absolute, generalized privilege against the demonstrated specific need for relevant evidence in a criminal trial and required in-camera review of the materials.
+
+**Source:** [United States v. Nixon, 418 U.S. 683 (1974)](https://www.law.cornell.edu/supremecourt/text/418/683)
+
+### cla-1 | The nature of judicial review
+
 **Q:** A federal agency funds a dam abroad that threatens the habitat of an endangered crocodile. A researcher who visited the site once, years ago, sues in federal court to stop the funding. Her affidavit says only that she intends to return "some day"; she has no travel plans and names no date. Does she have standing?
 
 - RIGHT: No, because a "some day" intent with no concrete plans shows no actual or imminent injury.
@@ -380,7 +515,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Lujan v. Defenders of Wildlife, 504 U.S. 555 (1992)](https://www.law.cornell.edu/supremecourt/text/504/555)
 
-### cla-2 (fact pattern) | The separation of powers
+### cla-2 | The separation of powers
+
 **Q:** A federal statute lets the Attorney General suspend the deportation of certain aliens, but says either House of Congress may cancel a suspension by resolution. The Attorney General suspends Dev's deportation. The House alone passes a resolution canceling it; the resolution is never sent to the Senate or the President. Is the resolution valid?
 
 - RIGHT: No, because legislative action must pass both Houses and be presented to the President.
@@ -392,7 +528,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [INS v. Chadha, 462 U.S. 919 (1983)](https://www.law.cornell.edu/supremecourt/text/462/919)
 
-### cla-3 (fact pattern) | Nation and states
+### cla-3 | Nation and states
+
 **Q:** A federal statute orders every county sheriff to run background checks on local handgun buyers as part of a federal regulatory program. The duty is temporary and leaves the sheriffs no policy choices. A county sheriff sues to block the mandate. Is the mandate constitutional?
 
 - RIGHT: No, because Congress may not command state or local officers to run a federal program.
@@ -404,7 +541,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Printz v. United States, 521 U.S. 898 (1997)](https://www.law.cornell.edu/supremecourt/text/521/898)
 
-### cla-4 (fact pattern) | Nation and states
+### cla-4 | Nation and states
+
 **Q:** To save landfill space, State A bans bringing in solid waste that originated outside the state, while in-state waste may still go to the same landfills. Out-of-state waste is no more harmful than in-state waste. Congress has not legislated on the subject. An out-of-state hauler challenges the ban. Is the ban constitutional?
 
 - RIGHT: No, because it discriminates against out-of-state articles based only on their origin.
@@ -416,7 +554,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [City of Philadelphia v. New Jersey, 437 U.S. 617 (1978)](https://www.law.cornell.edu/supremecourt/text/437/617)
 
-### cla-5 (fact pattern) | Individual rights
+### cla-5 | Individual rights
+
 **Q:** At a political rally outside city hall, a protester burns an American flag that he owns to protest government policy. No one is hurt and there is no disturbance, but several onlookers are seriously offended. He is convicted under a state law making it a crime to desecrate a flag in a way the actor knows will seriously offend onlookers. Is the conviction constitutional?
 
 - RIGHT: No, because a state may not ban expression of an idea just because society finds it offensive.
@@ -428,7 +567,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Texas v. Johnson, 491 U.S. 397 (1989)](https://www.law.cornell.edu/supremecourt/text/491/397)
 
-### cla-6 (fact pattern) | The separation of powers
+### cla-6 | The separation of powers
+
 **Q:** During Senate floor debate on a defense spending bill, a Senator says in her speech that a named contractor committed fraud. The contractor sues the Senator for defamation in state court. The suit is based only on the words of the floor speech. May the court hold the Senator liable for the speech?
 
 - RIGHT: No, because a Senator may not be questioned elsewhere for a speech or debate in the Senate.
@@ -443,6 +583,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 ## Contracts (19)
 
 ### k-201 | Defenses to enforceability
+
 **Q:** Under UCC Article 2, a contract for the sale of goods needs a signed writing when the price is:
 
 - RIGHT: $500 or more
@@ -455,6 +596,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-201](https://www.law.cornell.edu/ucc/2/2-201)
 
 ### k-201m | Defenses to enforceability
+
 **Q:** Between merchants, a written confirmation binds the recipient unless it objects in writing within:
 
 - RIGHT: 10 days after receiving it
@@ -467,6 +609,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-201](https://www.law.cornell.edu/ucc/2/2-201)
 
 ### k-205 | Formation
+
 **Q:** A merchant's firm offer cannot stay irrevocable without consideration for longer than:
 
 - RIGHT: Three months
@@ -479,6 +622,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-205](https://www.law.cornell.edu/ucc/2/2-205)
 
 ### k-205b | Formation
+
 **Q:** What makes an offer a UCC firm offer?
 
 - RIGHT: A merchant's signed writing promising to hold it open
@@ -491,6 +635,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-205](https://www.law.cornell.edu/ucc/2/2-205)
 
 ### k-209 | Formation
+
 **Q:** Buyer and seller agree to modify their goods contract. Under the UCC the modification:
 
 - RIGHT: Is binding without consideration
@@ -503,6 +648,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-209](https://www.law.cornell.edu/ucc/2/2-209)
 
 ### k-725 | Remedies
+
 **Q:** The UCC limitations period for breach of a sales contract is:
 
 - RIGHT: Four years; parties may shorten to one, never extend
@@ -515,6 +661,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-725](https://www.law.cornell.edu/ucc/2/2-725)
 
 ### k-314 | Contract content
+
 **Q:** The implied warranty of merchantability arises when:
 
 - RIGHT: The seller is a merchant in goods of that kind
@@ -527,6 +674,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-314](https://www.law.cornell.edu/ucc/2/2-314)
 
 ### k-601 | Performance and breach
+
 **Q:** In a single-delivery sale, how serious must a nonconformity be before the buyer may reject the goods?
 
 - RIGHT: Any failure to conform is enough
@@ -539,6 +687,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-601](https://www.law.cornell.edu/ucc/2/2-601)
 
 ### k-206 | Formation
+
 **Q:** A seller answers an order for prompt shipment by shipping nonconforming goods, with no notice. The shipment is:
 
 - RIGHT: An acceptance
@@ -551,6 +700,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-206](https://www.law.cornell.edu/ucc/2/2-206)
 
 ### k-207 | Formation
+
 **Q:** Between merchants, an additional term in an acceptance becomes part of the contract unless it:
 
 - RIGHT: Materially alters the contract
@@ -563,6 +713,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-207](https://www.law.cornell.edu/ucc/2/2-207)
 
 ### k-509 | Performance and breach
+
 **Q:** No carrier or bailee is involved and the seller is a merchant. Risk of loss passes to the buyer:
 
 - RIGHT: When the buyer receives the goods
@@ -575,6 +726,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [UCC § 2-509](https://www.law.cornell.edu/ucc/2/2-509)
 
 ### k-302 | Defenses to enforceability
+
 **Q:** Who decides whether a contract clause is unconscionable under the UCC?
 
 - RIGHT: The court, as a matter of law
@@ -586,7 +738,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-302](https://www.law.cornell.edu/ucc/2/2-302)
 
-### ka-1 (fact pattern) | Formation of contracts
+### ka-1 | Formation of contracts
+
 **Q:** Buyer and Seller are merchants. Buyer's purchase order for 1,000 valves at $20 each states: "Acceptance is limited to the terms of this order." Seller promptly sends an acknowledgment that accepts the order and adds a clause requiring arbitration of all disputes. Buyer never responds to the clause. Is the arbitration clause part of the contract?
 
 - RIGHT: No, because the offer expressly limited acceptance to the terms of the offer.
@@ -598,7 +751,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-207](https://www.law.cornell.edu/ucc/2/2-207)
 
-### ka-2 (fact pattern) | Defenses to enforceability
+### ka-2 | Defenses to enforceability
+
 **Q:** Seller orally agrees to sell Buyer 500 crates of apples at $20 a crate. Seller then signs and sends Buyer a note: "Confirming our sale of 300 crates of apples to you." Seller delivers nothing and Buyer has paid nothing. Buyer sues for 500 crates. Seller pleads the statute of frauds and admits nothing in court. For what quantity is the contract enforceable?
 
 - RIGHT: 300 crates, because the contract is not enforceable beyond the quantity in the writing.
@@ -610,7 +764,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-201](https://www.law.cornell.edu/ucc/2/2-201)
 
-### ka-3 (fact pattern) | Contract content and meaning
+### ka-3 | Contract content and meaning
+
 **Q:** A dealer in used forklifts offers one to Buyer. Before they contract, the dealer demands that Buyer inspect the forklift, and Buyer refuses. The contract has no disclaimer. After delivery Buyer finds a large crack in plain view on the mast, which any inspection would have revealed, and sues for breach of the implied warranty of merchantability. Will Buyer prevail?
 
 - RIGHT: No, because Buyer refused to examine the goods and an examination would have shown the defect.
@@ -622,7 +777,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-316](https://www.law.cornell.edu/ucc/2/2-316)
 
-### ka-4 (fact pattern) | Performance, breach, discharge
+### ka-4 | Performance, breach, discharge
+
 **Q:** A contract calls for delivery of 200 blue chairs by June 30. On June 10 Seller delivers green chairs, and Buyer rejects them that day. On June 11 Seller notifies Buyer that it will cure, and on June 20 it tenders 200 conforming blue chairs. Buyer refuses them, saying the first delivery ended the deal. Was Buyer entitled to refuse the June 20 tender?
 
 - RIGHT: No, because Seller gave seasonable notice and cured within the contract time.
@@ -634,7 +790,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-508](https://www.law.cornell.edu/ucc/2/2-508)
 
-### ka-5 (fact pattern) | Performance, breach, discharge
+### ka-5 | Performance, breach, discharge
+
 **Q:** On May 1 a dealer contracts to sell Buyer a specific one-of-a-kind 1957 car on its lot for $40,000, with pickup on May 8. On May 3 a lightning fire destroys the car through no fault of either party, before the risk of loss has passed to Buyer. Buyer sues the dealer for damages for non-delivery. Will Buyer recover damages?
 
 - RIGHT: No, because the total loss of the identified car without fault avoids the contract.
@@ -646,7 +803,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-613](https://www.law.cornell.edu/ucc/2/2-613)
 
-### ka-6 (fact pattern) | Remedies
+### ka-6 | Remedies
+
 **Q:** Seller contracts to deliver 100 generators to Buyer for $10,000 and then fails to deliver. Within a week Buyer, acting reasonably and in good faith, buys 100 substitute generators for $12,500. Buyer has no incidental or consequential damages and saved no expenses. What may Buyer recover from Seller under the UCC cover remedy?
 
 - RIGHT: $2,500, the difference between the cost of cover and the contract price.
@@ -658,7 +816,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-712](https://www.law.cornell.edu/ucc/2/2-712)
 
-### ka-7 (fact pattern) | Third-party rights
+### ka-7 | Third-party rights
+
 **Q:** Seller contracts to sell Buyer 50 tons of standard gravel. The contract says nothing about delegation. Seller delegates the delivery to Quarry Co. and tells Buyer, who does not agree to release Seller. Quarry Co. never delivers. Buyer sues Seller for breach. Is Seller liable?
 
 - RIGHT: Yes, because delegating performance does not relieve the delegating party of liability.
@@ -670,9 +829,10 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [UCC § 2-210](https://www.law.cornell.edu/ucc/2/2-210)
 
-## Criminal Law and Procedure (16)
+## Criminal Law and Procedure (24)
 
 ### cr-miranda | Constitutional protection
+
 **Q:** Miranda warnings are required before:
 
 - RIGHT: Custodial interrogation
@@ -685,6 +845,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Miranda v. Arizona, 384 U.S. 436 (1966)](https://www.law.cornell.edu/supremecourt/text/384/436)
 
 ### cr-ramos | Constitutional protection
+
 **Q:** Can a state convict a defendant of a serious offense on a 10 to 2 jury verdict?
 
 - RIGHT: No. The verdict must be unanimous
@@ -697,6 +858,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Ramos v. Louisiana, 590 U.S. 83 (2020)](https://www.law.cornell.edu/supremecourt/text/18-5924)
 
 ### cr-hurtado | Constitutional protection
+
 **Q:** Does the federal Constitution require a state to charge felonies by grand jury indictment?
 
 - RIGHT: No. A state may proceed by information
@@ -709,6 +871,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Hurtado v. California, 110 U.S. 516 (1884)](https://www.law.cornell.edu/supremecourt/text/110/516)
 
 ### cr-block | Constitutional protection
+
 **Q:** For double jeopardy, two statutes define different offenses when:
 
 - RIGHT: Each requires proof of a fact the other does not
@@ -721,6 +884,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Blockburger v. United States, 284 U.S. 299 (1932)](https://www.law.cornell.edu/supremecourt/text/284/299)
 
 ### cr-crawford | Constitutional protection
+
 **Q:** An absent witness's testimonial statement is generally admissible for its truth against the accused only if:
 
 - RIGHT: The witness is unavailable and the accused could cross-examine before
@@ -733,6 +897,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Crawford v. Washington, 541 U.S. 36 (2004)](https://www.law.cornell.edu/supremecourt/text/541/36)
 
 ### cr-riley | Constitutional protection
+
 **Q:** Police arrest a driver and want to look through the data on his phone. They must generally:
 
 - RIGHT: Get a warrant
@@ -745,6 +910,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Riley v. California, 573 U.S. 373 (2014)](https://www.law.cornell.edu/supremecourt/text/13-132)
 
 ### cr-carp | Constitutional protection
+
 **Q:** To get seven days of a suspect's historical cell-site location records, the government generally needs:
 
 - RIGHT: A warrant supported by probable cause
@@ -757,6 +923,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Carpenter v. United States, 585 U.S. 296 (2018)](https://www.law.cornell.edu/supremecourt/text/16-402)
 
 ### cr-terry | Constitutional protection
+
 **Q:** During a lawful stop, an officer may pat down outer clothing when he reasonably concludes the person is:
 
 - RIGHT: Armed and presently dangerous
@@ -769,6 +936,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Terry v. Ohio, 392 U.S. 1 (1968)](https://www.law.cornell.edu/supremecourt/text/392/1)
 
 ### cr-batson | Constitutional protection
+
 **Q:** The defense makes a prima facie showing that the prosecutor struck jurors because of race. What happens next?
 
 - RIGHT: The prosecutor must give a neutral explanation
@@ -781,6 +949,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Batson v. Kentucky, 476 U.S. 79 (1986)](https://www.law.cornell.edu/supremecourt/text/476/79)
 
 ### cr-4th | Constitutional protection
+
 **Q:** The Fourth Amendment says no warrant shall issue except on:
 
 - RIGHT: Probable cause, supported by oath or affirmation
@@ -792,7 +961,112 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [U.S. Const. amend. IV](https://www.archives.gov/founding-docs/bill-of-rights-transcript)
 
-### cra-1 (fact pattern) | Protection of accused persons
+### cr-gant | Vehicle searches
+
+**Q:** Police arrest a driver for a suspended license, handcuff him, and secure him in a patrol car. They search his vehicle but have no reason to believe it contains evidence of the offense. Is the search valid as incident to arrest?
+
+- RIGHT: No. He could not reach the vehicle, and the offense gave no reason to expect evidence there.
+- wrong: Yes. Any arrest of a recent vehicle occupant permits a search of the passenger compartment.  (why wrong: Gant does not permit a categorical search after every recent occupant’s arrest.)
+- wrong: No. Police may never search a vehicle without a warrant.  (why wrong: The search-incident-to-arrest exception is limited; it does not mean all warrantless vehicle searches are forbidden.)
+- wrong: The vehicle was parked on a public road  (why wrong: The car’s location does not replace either Gant condition: possible access or evidence related to the arrest offense.)
+
+**Rule:** Gant permits a vehicle search incident to arrest only when the arrestee could access the passenger compartment at the time, or officers reasonably believe it contains evidence of the offense of arrest.
+
+**Source:** [Arizona v. Gant, 556 U.S. 332 (2009)](https://www.law.cornell.edu/supremecourt/text/07-542)
+
+### cr-rodriguez | Traffic stops
+
+**Q:** An officer finishes issuing a traffic warning, returns the driver’s documents, and then holds the driver for a dog sniff. There is no reasonable suspicion of other criminal activity. Is the added detention permitted?
+
+- RIGHT: No. Once the traffic mission is complete, the officer may not prolong the stop for the sniff without reasonable suspicion.
+- wrong: Yes. A brief extension for a dog sniff is always permissible.  (why wrong: The stop cannot be extended for an unrelated sniff without reasonable suspicion once its traffic mission is complete.)
+- wrong: No. A dog sniff is prohibited during any traffic stop.  (why wrong: A sniff that does not add time may occur during a stop, but it is not part of the traffic mission.)
+- wrong: A dog sniff is part of every traffic stop’s mission  (why wrong: Rodriguez does not ban all sniffs; it limits added detention after the traffic work is done.)
+
+**Rule:** Rodriguez: once traffic tasks are complete, an officer may not extend the stop for a dog sniff absent reasonable suspicion; there is no de minimis exception.
+
+**Source:** [Rodriguez v. United States, 575 U.S. 348 (2015)](https://www.law.cornell.edu/supremecourt/text/13-9972)
+
+### cr-brigham | Warrant exceptions
+
+**Q:** Through a home window, officers see one person strike another, who then spits blood into a sink. May officers enter without a warrant to address the situation?
+
+- RIGHT: Yes, if the observed facts give them an objectively reasonable basis to believe someone is seriously injured or imminently threatened with injury.
+- wrong: No. A home may be entered without a warrant only to arrest a fleeing felon.  (why wrong: The emergency-aid rule turns on an objectively reasonable belief of serious or imminent injury, not whether injury has already occurred.)
+- wrong: Yes. Any report of a loud argument permits warrantless entry.  (why wrong: Hot pursuit of a fleeing felon is a separate exception, not the only basis for emergency entry.)
+- wrong: A loud argument was reported by a neighbor  (why wrong: A loud argument alone does not establish that an occupant is seriously injured or imminently threatened.)
+
+**Rule:** Brigham City permits warrantless home entry when officers have an objectively reasonable basis to believe an occupant is seriously injured or imminently threatened with injury.
+
+**Source:** [Brigham City v. Stuart, 547 U.S. 398 (2006)](https://www.law.cornell.edu/supremecourt/text/05-502)
+
+### cr-kyllo | Home searches
+
+**Q:** Without entering a home, officers use uncommon thermal imaging to learn details about its interior that would otherwise require physical entry to discover. Is that a Fourth Amendment search?
+
+- RIGHT: Yes. Using technology not in general public use to obtain that kind of information about a home is a search.
+- wrong: No. Observation from a public street can never be a search.  (why wrong: A public location does not defeat the rule when the technology reveals otherwise unknowable details of the home’s interior.)
+- wrong: Yes, but only if the device physically touches the home.  (why wrong: Kyllo does not require physical contact; the technology-based search can occur without entering or touching the home.)
+- wrong: The device was used from a public street  (why wrong: The rule concerns technology not in general public use that reveals otherwise unknowable interior information.)
+
+**Rule:** Kyllo treats as a search technology not in general public use that reveals otherwise unknowable information about a home’s interior.
+
+**Source:** [Kyllo v. United States, 533 U.S. 27 (2001)](https://www.law.cornell.edu/supremecourt/text/99-8508)
+
+### cr-quarles | Miranda
+
+**Q:** An arrested suspect has not received Miranda warnings. Officers ask where he left a loaded gun in a crowded store, where a customer might find it. May the answer be admitted?
+
+- RIGHT: Yes, if the question was reasonably prompted by an immediate public-safety concern.
+- wrong: No. Miranda warnings are required before every custodial question, without exception.  (why wrong: Quarles creates a narrow exception for immediate public-safety questions.)
+- wrong: Yes. Police may omit warnings whenever they believe the suspect is guilty.  (why wrong: The exception is not a general guilt-based dispensation from Miranda.)
+- wrong: The officer had probable cause to arrest  (why wrong: Probable cause to arrest does not itself excuse Miranda warnings.)
+
+**Rule:** Quarles recognizes an exception for custodial questions reasonably prompted by an immediate public-safety concern; officer motivation does not control.
+
+**Source:** [New York v. Quarles, 467 U.S. 649 (1984)](https://www.law.cornell.edu/supremecourt/text/467/649)
+
+### cr-schneckloth | Consent searches
+
+**Q:** An officer asks a person who is not in custody for permission to search a car. The person agrees but says they did not know they could refuse. Is that fact alone enough to invalidate consent?
+
+- RIGHT: No. Whether consent was voluntary depends on all the circumstances; knowledge of the right to refuse is a factor, not a prerequisite.
+- wrong: Yes. Consent is valid only if the person was expressly told they could refuse.  (why wrong: The Court rejected a rule requiring proof that the person knew of the right to refuse.)
+- wrong: No. Consent can never justify a warrantless search.  (why wrong: A warrantless consent search is a recognized exception when consent is voluntary.)
+- wrong: The person signed a written consent form  (why wrong: A signed form may be evidence of consent, but voluntariness still depends on the totality of circumstances.)
+
+**Rule:** Schneckloth assesses consent under the totality of circumstances; knowledge of the right to refuse is relevant but not a prerequisite.
+
+**Source:** [Schneckloth v. Bustamonte, 412 U.S. 218 (1973)](https://www.law.cornell.edu/supremecourt/text/412/218)
+
+### cr-brady | Disclosure
+
+**Q:** Before trial, prosecutors withhold evidence favorable to the accused that is material to guilt or punishment. The defense did not request it. Does suppression violate due process?
+
+- RIGHT: Yes. Material favorable evidence must be disclosed even without a defense request.
+- wrong: No. Due process requires disclosure only when the defense specifically requests the evidence.  (why wrong: Bagley explains that the disclosure duty does not require a defense request.)
+- wrong: Yes, but only if the prosecutor acted in bad faith.  (why wrong: Bad faith is not required for a due-process violation under Brady.)
+- wrong: The prosecutor acted in good faith  (why wrong: A prosecutor’s good faith does not excuse suppression of material favorable evidence.)
+
+**Rule:** Brady and Bagley: suppression of favorable, material evidence violates due process regardless of prosecutorial good or bad faith, and no defense request is required.
+
+**Source:** [United States v. Bagley, 473 U.S. 667 (1985)](https://www.law.cornell.edu/supremecourt/text/473/667)
+
+### cr-garner | Use of force
+
+**Q:** An apparently unarmed, nondangerous suspect flees. May an officer use deadly force solely to stop the escape?
+
+- RIGHT: No. Deadly force requires necessity to prevent escape and probable cause to believe the suspect poses a significant threat of death or serious physical injury.
+- wrong: Yes. Deadly force is allowed whenever a fleeing suspect is suspected of a felony.  (why wrong: Fleeing after a felony suspicion alone does not justify deadly force; the significant-threat requirement still applies.)
+- wrong: No. Deadly force is never allowed to stop a fleeing suspect.  (why wrong: Garner permits deadly force in the narrow circumstances it identifies; it does not impose a categorical ban.)
+- wrong: The suspect was fleeing after a suspected felony  (why wrong: Felony suspicion and flight alone do not establish the required significant threat.)
+
+**Rule:** Garner permits deadly force to prevent escape only when necessary and when the officer has probable cause to believe the suspect poses a significant threat of death or serious physical injury.
+
+**Source:** [Tennessee v. Garner, 471 U.S. 1 (1985)](https://www.law.cornell.edu/supremecourt/text/471/1)
+
+### cra-1 | Protection of accused persons
+
 **Q:** Police arrest Dell for robbery and read him the Miranda warnings. He says, "I want a lawyer," and questioning stops. He stays in jail overnight and no lawyer is provided. The next morning detectives come to his cell on their own, read the warnings again, and question him. He says he understands and confesses. Is the confession admissible in the prosecution's case in chief?
 
 - RIGHT: No, because police started the questioning after he asked for counsel and before counsel came.
@@ -804,7 +1078,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Edwards v. Arizona, 451 U.S. 477 (1981)](https://www.law.cornell.edu/supremecourt/text/451/477)
 
-### cra-2 (fact pattern) | Protection of accused persons
+### cra-2 | Protection of accused persons
+
 **Q:** Police arrest Tom for a shooting and read him the Miranda warnings, which he says he understands. He never says he wants to stay silent or wants a lawyer. He sits almost silent through two and a half hours of questioning with no threats or promises. Then a detective asks, "Did you shoot him?" and Tom answers, "Yes." Is the answer admissible?
 
 - RIGHT: Yes, because he understood the warnings, did not invoke them, and spoke without coercion.
@@ -816,7 +1091,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Berghuis v. Thompkins, 560 U.S. 370 (2010)](https://www.law.cornell.edu/supct/html/08-1470.ZO.html)
 
-### cra-3 (fact pattern) | Protection of accused persons
+### cra-3 | Protection of accused persons
+
 **Q:** Officers with a valid arrest warrant, but no search warrant, arrest Dan for burglary in his living room and handcuff him. Without his consent they then search the whole house and find stolen coins in a closed dresser drawer in an upstairs bedroom. The prosecution argues only that this was a search incident to arrest. Was the search of the dresser valid on that ground?
 
 - RIGHT: No, because such a search covers only his person and the area within his immediate control.
@@ -828,7 +1104,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Chimel v. California, 395 U.S. 752 (1969)](https://www.law.cornell.edu/supremecourt/text/395/752)
 
-### cra-4 (fact pattern) | Protection of accused persons
+### cra-4 | Protection of accused persons
+
 **Q:** A state charges Earl with felony burglary. Earl cannot afford a lawyer and asks the trial judge to appoint one. The judge refuses because state law provides appointed counsel only in capital cases. Earl defends himself, is convicted, and is sentenced to five years in prison. Did the refusal to appoint counsel violate the Constitution?
 
 - RIGHT: Yes, because the Sixth Amendment right to counsel binds the states through the Fourteenth.
@@ -840,7 +1117,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Gideon v. Wainwright, 372 U.S. 335 (1963)](https://www.law.cornell.edu/supremecourt/text/372/335)
 
-### cra-5 (fact pattern) | Protection of accused persons
+### cra-5 | Protection of accused persons
+
 **Q:** Dana is convicted of robbery on video, DNA, and her own confession. She claims ineffective assistance because her lawyer failed to call a character witness. The court finds the lawyer's performance deficient, but also finds no reasonable probability that the result would have been different with the witness. Does her claim succeed?
 
 - RIGHT: No, because she must show both deficient performance and prejudice to the defense.
@@ -852,7 +1130,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Strickland v. Washington, 466 U.S. 668 (1984)](https://www.law.cornell.edu/supremecourt/text/466/668)
 
-### cra-6 (fact pattern) | General principles
+### cra-6 | General principles
+
 **Q:** A state statute lets a jury convict a defendant of theft if the prosecution proves each element of the crime by a preponderance of the evidence. At Pat's theft trial the judge instructs the jury under the statute, and the jury convicts. Pat appeals, arguing that the conviction violates due process. Is Pat correct?
 
 - RIGHT: Yes, because due process requires proof beyond a reasonable doubt of every fact of the crime.
@@ -867,6 +1146,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 ## Evidence (21)
 
 ### ev-407 | Relevancy
+
 **Q:** After a customer falls, the store repairs the step. The customer offers the repair to prove negligence. Admissible?
 
 - RIGHT: No. A later repair cannot prove negligence
@@ -879,6 +1159,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 407](https://www.law.cornell.edu/rules/fre/rule_407)
 
 ### ev-407b | Relevancy
+
 **Q:** For which purpose may a court admit a subsequent remedial measure?
 
 - RIGHT: Impeachment, or disputed ownership or control
@@ -891,6 +1172,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 407](https://www.law.cornell.edu/rules/fre/rule_407)
 
 ### ev-801 | Hearsay
+
 **Q:** The plaintiff offers the defendant's own out-of-court statement against the defendant. Under the Federal Rules it is:
 
 - RIGHT: Not hearsay
@@ -903,6 +1185,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 801(d)(2)](https://www.law.cornell.edu/rules/fre/rule_801)
 
 ### ev-803-2 | Hearsay
+
 **Q:** Which statement is an excited utterance?
 
 - RIGHT: One about a startling event, made under the stress it caused
@@ -915,6 +1198,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 803(2)](https://www.law.cornell.edu/rules/fre/rule_803)
 
 ### ev-804 | Hearsay
+
 **Q:** The dying declaration exception applies in which proceedings?
 
 - RIGHT: Homicide prosecutions and civil cases
@@ -927,6 +1211,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 804(b)(2)](https://www.law.cornell.edu/rules/fre/rule_804)
 
 ### ev-609 | Presentation of evidence
+
 **Q:** A witness has a three-year-old misdemeanor conviction for making a false statement. Offered to impeach, the court:
 
 - RIGHT: Must admit it
@@ -939,6 +1224,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 609(a)(2)](https://www.law.cornell.edu/rules/fre/rule_609)
 
 ### ev-409 | Relevancy
+
 **Q:** "I'll pay your hospital bill. I ran the red light." Offered to prove liability, what does Rule 409 keep out?
 
 - RIGHT: Only the offer to pay the bill
@@ -951,6 +1237,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 409](https://www.law.cornell.edu/rules/fre/rule_409)
 
 ### ev-411 | Relevancy
+
 **Q:** Evidence that a party carried liability insurance may be admitted to prove:
 
 - RIGHT: A witness's bias or prejudice
@@ -963,6 +1250,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 411](https://www.law.cornell.edu/rules/fre/rule_411)
 
 ### ev-702 | Presentation of evidence
+
 **Q:** Who bears the burden on the Rule 702 requirements for expert testimony, and by what standard?
 
 - RIGHT: The proponent, more likely than not
@@ -975,6 +1263,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 702](https://www.law.cornell.edu/rules/fre/rule_702)
 
 ### ev-803-18 | Hearsay
+
 **Q:** A statement in a learned treatise is admitted under Rule 803(18). How does the jury get it?
 
 - RIGHT: Read into evidence, not received as an exhibit
@@ -987,6 +1276,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 803(18)](https://www.law.cornell.edu/rules/fre/rule_803)
 
 ### ev-1002 | Writings, recordings, photographs
+
 **Q:** To prove the content of a writing, Rule 1002 requires what, unless a rule or statute says otherwise?
 
 - RIGHT: The original
@@ -999,6 +1289,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 1002](https://www.law.cornell.edu/rules/fre/rule_1002)
 
 ### ev-606 | Presentation of evidence
+
 **Q:** In an inquiry into a verdict's validity, a juror may testify that:
 
 - RIGHT: Extraneous prejudicial information reached the jury
@@ -1011,6 +1302,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Fed. R. Evid. 606(b)](https://www.law.cornell.edu/rules/fre/rule_606)
 
 ### ev-601 | Presentation of evidence
+
 **Q:** In a federal diversity case on a state-law claim, which law governs a witness's competency?
 
 - RIGHT: State law
@@ -1022,7 +1314,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 601](https://www.law.cornell.edu/rules/fre/rule_601)
 
-### eva-1 (fact pattern) | Relevancy
+### eva-1 | Relevancy
+
 **Q:** Dan is on trial for robbing a bank in 2025. He does not testify. The prosecutor offers evidence that Dan robbed two convenience stores in 2019, and tells the court the only purpose is to show that Dan is the kind of person who commits robberies and so likely robbed the bank. Dan objects. Is the evidence admissible for that purpose?
 
 - RIGHT: No, because other crimes may not be used to prove character and conduct in line with it
@@ -1034,7 +1327,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 404(b)](https://www.law.cornell.edu/rules/fre/rule_404)
 
-### eva-2 (fact pattern) | Hearsay
+### eva-2 | Hearsay
+
 **Q:** A delivery driver employed by Speedy Co. hit a pedestrian while on a delivery. Speedy fired the driver the next week. Two months later, the driver told a neighbor, "I was texting when I hit her." The pedestrian sues only Speedy and calls the neighbor to repeat the statement, arguing it is an employee's statement under Rule 801(d)(2)(D). The employment dates are undisputed. Is it admissible on that ground?
 
 - RIGHT: No, because the driver made it after his employment with Speedy had ended
@@ -1046,7 +1340,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 801(d)(2)(D)](https://www.law.cornell.edu/rules/fre/rule_801)
 
-### eva-3 (fact pattern) | Hearsay
+### eva-3 | Hearsay
+
 **Q:** After a fall, a tenant went to the emergency room and told the treating doctor, "My lower back has hurt badly since I fell on the stairs this morning." In the tenant's suit against the landlord, the tenant calls the doctor to repeat the statement to prove when and how the back pain began. The landlord objects that it is hearsay, noting the tenant is in court and can testify. Should the court admit the statement?
 
 - RIGHT: Yes, because it was made for medical treatment and describes symptoms and their cause
@@ -1058,7 +1353,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 803(4)](https://www.law.cornell.edu/rules/fre/rule_803)
 
-### eva-4 (fact pattern) | Hearsay
+### eva-4 | Hearsay
+
 **Q:** In a negligence trial, an eyewitness testified under oath for the plaintiff and was fully cross-examined by the defendant's lawyer. The court later ordered a new trial. Before the retrial of the same claim between the same parties, the eyewitness died. The plaintiff offers the transcript of her earlier testimony, and the defendant objects that it is hearsay. Should the court admit the transcript?
 
 - RIGHT: Yes, because she is unavailable and the defendant had the chance and a similar motive to cross
@@ -1070,7 +1366,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 804(a)(4), (b)(1)](https://www.law.cornell.edu/rules/fre/rule_804)
 
-### eva-5 (fact pattern) | Presentation of evidence
+### eva-5 | Presentation of evidence
+
 **Q:** In a civil trial, defense counsel asks the plaintiff's witness on cross-examination whether she falsely claimed a college degree on a 2022 job application. She denies it. Defense counsel then offers the application and testimony from the employer's records clerk, solely to show the witness has an untruthful character. The witness has no criminal convictions. Is this evidence admissible?
 
 - RIGHT: No, because extrinsic evidence may not prove specific acts to attack truthfulness
@@ -1082,7 +1379,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 608(b)](https://www.law.cornell.edu/rules/fre/rule_608)
 
-### eva-6 (fact pattern) | Presentation of evidence
+### eva-6 | Presentation of evidence
+
 **Q:** In a civil trial, a witness cannot recall the details of a meeting. The plaintiff's lawyer hands her her own notes; she reads them silently on the stand, says her memory is refreshed, and testifies from memory. Defense counsel asks to see the notes. The plaintiff objects that they were never offered in evidence. Nobody claims they are privileged or contain unrelated matter. Must the court let the defense inspect the notes?
 
 - RIGHT: Yes, because an adverse party may inspect a writing used to refresh memory while testifying
@@ -1094,7 +1392,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 612](https://www.law.cornell.edu/rules/fre/rule_612)
 
-### eva-7 (fact pattern) | Privileges
+### eva-7 | Privileges
+
 **Q:** A State A citizen sues a State B company in federal court in State A, based on diversity, for breach of contract under State A law. The defendant seeks the plaintiff's confidential communications with her accountant. State A law recognizes an accountant-client privilege that covers them; federal common law recognizes no such privilege. No federal claim or defense is in the case. Are the communications privileged?
 
 - RIGHT: Yes, because state privilege law governs a claim decided under state law in a civil case
@@ -1106,7 +1405,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fed. R. Evid. 501](https://www.law.cornell.edu/rules/fre/rule_501)
 
-### eva-8 (fact pattern) | Writings and recordings
+### eva-8 | Writings and recordings
+
 **Q:** In a breach of contract trial, the plaintiff offers a photocopy of the signed contract to prove its terms. The original is in the plaintiff's office safe. The defendant admits that the original is authentic and that the photocopy is accurate, and points to no unfairness, but objects that the best evidence rule requires the original. Should the court admit the photocopy?
 
 - RIGHT: Yes, because a duplicate is admissible when authenticity and fairness are not questioned
@@ -1121,6 +1421,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 ## Real Property (19)
 
 ### rp-rap | Ownership
+
 **Q:** Under the common-law Rule Against Perpetuities, an interest must vest, if at all, no later than:
 
 - RIGHT: 21 years after some life in being at its creation
@@ -1133,6 +1434,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Symphony Space v. Pergola Props., 88 N.Y.2d 466 (1996)](https://static.case.law/ny-2d/88/cases/0466-01.json)
 
 ### rp-jt | Ownership
+
 **Q:** The four unities of a joint tenancy are:
 
 - RIGHT: Time, title, interest, possession
@@ -1145,6 +1447,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Tenhet v. Boswell, 18 Cal. 3d 150 (1976)](https://scocal.stanford.edu/opinion/tenhet-v-boswell-30377)
 
 ### rp-sever | Ownership
+
 **Q:** One of two joint tenants conveys her interest to a stranger. The stranger and the other owner now hold as:
 
 - RIGHT: Tenants in common
@@ -1157,6 +1460,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Tenhet v. Boswell, 18 Cal. 3d 150 (1976)](https://scocal.stanford.edu/opinion/tenhet-v-boswell-30377)
 
 ### rp-race | Titles
+
 **Q:** Under a pure race recording statute, who wins between two purchasers of the same land?
 
 - RIGHT: The first to record, even with notice of the other
@@ -1169,6 +1473,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Hill v. Pinelawn Mem. Park, 304 N.C. 159 (1981)](https://static.case.law/nc/304/cases/0159-01.json)
 
 ### rp-racenotice | Titles
+
 **Q:** Under a race-notice statute, a later purchaser beats an earlier unrecorded deed only if she:
 
 - RIGHT: Buys in good faith for value and records first
@@ -1181,6 +1486,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Wash. Rev. Code § 65.08.070](https://app.leg.wa.gov/RCW/default.aspx?cite=65.08.070)
 
 ### rp-ap | Titles
+
 **Q:** Adverse possession needs possession that is actual, open and notorious, exclusive, continuous for the statutory period, and:
 
 - RIGHT: Hostile
@@ -1193,6 +1499,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [ITT Rayonier v. Bell, 112 Wash. 2d 754 (1989)](https://static.case.law/wash-2d/112/cases/0754-01.json)
 
 ### rp-javins | Rights in real property
+
 **Q:** In Javins, breach of the implied warranty of habitability in a residential lease gives the tenant:
 
 - RIGHT: The usual remedies for breach of contract
@@ -1204,7 +1511,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Javins v. First Nat'l Realty, 428 F.2d 1071 (D.C. Cir. 1970)](https://static.case.law/f2d/428/cases/1071-01.json)
 
-### rpa-1 (fact pattern) | Titles
+### rpa-1 | Titles
+
 **Q:** A statute says an unrecorded conveyance is void against a later good-faith purchaser for value "whose conveyance is first duly recorded." Owen sold a lot to Ann, who did not record. Owen then sold the lot to Ben, who paid value and had no notice of Ann's deed. Ann recorded on Monday, and Ben recorded on Friday. Who owns the lot?
 
 - RIGHT: Ann, because Ben did not record his deed before Ann recorded hers
@@ -1216,7 +1524,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Wash. Rev. Code § 65.08.070](https://app.leg.wa.gov/RCW/default.aspx?cite=65.08.070)
 
-### rpa-2 (fact pattern) | Titles
+### rpa-2 | Titles
+
 **Q:** A statute says no conveyance of real property is good against "subsequent purchasers for a valuable consideration and without notice, unless the same be recorded." Owen sold a farm to Ann, who never recorded. Owen then sold the farm to Ben, who paid full value and had no notice of Ann's deed. Ben never recorded either. Who owns the farm?
 
 - RIGHT: Ben, because he paid value without notice and Ann's deed was not recorded
@@ -1228,7 +1537,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fla. Stat. § 695.01(1)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0695/Sections/0695.01.html)
 
-### rpa-3 (fact pattern) | Titles
+### rpa-3 | Titles
+
 **Q:** A state has a pure race recording statute. Owen sold a tract to Ann for value; Ann did not record. Ben, who had watched the sale and knew of Ann's deed, then bought the same tract from Owen for value and recorded his deed the same day. Ann recorded a week later; no lawsuit was pending at any time before then. Who owns the tract?
 
 - RIGHT: Ben, because he recorded first, and his knowledge of Ann's deed is irrelevant
@@ -1240,7 +1550,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Hill v. Pinelawn Mem. Park, 304 N.C. 159 (1981)](https://static.case.law/nc/304/cases/0159-01.json)
 
-### rpa-4 (fact pattern) | Ownership of real property
+### rpa-4 | Ownership of real property
+
 **Q:** Ann and Bob owned a house as joint tenants with right of survivorship. Without telling Bob, Ann signed and delivered a valid deed of her interest to Cal. Bob later died, leaving a valid will that gave all his property to Dee. Who owns the house?
 
 - RIGHT: Cal and Dee, each with a one-half interest as tenants in common
@@ -1252,7 +1563,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Tenhet v. Boswell, 18 Cal. 3d 150 (1976)](https://scocal.stanford.edu/opinion/tenhet-v-boswell-30377)
 
-### rpa-5 (fact pattern) | Ownership of real property
+### rpa-5 | Ownership of real property
+
 **Q:** Olga owns a three-unit building, lives in one unit, and rents out the other two herself without a broker. To fill a vacancy she posts an online listing that says "Christian tenants only." A Jewish applicant who saw the listing sues, claiming the listing itself violates the federal Fair Housing Act. Is the applicant correct?
 
 - RIGHT: Yes, because the owner-occupant exemption does not cover discriminatory advertising
@@ -1264,7 +1576,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Fair Housing Act, 42 U.S.C. §§ 3603(b), 3604(c)](https://www.law.cornell.edu/uscode/text/42/3603)
 
-### rpa-6 (fact pattern) | Rights in real property
+### rpa-6 | Rights in real property
+
 **Q:** Every lot in a 1940 subdivision is bound by a recorded covenant barring sale to anyone who is not white. A lot owner contracts to sell to a Black buyer. A neighbor, relying only on the covenant, sues in state court for an injunction blocking the sale. Should the court grant the injunction?
 
 - RIGHT: No, because court enforcement of the covenant would be state action denying equal protection
@@ -1276,7 +1589,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Shelley v. Kraemer, 334 U.S. 1 (1948)](https://www.law.cornell.edu/supremecourt/text/334/1)
 
-### rpa-7 (fact pattern) | Ownership of real property
+### rpa-7 | Ownership of real property
+
 **Q:** A tenant rents an apartment in a jurisdiction that recognizes the implied warranty of habitability. After move-in the heat fails and sewage leaks into the unit, both housing code violations the tenant did not cause. The landlord, though notified, makes no repairs. The tenant stays but stops paying rent, and the landlord sues for possession for nonpayment. May the tenant defend by proving the violations?
 
 - RIGHT: Yes, because the duty to pay rent depends on the landlord keeping the unit habitable
@@ -1288,7 +1602,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Javins v. First Nat'l Realty Corp., 428 F.2d 1071 (D.C. Cir. 1970)](https://static.case.law/f2d/428/cases/1071-01.json)
 
-### rpa-8 (fact pattern) | Titles
+### rpa-8 | Titles
+
 **Q:** The statutory period for adverse possession is 10 years. For 12 years Bo used a vacant riverbank lot owned by an absent corporation, keeping a woodshed there. Throughout those years two neighboring families used the lot as freely and as often as Bo did, and Bo never tried to keep them off. Bo sues to quiet title in himself by adverse possession. Will Bo prevail?
 
 - RIGHT: No, because he shared the lot with others, so his possession was not exclusive
@@ -1300,7 +1615,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [ITT Rayonier, Inc. v. Bell, 112 Wash. 2d 754 (1989)](https://static.case.law/wash-2d/112/cases/0754-01.json)
 
-### rpa-9 (fact pattern) | Real estate contracts
+### rpa-9 | Real estate contracts
+
 **Q:** A state has enacted the Uniform Vendor and Purchaser Risk Act. Seller contracted to sell a house to Buyer for $300,000, and Buyer paid $30,000 down; the contract said nothing about risk of loss. Before closing, while Seller still held title and possession, lightning burned the house to the ground. Seller sues for the balance of the price; Buyer counterclaims for the $30,000. Who prevails?
 
 - RIGHT: Buyer, because neither title nor possession had passed when the house was destroyed
@@ -1312,7 +1628,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [S.D. Codified Laws § 43-26-6 (Uniform Vendor and Purchaser Risk Act)](https://sdlegislature.gov/api/Statutes/43-26-6.html)
 
-### rpa-10 (fact pattern) | Mortgages
+### rpa-10 | Mortgages
+
 **Q:** Hal's bank loan is secured by a mortgage on his single-family home. The mortgage has a due-on-sale clause letting the bank call the loan if the home is transferred without its consent. Hal dies, and his will leaves the home to his daughter, who moves in and keeps making every payment. Relying only on the clause, the bank declares the full balance due. May the bank do so?
 
 - RIGHT: No, because federal law bars using the clause on a transfer to a relative at death
@@ -1324,7 +1641,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Garn-St Germain Act, 12 U.S.C. § 1701j-3(d)(5)](https://www.law.cornell.edu/uscode/text/12/1701j-3)
 
-### rpa-11 (fact pattern) | Mortgages
+### rpa-11 | Mortgages
+
 **Q:** Sam owned land subject to a mortgage securing his $100,000 note to a bank. Sam deeded the land to Bea by a deed that said the land was conveyed "subject to" the mortgage, and Bea made no promise to anyone to pay the debt. The note went unpaid, and a proper foreclosure sale left a $20,000 deficiency. The bank sues Bea personally for the deficiency. Will the bank prevail?
 
 - RIGHT: No, because a grantee who takes only subject to a mortgage is not personally liable
@@ -1336,7 +1654,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Shepherd v. May, 115 U.S. 505 (1885)](https://www.law.cornell.edu/supremecourt/text/115/505)
 
-### rpa-12 (fact pattern) | Mortgages
+### rpa-12 | Mortgages
+
 **Q:** To secure a $50,000 loan from Len, Deb gave Len a deed to her land that was absolute in form, and at the same time signed a paper giving up any right to redeem. Len admits the deed was only security for the loan. A month after the due date, before any foreclosure, Deb tenders the full debt with interest. Len refuses, claiming he owns the land, and Deb sues to redeem. Will Deb prevail?
 
 - RIGHT: Yes, because a deed given as security is a mortgage and redemption cannot be waived up front
@@ -1351,6 +1670,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 ## Torts (19)
 
 ### t-mbe | Negligence
+
 **Q:** Unless an MBE Torts question says otherwise, which rules do you assume?
 
 - RIGHT: Pure comparative fault; joint and several liability
@@ -1363,6 +1683,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [NCBE MBE Subject Matter Outline](https://www.ncbex.org/sites/default/files/2023-01/MBE_Subject_Matter_Outline.pdf)
 
 ### t-battery | Intentional torts
+
 **Q:** Under the Restatement (Second), battery requires intent to cause:
 
 - RIGHT: A harmful or offensive contact, or imminent apprehension of one
@@ -1375,6 +1696,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Restatement (Second) of Torts § 13, quoted in Wagner v. State (Utah 2005)](https://static.case.law/p3d/122/cases/0599-01.json)
 
 ### t-rsl | Negligence
+
 **Q:** Res ipsa loquitur lets a jury infer negligence when the thing was in the defendant's exclusive control and the injury:
 
 - RIGHT: Does not ordinarily occur if proper care is used
@@ -1387,6 +1709,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [San Juan Light & Transit Co. v. Requena, 224 U.S. 89 (1912)](https://www.law.cornell.edu/supremecourt/text/224/89)
 
 ### t-perse | Negligence
+
 **Q:** Violating a statute establishes the standard of care only when the statute was meant to protect:
 
 - RIGHT: People like the plaintiff from that type of injury
@@ -1399,6 +1722,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Kernan v. American Dredging Co., 355 U.S. 426 (1958)](https://www.law.cornell.edu/supremecourt/text/355/426)
 
 ### t-519 | Strict liability
+
 **Q:** One who carries on an abnormally dangerous activity is liable for resulting harm:
 
 - RIGHT: Even after using the utmost care
@@ -1411,6 +1735,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters (Wash. 1977)](https://static.case.law/wash-2d/88/cases/0855-01.json)
 
 ### t-519b | Strict liability
+
 **Q:** Strict liability for an abnormally dangerous activity is limited to:
 
 - RIGHT: The kind of harm that makes the activity dangerous
@@ -1423,6 +1748,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters (Wash. 1977)](https://static.case.law/wash-2d/88/cases/0855-01.json)
 
 ### t-palsgraf | Negligence
+
 **Q:** In Palsgraf, Chief Judge Cardozo held that a defendant owes a duty of care to:
 
 - RIGHT: Those within the range of reasonably perceived risk
@@ -1435,6 +1761,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Palsgraf v. Long Island R.R., 248 N.Y. 339 (1928)](https://static.case.law/ny/248/cases/0339-01.json)
 
 ### t-sullivan | Other torts
+
 **Q:** A public official suing over a defamatory falsehood about official conduct must prove the speaker:
 
 - RIGHT: Knew it was false or recklessly disregarded the truth
@@ -1446,7 +1773,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [New York Times Co. v. Sullivan, 376 U.S. 254 (1964)](https://www.law.cornell.edu/supremecourt/text/376/254)
 
-### ta-1 (fact pattern) | Other torts
+### ta-1 | Other torts
+
 **Q:** A newspaper reported that the mayor took a bribe to award a paving contract. The story was false. The reporter relied on a source who had always been accurate and had no doubt the story was true, though a routine check of city records would have shown the error. The mayor sues the newspaper for defamation. Will the mayor prevail?
 
 - RIGHT: No, because the paper neither knew the story was false nor recklessly disregarded its truth
@@ -1458,7 +1786,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [New York Times Co. v. Sullivan, 376 U.S. 254 (1964)](https://www.law.cornell.edu/supremecourt/text/376/254)
 
-### ta-2 (fact pattern) | Other torts
+### ta-2 | Other torts
+
 **Q:** A magazine article on a matter of public concern falsely called Lee, a private citizen, a convicted criminal. In Lee's defamation suit the jury found that the magazine was negligent but did not know the statement was false and was not reckless about its truth. Lee proved no actual injury and asks for presumed and punitive damages. May Lee recover those damages?
 
 - RIGHT: No, because presumed and punitive damages require knowing or reckless falsity
@@ -1470,7 +1799,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Gertz v. Robert Welch, Inc., 418 U.S. 323 (1974)](https://www.law.cornell.edu/supremecourt/text/418/323)
 
-### ta-3 (fact pattern) | Other torts
+### ta-3 | Other torts
+
 **Q:** A humor magazine ran a fake advertisement portraying a nationally famous senator as a drunken fool. It was labeled as parody, and no reasonable reader would take it as describing real events. The senator sues for intentional infliction of emotional distress and proves the magazine meant to upset him and that he suffered severe distress. Will the senator prevail?
 
 - RIGHT: No, because the parody contained no false statement of fact made with actual malice
@@ -1482,7 +1812,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Hustler Magazine, Inc. v. Falwell, 485 U.S. 46 (1988)](https://www.law.cornell.edu/supremecourt/text/485/46)
 
-### ta-4 (fact pattern) | Negligence
+### ta-4 | Negligence
+
 **Q:** A store clerk carelessly knocked a small plain box out of a customer's hands. Nothing about the box suggested danger, but it held fireworks, which exploded. The blast toppled a heavy sign 40 feet away onto Pat, a bystander. Pat sues the store for negligence in a jurisdiction that follows the majority opinion in Palsgraf. Will Pat prevail?
 
 - RIGHT: No, because the clerk's carelessness created no foreseeable risk to a person where Pat stood
@@ -1494,7 +1825,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Palsgraf v. Long Island R.R., 248 N.Y. 339 (1928)](https://static.case.law/ny/248/cases/0339-01.json)
 
-### ta-5 (fact pattern) | Negligence
+### ta-5 | Negligence
+
 **Q:** Two hunters, acting independently, each negligently fired a shotgun toward Paul at the same moment. A single pellet struck Paul's eye, and it is impossible to tell which gun it came from. Paul sues both hunters. Each hunter moves for a directed verdict because Paul cannot prove whose shot hit him. Should the motions be granted?
 
 - RIGHT: No, because the burden shifts to each negligent hunter to show he did not cause the harm
@@ -1506,7 +1838,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Summers v. Tice, 33 Cal. 2d 80 (1948)](https://static.case.law/cal-2d/33/cases/0080-01.json)
 
-### ta-6 (fact pattern) | Negligence
+### ta-6 | Negligence
+
 **Q:** A statute, enacted to protect other travelers, requires every vehicle on a highway after dark to show lights. Dan drove his wagon at night without lights and with no excuse. Vic, driving carefully, could not see the wagon and hit it. The jury finds the missing lights caused the crash, and the jurisdiction follows the majority rule on statutory violations. In Vic's negligence suit, what is the effect of Dan's violation?
 
 - RIGHT: It establishes that Dan was negligent, because Vic is a traveler the statute protects
@@ -1518,7 +1851,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Martin v. Herzog, 228 N.Y. 164 (1920)](https://static.case.law/ny/228/cases/0164-01.json)
 
-### ta-7 (fact pattern) | Negligence
+### ta-7 | Negligence
+
 **Q:** Pam ran across a street against the light and was hit by Dev, who was speeding. Pam sues Dev, the only defendant, in a pure comparative negligence jurisdiction. The jury finds Pam's damages are $100,000 and that Pam was 70% at fault and Dev 30% at fault. What judgment should be entered for Pam?
 
 - RIGHT: $30,000, because her damages are reduced in proportion to her own fault
@@ -1530,7 +1864,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Li v. Yellow Cab Co., 13 Cal. 3d 804 (1975)](https://static.case.law/cal-3d/13/cases/0804-01.json)
 
-### ta-8 (fact pattern) | Strict and products liability
+### ta-8 | Strict and products liability
+
 **Q:** A crop duster sprayed pesticide from an aircraft, an activity the jurisdiction treats as abnormally dangerous. The pilot followed every regulation and used the utmost care, but the spray drifted onto a neighbor's organic farm and ruined the crop. The neighbor sues the crop duster in strict liability. Will the neighbor prevail?
 
 - RIGHT: Yes, because strict liability applies even though the crop duster used the utmost care
@@ -1542,7 +1877,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Restatement (Second) of Torts § 519, quoted in Langan v. Valicopters, 88 Wash. 2d 855 (1977)](https://static.case.law/wash-2d/88/cases/0855-01.json)
 
-### ta-9 (fact pattern) | Strict and products liability
+### ta-9 | Strict and products liability
+
 **Q:** Gil's wife bought him a power lathe from a retailer, still in the sealed box in which Maker, its manufacturer, had shipped it. While Gil used it as directed, a defect in its set screws let a block of wood fly out and strike his head. Gil never dealt with Maker and gave Maker no notice of any breach of warranty. Gil sues Maker in strict liability in tort. Will Gil prevail?
 
 - RIGHT: Yes, because a maker is strictly liable when its defective product injures a user
@@ -1554,7 +1890,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Greenman v. Yuba Power Products, Inc., 59 Cal. 2d 57 (1963)](https://scocal.stanford.edu/opinion/greenman-v-yuba-power-products-inc-27186)
 
-### ta-10 (fact pattern) | Intentional torts
+### ta-10 | Intentional torts
+
 **Q:** As a prank, Ben pulled a lawn chair away just as his aunt began to sit down. Ben did not want to hurt her, but he knew she was virtually certain to try to sit where the chair had been and to hit the ground. She fell and broke her hip. The aunt sues Ben for battery. Did Ben have the intent required for battery?
 
 - RIGHT: Yes, because he knew with substantial certainty that she would hit the ground
@@ -1566,7 +1903,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Garratt v. Dailey, 46 Wash. 2d 197 (1955)](https://static.case.law/wash-2d/46/cases/0197-01.json)
 
-### ta-11 (fact pattern) | Intentional torts
+### ta-11 | Intentional torts
+
 **Q:** After several break-ins at his empty, boarded-up farmhouse, Owen rigged a shotgun to fire at anyone opening the bedroom door. Owen lived miles away, and no one stayed in the house. Tom broke in to steal old bottles, opened the door, and was shot, suffering serious leg injuries. Tom sues Owen for battery. Will Tom prevail?
 
 - RIGHT: Yes, because force likely to cause serious injury may not be used to protect property alone
@@ -1581,6 +1919,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 ## New York distinctions (33)
 
 ### ny-214 | Civil Practice
+
 **Q:** New York's limitations period for an ordinary personal injury action is:
 
 - RIGHT: Three years
@@ -1593,6 +1932,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 214(5)](https://www.nysenate.gov/legislation/laws/CVP/214)
 
 ### ny-214a | Civil Practice
+
 **Q:** The general rule: a New York medical malpractice action must be commenced within what time of the act or omission complained of?
 
 - RIGHT: Two years and six months
@@ -1605,6 +1945,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 214-a](https://www.nysenate.gov/legislation/laws/CVP/214-A)
 
 ### ny-215 | Civil Practice
+
 **Q:** In New York, an action for battery, false imprisonment, libel or slander must be commenced within:
 
 - RIGHT: One year
@@ -1617,6 +1958,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 215(3)](https://www.nysenate.gov/legislation/laws/CVP/215)
 
 ### ny-213 | Civil Practice
+
 **Q:** New York's general limitations period for breach of an ordinary contract (not a sale of goods, consumer credit or medical debt) is:
 
 - RIGHT: Six years
@@ -1629,6 +1971,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 213(2)](https://www.nysenate.gov/legislation/laws/CVP/213)
 
 ### ny-304 | Civil Practice
+
 **Q:** In New York Supreme Court, an action is commenced by:
 
 - RIGHT: Filing the summons and complaint, or summons with notice
@@ -1641,6 +1984,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 304](https://www.nysenate.gov/legislation/laws/CVP/304)
 
 ### ny-306b | Civil Practice
+
 **Q:** After commencing a New York action, the plaintiff generally must serve the defendant within:
 
 - RIGHT: 120 days
@@ -1653,6 +1997,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 306-b](https://www.nysenate.gov/legislation/laws/CVP/306-B)
 
 ### ny-jury | Civil Practice
+
 **Q:** A New York civil jury has how many jurors, and how many must agree on a verdict?
 
 - RIGHT: Six jurors; five sixths must agree
@@ -1665,6 +2010,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 4104, 4113](https://www.nysenate.gov/legislation/laws/CVP/4113)
 
 ### ny-3212 | Civil Practice
+
 **Q:** Unless the court sets another date, a New York summary judgment motion must be made no later than:
 
 - RIGHT: 120 days after the note of issue is filed
@@ -1677,6 +2023,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 3212(a)](https://www.nysenate.gov/legislation/laws/CVP/3212)
 
 ### ny-ap | Real Property
+
 **Q:** The adverse possession period in New York is:
 
 - RIGHT: Ten years
@@ -1689,6 +2036,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [CPLR 212(a)](https://www.nysenate.gov/legislation/laws/CVP/212)
 
 ### ny-5703 | Real Property
+
 **Q:** Which New York lease is void unless in writing and subscribed by the party to be charged?
 
 - RIGHT: A lease for longer than one year
@@ -1701,6 +2049,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Gen. Oblig. Law § 5-703](https://www.nysenate.gov/legislation/laws/GOB/5-703)
 
 ### ny-51103 | Contracts
+
 **Q:** In New York, a signed written agreement to modify a contract, given without new consideration, is:
 
 - RIGHT: Not invalid for lack of consideration
@@ -1713,6 +2062,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Gen. Oblig. Law § 5-1103](https://www.nysenate.gov/legislation/laws/GOB/5-1103)
 
 ### ny-will | Trusts, Wills and Estates
+
 **Q:** A New York will needs how many attesting witnesses, signing within what time?
 
 - RIGHT: At least two, within one 30-day period
@@ -1725,6 +2075,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [EPTL 3-2.1](https://www.nysenate.gov/legislation/laws/EPT/3-2.1)
 
 ### ny-elect | Trusts, Wills and Estates
+
 **Q:** A New York surviving spouse's elective share is:
 
 - RIGHT: The greater of $50,000 or one third of the net estate
@@ -1737,6 +2088,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [EPTL 5-1.1-A](https://www.nysenate.gov/legislation/laws/EPT/5-1.1-A)
 
 ### ny-intest | Trusts, Wills and Estates
+
 **Q:** A New Yorker dies without a will, survived by a spouse and children. The spouse takes:
 
 - RIGHT: $50,000 plus one half of the residue
@@ -1749,6 +2101,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [EPTL 4-1.1](https://www.nysenate.gov/legislation/laws/EPT/4-1.1)
 
 ### ny-170 | Matrimonial and Family Law
+
 **Q:** New York's no-fault divorce ground requires an irretrievable breakdown lasting at least:
 
 - RIGHT: Six months, stated under oath by one party
@@ -1761,6 +2114,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Dom. Rel. Law § 170(7)](https://www.nysenate.gov/legislation/laws/DOM/170)
 
 ### ny-retreat | Criminal Law
+
 **Q:** In New York, must a civilian who faces deadly force retreat before using deadly force, if he knows he can do so in complete safety?
 
 - RIGHT: Yes, unless in his dwelling and not the initial aggressor
@@ -1773,6 +2127,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Penal Law § 35.15](https://www.nysenate.gov/legislation/laws/PEN/35.15)
 
 ### ny-consp | Criminal Law
+
 **Q:** To convict of conspiracy in New York, the People must allege and prove:
 
 - RIGHT: An overt act by one of the conspirators
@@ -1785,6 +2140,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Penal Law § 105.20](https://www.nysenate.gov/legislation/laws/PEN/105.20)
 
 ### ny-accomp | Criminal Procedure
+
 **Q:** In New York, a conviction resting on an accomplice's testimony also needs:
 
 - RIGHT: Corroborative evidence connecting the defendant to the crime
@@ -1797,6 +2153,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Crim. Proc. Law § 60.22](https://www.nysenate.gov/legislation/laws/CPL/60.22)
 
 ### ny-3030 | Criminal Procedure
+
 **Q:** Under CPL 30.30, a non-homicide felony charge must be dismissed on motion if the People are not ready for trial within:
 
 - RIGHT: Six months
@@ -1809,6 +2166,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Crim. Proc. Law § 30.30](https://www.nysenate.gov/legislation/laws/CPL/30.30)
 
 ### ny-gj | Criminal Procedure
+
 **Q:** A New York grand jury has 16 to 23 members. How many must concur to indict?
 
 - RIGHT: At least 12
@@ -1821,6 +2179,7 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Source:** [Crim. Proc. Law § 190.25](https://www.nysenate.gov/legislation/laws/CPL/190.25)
 
 ### ny-1601 | Torts and Tort Damages
+
 **Q:** Under CPLR 1601's general rule, a joint tortfeasor found 50% or less at fault in a personal injury action owes, for non-economic loss:
 
 - RIGHT: No more than its own equitable share
@@ -1832,7 +2191,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [CPLR 1601](https://www.nysenate.gov/legislation/laws/CVP/1601)
 
-### nya-1 (fact pattern) | Civil Practice
+### nya-1 | Civil Practice
+
 **Q:** Dana is sued in Supreme Court, Kings County, for breach of a commercial contract. Before answering, she moves to dismiss under CPLR 3211(a)(7) only, for failure to state a cause of action. The motion is denied. Her answer then asserts, for the first time, that the court lacks personal jurisdiction over her. Is that objection still available?
 
 - RIGHT: No, because she moved under CPLR 3211(a) without raising it, so it is waived
@@ -1844,7 +2204,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [CPLR 3211(e)](https://www.nysenate.gov/legislation/laws/CVP/3211)
 
-### nya-2 (fact pattern) | Civil Practice
+### nya-2 | Civil Practice
+
 **Q:** Paula timely commenced a negligence action in Supreme Court, Erie County, shortly before the three-year limitations period ran. In March 2026, after the period had expired, the court dismissed the action for failure to obtain personal jurisdiction over the defendant because service was defective. In May 2026 Paula commenced a new action on the same accident and served the defendant properly. Is the new action timely?
 
 - RIGHT: No, because CPLR 205(a) does not save an action dismissed for lack of personal jurisdiction
@@ -1856,7 +2217,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [CPLR 205(a)](https://www.nysenate.gov/legislation/laws/CVP/205)
 
-### nya-3 (fact pattern) | Torts and Tort Damages
+### nya-3 | Torts and Tort Damages
+
 **Q:** Maya slips on a wet floor in a Buffalo grocery store and sues the store for negligence in Supreme Court. No motor vehicle is involved. The jury finds her damages are $200,000 and that Maya was 70% at fault for not watching where she walked and the store 30% at fault. How much may Maya recover from the store?
 
 - RIGHT: $60,000, because her damages are reduced by her 70% share of fault
@@ -1868,7 +2230,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [CPLR 1411(a)](https://www.nysenate.gov/legislation/laws/CVP/1411)
 
-### nya-4 (fact pattern) | Torts and Tort Damages
+### nya-4 | Torts and Tort Damages
+
 **Q:** Pat is hurt when scaffolding collapses at a Manhattan site and sues Owner and Contractor. Before trial Pat settles with Owner for $50,000 and gives Owner a release that says nothing about the other defendant and stipulates no other amount. At trial the jury finds damages of $300,000, with Owner 40% at fault, Contractor 60% and Pat 0%. For how much is Contractor liable to Pat?
 
 - RIGHT: $180,000, because the claim is reduced by Owner's $120,000 equitable share
@@ -1880,7 +2243,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Gen. Oblig. Law § 15-108(a)](https://www.nysenate.gov/legislation/laws/GOB/15-108)
 
-### nya-5 (fact pattern) | Trusts, Wills and Estates
+### nya-5 | Trusts, Wills and Estates
+
 **Q:** In 2015 Tom, a New York domiciliary with two children, Ann and Ben, executed a valid will leaving his entire estate to his wife and nothing to his children. In 2019 his third child, Cara, was born. Tom died in 2026 without changing the will. The will does not mention Cara, and Tom made no settlement or other provision for her. Is Cara entitled to a share of Tom's estate?
 
 - RIGHT: No, because Tom had children when he signed the will and it made no provision for them
@@ -1892,7 +2256,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [EPTL 5-3.2(a)(1)(A)](https://www.nysenate.gov/legislation/laws/EPT/5-3.2)
 
-### nya-6 (fact pattern) | Trusts, Wills and Estates
+### nya-6 | Trusts, Wills and Estates
+
 **Q:** Hal, a New York domiciliary, died in 2026. His valid will leaves everything to a friend. Hal's wife, Wendy, never waived any rights, receives nothing from Hal by will or otherwise, and files a timely notice of election. The net estate, including all testamentary substitutes, is $900,000. What is Wendy's elective share?
 
 - RIGHT: $300,000, because one third of the net estate is greater than $50,000
@@ -1904,7 +2269,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [EPTL 5-1.1-A(a)(2)](https://www.nysenate.gov/legislation/laws/EPT/5-1.1-A)
 
-### nya-7 (fact pattern) | Criminal Law
+### nya-7 | Criminal Law
+
 **Q:** Ray and Vic agree to rob a deli in Queens. Ray knows that Vic is carrying a loaded pistol. Ray, who is unarmed, stands lookout at the door. During the robbery Vic shoots and kills the clerk. Ray is charged with felony murder under Penal Law 125.25(3) and raises the statutory affirmative defense, proving he did not fire, aid the shooting or want anyone hurt. Does the defense succeed?
 
 - RIGHT: No, because Ray had reasonable ground to believe Vic was armed with a deadly weapon
@@ -1916,7 +2282,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Penal Law § 125.25(3)](https://www.nysenate.gov/legislation/laws/PEN/125.25)
 
-### nya-8 (fact pattern) | Criminal Law
+### nya-8 | Criminal Law
+
 **Q:** Sam, intending to steal from a closed jewelry store in Albany, begins prying open its back door with a crowbar. He stops and walks away only because he sees a police car turn into the alley. He is charged with attempted burglary and raises the affirmative defense of renunciation under Penal Law 40.10. Is the defense available on these facts?
 
 - RIGHT: No, because he quit out of a belief that detection or arrest had become more likely
@@ -1928,7 +2295,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Penal Law § 40.10(3), (5)](https://www.nysenate.gov/legislation/laws/PEN/40.10)
 
-### nya-9 (fact pattern) | Evidence
+### nya-9 | Evidence
+
 **Q:** Lena sues the executor of Omar's estate in Supreme Court, Nassau County, for $40,000, claiming she lent Omar that sum under an oral agreement. At trial Lena offers her own testimony that Omar told her in person he would repay the loan. The executor objects. The executor has not testified about the loan, and no testimony of Omar has been offered. Should Lena's testimony be admitted?
 
 - RIGHT: No, because an interested party may not testify to a communication with the decedent
@@ -1940,7 +2308,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [CPLR 4519](https://www.nysenate.gov/legislation/laws/CVP/4519)
 
-### nya-10 (fact pattern) | Contracts
+### nya-10 | Contracts
+
 **Q:** On January 5, 2026, Kim orally agrees to employ Max as head chef at her Rochester restaurant for a fixed term of two years at $80,000 a year. Nothing is put in writing, and neither side has a right to end the contract early. Kim fires Max without cause after three months. Max sues for breach of the two-year term, and Kim pleads the statute of frauds. Is the two-year agreement enforceable?
 
 - RIGHT: No, because by its terms it cannot be performed within one year and is not in writing
@@ -1952,7 +2321,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Gen. Oblig. Law § 5-701(a)(1)](https://www.nysenate.gov/legislation/laws/GOB/5-701)
 
-### nya-11 (fact pattern) | Matrimonial and Family Law
+### nya-11 | Matrimonial and Family Law
+
 **Q:** Wanda and Hugo have lived in New York throughout their ten-year marriage and have two children, ages 8 and 5. In October 2026 Wanda sues for divorce, stating under oath that the marriage has been irretrievably broken for eight months. The spouses have not agreed on, and the court has not yet decided, equitable distribution, child support or custody. May the court grant a judgment of divorce now?
 
 - RIGHT: No, because the financial and custody issues must first be resolved or determined
@@ -1964,7 +2334,8 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 
 **Source:** [Dom. Rel. Law § 170(7)](https://www.nysenate.gov/legislation/laws/DOM/170)
 
-### nya-12 (fact pattern) | Business Relationships
+### nya-12 | Business Relationships
+
 **Q:** Ana and Bo form a New York general partnership to run a cafe in Ithaca. Ana contributes $90,000 and Bo $10,000. Bo works at the cafe full time; Ana does not work there. They have no agreement of any kind about profit shares or salaries. In its first year the cafe earns a net profit of $60,000 after all liabilities. How is the profit divided?
 
 - RIGHT: $30,000 each, because partners share profits equally absent an agreement
@@ -1975,30 +2346,3 @@ Total: 163 questions (93 rule-recall, 70 fact-pattern).
 **Rule:** Partnership Law 40(1): absent agreement, each partner shall "share equally in the profits and surplus remaining after all liabilities", whatever the capital put in. Under 40(6), "No partner is entitled to remuneration for acting in the partnership business". So $30,000 each.
 
 **Source:** [Partnership Law § 40(1), (6)](https://www.nysenate.gov/legislation/laws/PTR/40)
-
-## Exam facts shown on the start screen
-
-- **The exam:** New York uses the Uniform Bar Examination: MBE, MEE and MPT, given the last Tuesday and Wednesday of February and July. [NY BOLE](https://www.nybarexam.org/UBE/NY_UBEFAQs.pdf)
-- **Passing:** 266 on the 400-point UBE scale. The MBE counts 50%, the MEE 30%, the MPT 20%. [NY BOLE, NCBE](https://www.ncbex.org/exams/ube/ube-scores)
-- **MBE:** 200 multiple-choice questions in two three-hour sessions; 175 scored, 25 from each of seven subjects. [NCBE](https://www.ncbex.org/exams/mbe/preparing-mbe)
-- **MEE and MPT:** Six 30-minute essays and two 90-minute performance tasks. [NCBE](https://www.ncbex.org/exams/mee/about-mee)
-- **New York Law Exam:** 50 questions, two hours, open book, online; pass with 30 correct. It follows the 17-hour New York Law Course. [NY BOLE](https://www.nybarexam.org/UBE/NY_UBEFAQs.pdf)
-- **Is it different by state?:** The UBE is the same in every UBE state. The New York part is the separate NYLC and NYLE, on 12 New York subjects. [NCBE](https://www.ncbex.org/exams/ube/about-ube)
-- **Also required:** MPRE score of 85, 50 hours of pro bono work, a skills competency pathway, and character and fitness review. [NY BOLE](https://www.nybarexam.org/MPRE/MPRE.html)
-- **What changes in 2028:** From the July 2028 exam, New York replaces the UBE with the NextGen bar exam. [NY BOLE](https://www.nybarexam.org/)
-
-## Outline (subject topic lists)
-
-- **civpro:** Jurisdiction and venue; Law applied by federal courts; Pretrial procedures; Jury trials; Motions; Verdicts and judgments; Appealability and review
-- **conlaw:** The nature of judicial review; The separation of powers; Nation and states; Individual rights
-- **contracts:** Formation of contracts; Defenses to enforceability; Contract content and meaning; Performance, breach, discharge; Remedies; Third-party rights
-- **crim:** Homicide; Other crimes; Inchoate crimes; parties; General principles; Protection of accused persons
-- **evidence:** Presentation of evidence; Relevancy; Privileges; Writings and recordings; Hearsay
-- **property:** Ownership of real property; Rights in real property; Real estate contracts; Mortgages; Titles
-- **torts:** Intentional torts; Negligence; Strict and products liability; Other torts
-- **ny:** Administrative Law; Business Relationships; Civil Practice; Conflict of Laws; Contracts; Criminal Law; Evidence; Matrimonial and Family Law; Professional Responsibility; Real Property; Torts and Tort Damages; Trusts, Wills and Estates
-- **mixed:** MBE: 200 questions; Seven subjects; UBE pass in New York: 266; NYLE: 30 of 50
-
-## Note shown on the start screen
-
-Prototype with 163 questions: 93 quick rule-recall and 70 fact-pattern. Each rule was checked on 14 December 2026 against the source linked beside it. Tracks 1 to 7 follow the MBE subjects and assume the federal rules and UCC text the MBE assumes; track 8 covers New York distinctions tested on the New York Law Exam. The fact patterns are shorter than real MBE questions, and this is a study aid, not legal advice. Progress is saved in this browser only.

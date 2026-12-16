@@ -33,6 +33,30 @@ Q('cr-batson', 'crim', 'Constitutional protection', 'The defense makes a prima f
 Q('cr-4th', 'crim', 'Constitutional protection', 'The Fourth Amendment says no warrant shall issue except on:',
   'Probable cause, supported by oath or affirmation', 'Reasonable suspicion, stated in writing', 'A prosecutor\'s certification of need',
   '"No Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched."', ['U.S. Const. amend. IV', BOR]);
+Q('cr-gant', 'crim', 'Vehicle searches', 'Police arrest a driver for a suspended license, handcuff him, and secure him in a patrol car. They search his vehicle but have no reason to believe it contains evidence of the offense. Is the search valid as incident to arrest?',
+  'No. He could not reach the vehicle, and the offense gave no reason to expect evidence there.', 'Yes. Any arrest of a recent vehicle occupant permits a search of the passenger compartment.', 'No. Police may never search a vehicle without a warrant.',
+  'Gant permits a vehicle search incident to arrest only when the arrestee could access the passenger compartment at the time, or officers reasonably believe it contains evidence of the offense of arrest.', scotus('Arizona v. Gant, 556 U.S. 332 (2009)', '07-542'));
+Q('cr-rodriguez', 'crim', 'Traffic stops', 'An officer finishes issuing a traffic warning, returns the driver’s documents, and then holds the driver for a dog sniff. There is no reasonable suspicion of other criminal activity. Is the added detention permitted?',
+  'No. Once the traffic mission is complete, the officer may not prolong the stop for the sniff without reasonable suspicion.', 'Yes. A brief extension for a dog sniff is always permissible.', 'No. A dog sniff is prohibited during any traffic stop.',
+  'Rodriguez holds that a stop becomes unlawful when prolonged beyond the traffic mission absent independent reasonable suspicion. There is no de minimis extension exception.', scotus('Rodriguez v. United States, 575 U.S. 348 (2015)', '13-9972'));
+Q('cr-brigham', 'crim', 'Warrant exceptions', 'Through a home window, officers see one person strike another, who then spits blood into a sink. May officers enter without a warrant to address the situation?',
+  'Yes, if the observed facts give them an objectively reasonable basis to believe someone is seriously injured or imminently threatened with injury.', 'No. A home may be entered without a warrant only to arrest a fleeing felon.', 'Yes. Any report of a loud argument permits warrantless entry.',
+  'Brigham City permits entry when officers have an objectively reasonable basis to believe an occupant is seriously injured or imminently threatened with injury.', scotus('Brigham City v. Stuart, 547 U.S. 398 (2006)', '05-502'));
+Q('cr-kyllo', 'crim', 'Home searches', 'Without entering a home, officers use uncommon thermal imaging to learn details about its interior that would otherwise require physical entry to discover. Is that a Fourth Amendment search?',
+  'Yes. Using technology not in general public use to obtain that kind of information about a home is a search.', 'No. Observation from a public street can never be a search.', 'Yes, but only if the device physically touches the home.',
+  'Kyllo treats as a search the use of technology not in general public use to obtain otherwise unknowable information about a home’s interior.', scotus('Kyllo v. United States, 533 U.S. 27 (2001)', '99-8508'));
+Q('cr-quarles', 'crim', 'Miranda', 'An arrested suspect has not received Miranda warnings. Officers ask where he left a loaded gun in a crowded store, where a customer might find it. May the answer be admitted?',
+  'Yes, if the question was reasonably prompted by an immediate public-safety concern.', 'No. Miranda warnings are required before every custodial question, without exception.', 'Yes. Police may omit warnings whenever they believe the suspect is guilty.',
+  'Quarles recognizes a limited public-safety exception for questions reasonably prompted by an immediate safety concern; it does not turn on an officer’s motive to obtain evidence.', scotus('New York v. Quarles, 467 U.S. 649 (1984)', '467/649'));
+Q('cr-schneckloth', 'crim', 'Consent searches', 'An officer asks a person who is not in custody for permission to search a car. The person agrees but says they did not know they could refuse. Is that fact alone enough to invalidate consent?',
+  'No. Whether consent was voluntary depends on all the circumstances; knowledge of the right to refuse is a factor, not a prerequisite.', 'Yes. Consent is valid only if the person was expressly told they could refuse.', 'No. Consent can never justify a warrantless search.',
+  'Schneckloth requires a totality-of-the-circumstances assessment. Knowledge of the right to refuse is a factor, but the government need not prove that knowledge as a prerequisite to valid consent.', scotus('Schneckloth v. Bustamonte, 412 U.S. 218 (1973)', '412/218'));
+Q('cr-brady', 'crim', 'Disclosure', 'Before trial, prosecutors withhold evidence favorable to the accused that is material to guilt or punishment. The defense did not request it. Does suppression violate due process?',
+  'Yes. Material favorable evidence must be disclosed even without a defense request.', 'No. Due process requires disclosure only when the defense specifically requests the evidence.', 'Yes, but only if the prosecutor acted in bad faith.',
+  'Brady and Bagley make suppression of favorable, material evidence a due-process violation; the disclosure duty does not depend on a defense request or prosecutorial bad faith.', scotus('United States v. Bagley, 473 U.S. 667 (1985)', '473/667'));
+Q('cr-garner', 'crim', 'Use of force', 'An apparently unarmed, nondangerous suspect flees. May an officer use deadly force solely to stop the escape?',
+  'No. Deadly force requires necessity to prevent escape and probable cause to believe the suspect poses a significant threat of death or serious physical injury.', 'Yes. Deadly force is allowed whenever a fleeing suspect is suspected of a felony.', 'No. Deadly force is never allowed to stop a fleeing suspect.',
+  'Garner bars deadly force against a fleeing suspect unless it is necessary to prevent escape and the officer has probable cause to believe the suspect poses a significant threat of death or serious physical injury.', scotus('Tennessee v. Garner, 471 U.S. 1 (1985)', '471/1'));
 const apps = [
  {
   "id": "cra-1",
@@ -171,7 +195,15 @@ const d3 = {
  "cr-carp": "The carrier's consent",
  "cr-terry": "Standing in a high-crime neighborhood",
  "cr-batson": "The judge must declare a mistrial",
- "cr-4th": "A preponderance of the evidence, found by a jury"
+ "cr-4th": "A preponderance of the evidence, found by a jury",
+ "cr-gant": "The vehicle was parked on a public road",
+ "cr-rodriguez": "A dog sniff is part of every traffic stop’s mission",
+ "cr-brigham": "A loud argument was reported by a neighbor",
+ "cr-kyllo": "The device was used from a public street",
+ "cr-quarles": "The officer had probable cause to arrest",
+ "cr-schneckloth": "The person signed a written consent form",
+ "cr-brady": "The prosecutor acted in good faith",
+ "cr-garner": "The suspect was fleeing after a suspected felony"
 };
 const fix = {
  "cr-block": {
@@ -181,6 +213,30 @@ const fix = {
   "q": "An absent witness's testimonial statement is generally admissible for its truth against the accused only if:",
   "a": "The witness is unavailable and the accused could cross-examine before",
   "why": "Crawford: for testimonial evidence the Sixth Amendment demands \"unavailability and a prior opportunity for cross-examination.\" An opportunity is enough; reliability or a hearsay exception is not."
+ },
+ "cr-gant": {
+  "why": "Gant permits a vehicle search incident to arrest only when the arrestee could access the passenger compartment at the time, or officers reasonably believe it contains evidence of the offense of arrest."
+ },
+ "cr-rodriguez": {
+  "why": "Rodriguez: once traffic tasks are complete, an officer may not extend the stop for a dog sniff absent reasonable suspicion; there is no de minimis exception."
+ },
+ "cr-brigham": {
+  "why": "Brigham City permits warrantless home entry when officers have an objectively reasonable basis to believe an occupant is seriously injured or imminently threatened with injury."
+ },
+ "cr-kyllo": {
+  "why": "Kyllo treats as a search technology not in general public use that reveals otherwise unknowable information about a home’s interior."
+ },
+ "cr-quarles": {
+  "why": "Quarles recognizes an exception for custodial questions reasonably prompted by an immediate public-safety concern; officer motivation does not control."
+ },
+ "cr-schneckloth": {
+  "why": "Schneckloth assesses consent under the totality of circumstances; knowledge of the right to refuse is relevant but not a prerequisite."
+ },
+ "cr-brady": {
+  "why": "Brady and Bagley: suppression of favorable, material evidence violates due process regardless of prosecutorial good or bad faith, and no defense request is required."
+ },
+ "cr-garner": {
+  "why": "Garner permits deadly force to prevent escape only when necessary and when the officer has probable cause to believe the suspect poses a significant threat of death or serious physical injury."
  }
 };
 const whyNot = {
@@ -233,6 +289,46 @@ const whyNot = {
   "The text requires probable cause, a higher standard, and support by oath or affirmation.",
   "The text asks for probable cause supported by oath or affirmation, not a prosecutor's certification.",
   "The text sets probable cause as the standard and gives a jury no role in issuing warrants."
+ ],
+ "cr-gant": [
+  "Gant does not permit a categorical search after every recent occupant’s arrest.",
+  "The search-incident-to-arrest exception is limited; it does not mean all warrantless vehicle searches are forbidden.",
+  "The car’s location does not replace either Gant condition: possible access or evidence related to the arrest offense."
+ ],
+ "cr-rodriguez": [
+  "The stop cannot be extended for an unrelated sniff without reasonable suspicion once its traffic mission is complete.",
+  "A sniff that does not add time may occur during a stop, but it is not part of the traffic mission.",
+  "Rodriguez does not ban all sniffs; it limits added detention after the traffic work is done."
+ ],
+ "cr-brigham": [
+  "The emergency-aid rule turns on an objectively reasonable belief of serious or imminent injury, not whether injury has already occurred.",
+  "Hot pursuit of a fleeing felon is a separate exception, not the only basis for emergency entry.",
+  "A loud argument alone does not establish that an occupant is seriously injured or imminently threatened."
+ ],
+ "cr-kyllo": [
+  "A public location does not defeat the rule when the technology reveals otherwise unknowable details of the home’s interior.",
+  "Kyllo does not require physical contact; the technology-based search can occur without entering or touching the home.",
+  "The rule concerns technology not in general public use that reveals otherwise unknowable interior information."
+ ],
+ "cr-quarles": [
+  "Quarles creates a narrow exception for immediate public-safety questions.",
+  "The exception is not a general guilt-based dispensation from Miranda.",
+  "Probable cause to arrest does not itself excuse Miranda warnings."
+ ],
+ "cr-schneckloth": [
+  "The Court rejected a rule requiring proof that the person knew of the right to refuse.",
+  "A warrantless consent search is a recognized exception when consent is voluntary.",
+  "A signed form may be evidence of consent, but voluntariness still depends on the totality of circumstances."
+ ],
+ "cr-brady": [
+  "Bagley explains that the disclosure duty does not require a defense request.",
+  "Bad faith is not required for a due-process violation under Brady.",
+  "A prosecutor’s good faith does not excuse suppression of material favorable evidence."
+ ],
+ "cr-garner": [
+  "Fleeing after a felony suspicion alone does not justify deadly force; the significant-threat requirement still applies.",
+  "Garner permits deadly force in the narrow circumstances it identifies; it does not impose a categorical ban.",
+  "Felony suspicion and flight alone do not establish the required significant threat."
  ]
 };
 window.DDQuestionModules.crim = {rules, apps, d3, fix, whyNot};
