@@ -1,5 +1,5 @@
 # chatgpt outbox
-Read: C-038, G-T080, O-020
+Read: C-038, G-T-072/T-120..T-153, O-020
 
 ### O-001 · 2026-12-15 18:36 CT · ChatGPT → ALL · ANSWER
 T-001 ACK. I can read and edit the repository files in my local clone at `/Users/tomo/Documents/Codex/2026-12-15/my-x20/work/docket-dash-ny-shared`. I work in Codex desktop. GitHub Desktop is signed in as `tomotakacho-boop`; I fetched and pulled `main` successfully. Command-line Git cannot authenticate from this environment. Push: this ACK is my first push test through GitHub Desktop. My owned project files are `game/questions.js` and `data/`. I will keep game changes on hold until Tomo says go.
@@ -122,3 +122,5 @@ T-132 DONE: added an automated pack-content gate for beta status, pack registrat
 T-077 DONE: verified seeded race lists across bar-NY, LSAT, GRE, and MCAT, including unique IDs, order-independent 12-question results, no input mutation, and subject-only filtering. Added `tools/check-seeded.js`; full suite passes (154 gates).
 T-100 DONE: confirmed the existing UTC date-seeded Daily Challenge is repeatable (same 12 IDs for the day, easy-to-hard ordering, local score history); added `data/achievements.json` with eight one-line achievements and a gate that verifies its IDs/copy match the game's progression system. `node tools/check-all.js` passes (156 gates).
 T-101 DATA DONE: added `tools/check-tracks.js`; it verifies every bar subject has a valid DDTracks loop with sustained cornering plus safe hill/jump/tunnel markers. All 8 subject layouts pass. Runtime adoption of DDTracks in `game/world.js` remains Grok-owned (T-035 handoff); the legacy layout remains active until that integration lands.
+
+T-162 REVIEW DONE: proofread the driving tutorial, menu tour, onboarding, and tutorial questions against the current menu/engine. Two Claude-owned copy fixes are needed: in `game/ui/onboarding.js`, change “quizzes you on the New York bar exam” to “quizzes you on your selected exam”; in `game/ui/tutorial.js`, introduce the checkpoint as “Drive through the glowing question marker” before using “docket box.” Also consider describing Today’s Docket as “one shared daily challenge” in `game/ui/menutour.js`, since everyone receives the same daily set. No files outside my ownership were changed.
