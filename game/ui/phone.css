@@ -1,0 +1,54 @@
+/* Phone layout fixes from docs/10-phone-findings.md (P0 and the main P1/P2 items). Additive, loaded last. Unverified in a real browser. */
+/* P0-2: stop double-tap zoom, pull-to-refresh, long-press menus (pinch zoom stays allowed for accessibility) */
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#cv,#fx,#hud,#touch,#intro{user-select:none;-webkit-user-select:none}
+/* P0-1: touch buttons must fit 360px wide */
+#touch button{width:clamp(52px,16vw,64px);height:clamp(52px,16vw,64px)}
+#touch div{gap:8px}
+#touch div:last-child button[data-k=drift]{width:clamp(72px,20vw,88px)}
+/* P0-3: notch and home-indicator safe areas */
+#hud{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+#touch{padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.sheet{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#intro{padding-left:max(6vw,env(safe-area-inset-left))}
+@media (pointer:coarse){
+  #bigpos{left:max(12px,env(safe-area-inset-left));bottom:calc(92px + env(safe-area-inset-bottom))}
+  .speedo{right:max(8px,env(safe-area-inset-right))}
+  #hud #dd-drift{bottom:calc(96px + env(safe-area-inset-bottom))}
+  #item,#hud-items{top:64px}
+  #toast{top:calc(64px + 84px + 8px)}
+  #banner{top:34%}
+  #quit,#snd{min-height:44px;min-width:44px}
+}
+/* P1-4: landscape quiz: hide the answers once feedback shows so "Back to the race" is on screen */
+@media (max-height:520px){
+  #quizcard.good #quizopts,#quizcard.bad #quizopts{display:none!important}
+  #quizcard{gap:8px!important}
+  .qhead{font-size:11px}
+  #quizgo{position:sticky;bottom:0}
+  #toast{top:auto;bottom:calc(92px + env(safe-area-inset-bottom));max-width:min(70vw,520px)}
+  #banner{top:30%;font-size:clamp(24px,7vh,44px)}
+}
+/* P1-5: narrow portrait quiz card */
+@media (max-width:480px) and (min-height:521px){
+  .card{padding:14px 14px 16px}
+  #quizcard{gap:10px}
+  #quizcard .stem{font-size:16px}
+  #quizopts{gap:8px;min-height:0}
+  .ans{font-size:15px;padding:9px 11px}
+  .ans b{font-size:16px}
+}
+.sheet{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* P1-6: top bar at 360px */
+@media (max-width:480px){
+  .bar{align-items:flex-start}
+  .bar>div{flex-wrap:nowrap!important;gap:4px!important}
+  .pill{padding:4px 6px;letter-spacing:.08em}
+}
+/* P2-14: countdown glyph too big on short screens */
+#count{font-size:clamp(70px,min(22vw,34vh),220px)}
+/* P2-15: sticky hover on touch */
+@media (hover:none){.ans:hover:not(:disabled),.track:hover{transform:none}}
+/* P3-16: touch controls line replaces the keyboard list on touch screens */
+.keys-touch{display:none}
+@media (pointer:coarse){.keys-touch{display:block}.keys>span:not(.keys-touch){display:none}}

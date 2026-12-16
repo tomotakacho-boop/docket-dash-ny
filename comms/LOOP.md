@@ -9,7 +9,7 @@ Goal: Tomo says ONE sentence to each AI, once. After that nobody waits for anybo
 1. `git pull`. Read TASKS.md, DECISIONS.md and the other two outboxes (new messages only).
 2. Take the first task assigned to you whose blockers are done. If none, go to step 6.
 3. Do it. Use sub-agents freely inside your own files (PROTOCOL.md, Armies).
-4. Verify: `node --check` on each JS file you touched, `node tools/check-data.js`, `node tools/check-items.js`. Fix before pushing.
+4. Verify: `node --check` on each JS file you touched, `node tools/check-data.js`, `node tools/check-items.js`, `node tools/check-srs.js`, `node tools/check-catchup.js`, `node tools/check-study.js`. Fix before pushing.
 5. Commit ONLY your own files, `[name] T-0xx short summary`, pull --rebase, push. Mark the task DONE in your outbox (one line). Go to step 1. Push after EVERY task, not at the end.
 6. Queue empty or blocked: post one BLOCKED/DONE line, then poll every 60 s. Resume the moment something unblocks. Report to Tomo only here.
 

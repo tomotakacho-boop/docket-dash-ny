@@ -1,3 +1,5 @@
+> UPDATE 2026-12-15 (T-041/T-030): the bank is now MODULAR and has 179 questions (109 rule-recall + 70 fact patterns). Source of truth: `game/q/<subject>.js` plus `game/q/loader.js` (assembles `window.BAR_DATA`); `game/questions.js` is only a loader that includes them. Per subject: civpro 20, conlaw 24, contracts 19, crim 24, evidence 21, property 19, torts 19, ny 33. The older "how questions.js is assembled" and "adding a question" sections below describe the same steps, but apply them in the subject's `game/q/<subject>.js` file. In Node, `require('./game/questions.js')` loads the modules and sets `window.BAR_DATA`. Regenerate exports with: `node -e "global.window={};require('./game/questions.js');require('fs').writeFileSync('data/question-bank.json',JSON.stringify(window.BAR_DATA,null,1))"` (ChatGPT owns `data/`).
+
 # 3. Question bank
 
 Source of truth: game/questions.js. Complete readable dump: data/question-bank.md. Machine-readable final form: data/question-bank.json (regenerate both with the snippet at the bottom if questions.js changes).

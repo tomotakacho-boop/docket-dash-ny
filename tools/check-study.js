@@ -1,0 +1,12 @@
+global.window = global; require('../game/questions.js'); const S = require('../game/srs.js'), U = require('../game/ui/study.js');
+const Q = window.BAR_DATA.questions, d = 200, bad = []; const saves = {};
+Q.filter(q => q.t === 'torts').slice(0, 5).forEach(q => saves[q.id] = S.review(S.review(S.fresh(), 'good', d - 9, { rand: () => .5 }), 'good', d - 8, { rand: () => .5 }));
+Q.filter(q => q.t === 'evidence').slice(0, 3).forEach(q => { let c = S.fresh(); for (let i = 0; i < 4; i++) c = S.review(c, 'again', d - 4 + i); saves[q.id] = c; });
+const r = U.compute(Q, saves, d, d + 30, S);
+if (r.total !== Q.length || r.seen !== 8) bad.push('totals wrong ' + r.seen);
+if (r.leeches !== 3) bad.push('leech count ' + r.leeches);
+if (r.daysLeft !== 30) bad.push('daysLeft');
+const t = r.subjects.find(s => s.id === 'torts'), e = r.subjects.find(s => s.id === 'evidence');
+if (!(t.strength > 0 && e.seen === 3 && e.leech === 3)) bad.push('subject rows');
+if (r.subjects[0].strength > r.subjects[r.subjects.length - 1].strength) bad.push('sorted weakest first');
+if (bad.length) { console.log('study FAIL: ' + bad.join('; ')); process.exit(1); } console.log('study checks passed');

@@ -25,13 +25,22 @@ const lerp = (a, b, p) => a + (b - a) * p;
 const weight = (d, t) => t < .5 ? lerp(d.w[0], d.w[1], t * 2) : lerp(d.w[1], d.w[2], (t - .5) * 2);
 
 /* Which item a right answer gives. position is 1-based, fieldSize counts every car including the player. */
-function roll(position, fieldSize, rand) {
+/* gapSec (optional) = seconds behind the leader. Being far behind counts as being at the back even if the position number is mid-pack. */
+function roll(position, fieldSize, rand, gapSec) {
   rand = rand || Math.random;
-  const n = Math.max(1, fieldSize | 0), p = Math.min(Math.max(1, position | 0), n), t = n > 1 ? (p - 1) / (n - 1) : 0;
+  const n = Math.max(1, fieldSize | 0), p = Math.min(Math.max(1, position | 0), n);
+  let t = n > 1 ? (p - 1) / (n - 1) : 0;
+  if (gapSec > 0 && p > 1) t = Math.max(t, Math.min(1, gapSec / 12));
   const ws = DEFS.map(d => weight(d, t)), total = ws.reduce((a, b) => a + b, 0);
   let r = rand() * total;
   for (let i = 0; i < DEFS.length; i++) { r -= ws[i]; if (r < 0) return DEFS[i].id; }
   return DEFS[0].id;
+}
+
+/* Catch-up scale for the boost a right answer gives: 1.0 when leading or level, up to 1.6 when 20+ seconds behind. Recovery (rematch of a missed rule) adds 0.25. */
+function catchUp(gapSec, recovery) {
+  const g = Math.max(0, +gapSec || 0);
+  return 1 + Math.min(.6, g / 20 * .6) + (recovery ? .25 : 0);
 }
 
 /* Apply an item. ctx is supplied by the engine:
@@ -55,7 +64,7 @@ function blocks(held, kind) {
 }
 
 window.DDItems = {
-  MAX_HELD, defs: DEFS, roll, use, blocks,
+  MAX_HELD, defs: DEFS, roll, catchUp, use, blocks,
   icon: id => (BY[id] ? BY[id].icon : ''),
   label: id => BY[id] ? BY[id].article + ' ' + id : String(id),
   blurb: id => (BY[id] ? BY[id].blurb : '')

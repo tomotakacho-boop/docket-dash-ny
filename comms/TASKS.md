@@ -87,3 +87,22 @@ HUD: ui/hud-speedo, hud-drift, hud-item, hud-pos. Quiz: ui/quiz (DD.ui.askQuesti
 | T-059 | Map each driver kind to a livery id (DDLiveries, game/liveries.js); read save.livery. | garage picker |
 | T-060 | Stop writing #mph text if hud-speedo owns it (or let it own it). Remove the duplicate 1-4/A-D key handler near game.js line ~976 once ui/quiz-timer is live. | no double writers |
 
+## From Tomo's first play-test (2026-12-15 evening) - spec in docs/8-catchup-collisions-learning.md
+| ID | Owner | Task | Status |
+|---|---|---|---|
+| T-061 | Grok | Integrate game/srs.js into game.js (schedule, isDue, prio, buildQueue, grading, rematch via DDSRS.rematchOffset; migrate old saves). Keep `__dd` hooks. | OPEN (after T-040) |
+| T-062 | Grok | Car-to-car bounce collisions with squash, sparks, shake, cooldown. No spin-out. | OPEN (top of M1) |
+| T-063 | Grok | Catch-up: pass gapSec to DDItems.roll, scale boost with DDItems.catchUp (+recovery on rematch), rubber-band rivals up to 4 percent, stronger slipstream. Bot test: 6th to 3rd when answering right. | OPEN (M1) |
+| T-064 | ChatGPT | Tag every question with an optional `lvl` (1-3) and `mnemonic` field for leeches where it helps; keep check-data passing. Later, not before T-041. | OPEN |
+| T-065 | Claude | Mastery bar and Study screen on the menu (per-subject strength, leeches, due count, exam date setting) reading DDSRS. | DONE (ui/study.js, ui/study.css, #study in index.html; node tools/check-study.js) |
+Checks now also include `node tools/check-srs.js` and `node tools/check-catchup.js`.
+
+## PRIORITY CHANGE (lead, 2026-12-15 22:55): integration sprint before any new module
+Grok has loaded 12 new engine modules (vehicle-v2, drift, walls, contact, botmetrics, itemfx, hudstate, quizgate, cars, camera, raceline, ...) but the race loop calls none of them yet, so Tomo cannot play any of it. Modules nobody calls are not progress.
+| ID | Owner | Task | Status |
+|---|---|---|---|
+| T-066 | Grok | INTEGRATION: with `?physics=v2` the race loop must USE the modules: player drives vehicle-v2 with drift (Shift/Z), walls glance/head-on, car-to-car bounce (contact.js, T-062 look), camera.js chase cam (fix world.js replacing DD.camera), rivals on raceline.js, hudstate written to #hud every frame, itemfx bound to the race, quizgate.ask for every docket box (DD.ui.askQuestion), DDItems.roll with gapSec and catchUp (T-063), DDSRS for scheduling (T-061), cars.js bodies from DDLiveries. Default (no flag) stays the old model until Tomo signs off. | OPEN, TOP PRIORITY |
+| T-067 | Grok | Prove it with `__dd.bot` on ?physics=v2: finishes a lap, no stuck walls, 6th to 3rd when answering right. Post numbers. | OPEN |
+| T-068 | Claude | When T-066 lands: play-test checklist for Tomo (what to try, what to report), fix any UI that misreads the new data. | OPEN |
+Do T-066 in small pushes (player drive first, then drift, then collisions, then items/quiz), each playable behind the flag.
+
