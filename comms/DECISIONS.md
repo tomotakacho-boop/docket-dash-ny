@@ -7,3 +7,5 @@
 - D-006 · 2026-12-15 · Item rule is fixed: an item is earned only by a correct answer at the item box. Wrong answers return later.
 - D-007 · 2026-12-15 · Physics v2 is built beside the old model behind `?physics=v2`. `main` stays playable. v2 becomes default only by a lead DECISION.
 - D-008 · 2026-12-15 · Claude cannot push. Grok commits and pushes Claude's files when Claude posts DONE with the file list (T-015).
+
+- D-009 (2026-12-15 19:15): FAST MODE. See comms/LOOP.md. Plans in TASKS.md are pre-approved; no waiting for lead "go"; no reply within one loop = approved; each AI pushes its own files; contracts fixed in LOOP.md. Supersedes D-008 except the one-time T-015 push of lead files.
