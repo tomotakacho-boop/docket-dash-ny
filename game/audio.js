@@ -16,8 +16,8 @@ DD.soundLabel = function soundLabel() { const b = DD.$('#snd'); if (!b) return; 
 for (const ev of ['click', 'pointerup', 'keydown', 'touchend']) window.addEventListener(ev, () => { if (DD.ac && DD.ac.state !== 'running') { DD.unlock(); const pr = DD.ac.resume(); if (pr && pr.then) pr.then(DD.soundLabel, DD.soundLabel); } }, true);
 setInterval(DD.soundLabel, 1000);
 DD.beep = function beep(f, dur, type) {
-  if (!DD.ac || DD.save.mute) return;
-  try { const o = DD.ac.createOscillator(), g = DD.ac.createGain(); o.type = type || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.07, DD.ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, DD.ac.currentTime + dur); o.connect(g).connect(DD.ac.destination); o.start(); o.stop(DD.ac.currentTime + dur); } catch (e) {}
+  if (!DD.ac || DD.save.mute || DD.sfxVol === 0) return;
+  try { const o = DD.ac.createOscillator(), g = DD.ac.createGain(); o.type = type || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.07 * (DD.sfxVol == null ? 1 : DD.sfxVol), DD.ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, DD.ac.currentTime + dur); o.connect(g).connect(DD.ac.destination); o.start(); o.stop(DD.ac.currentTime + dur); } catch (e) {}
 }
 DD.Music = (() => {
   const CH = {maj:{C:[48, 52, 55], Am:[45, 48, 52], F:[41, 45, 48], G:[43, 47, 50], Em:[40, 43, 47]}, min:{C:[48, 51, 55], Am:[45, 48, 52], Dm:[38, 41, 45], F:[41, 44, 48], G:[43, 46, 50], Em:[40, 43, 47]}};
@@ -48,11 +48,11 @@ DD.Music = (() => {
   }
   function tick() { if (!DD.ac || DD.ac.state !== 'running') return; if (nextT < DD.ac.currentTime) nextT = DD.ac.currentTime + .05; while (nextT < DD.ac.currentTime + .16) { play(step, nextT); nextT += 60 / (bpm * fast) / 4; step = (step + 1) % 256; } }
   return {
-    start(id) { if (!DD.ac) return; setup(); const c = CFG[id] || CFG.mixed; bpm = c[0]; mode = c[1]; tr = c[2]; wave = c[3]; fast = 1; step = 0; nextT = DD.ac.currentTime + .15; clearInterval(timer); timer = setInterval(tick, 25); this.duck(false); },
+    start(id) { if (!DD.ac) return; setup(); const c = CFG[id] || CFG.mixed; bpm = c[0]; mode = c[1]; tr = c[2]; wave = c[3]; if (DD.musicMode === 'night') { bpm = Math.max(72, bpm - 18); mode = 'min'; } fast = 1; step = 0; nextT = DD.ac.currentTime + .15; clearInterval(timer); if (DD.musicMode !== 'off') timer = setInterval(tick, 25); this.mute(); this.duck(false); },
     stop() { clearInterval(timer); timer = null; if (engG) engG.gain.setTargetAtTime(0, DD.ac.currentTime, .1); },
-    duck(on) { if (!out) return; filt.frequency.setTargetAtTime(on ? 520 : 14000, DD.ac.currentTime, .12); bus.gain.setTargetAtTime(on ? .5 : 1, DD.ac.currentTime, .12); if (on) engG.gain.setTargetAtTime(0, DD.ac.currentTime, .1); },
+    duck(on) { if (!out) return; const open = DD.musicMode === 'night' ? 900 : 14000; filt.frequency.setTargetAtTime(on ? 520 : open, DD.ac.currentTime, .12); bus.gain.setTargetAtTime(on ? .5 : 1, DD.ac.currentTime, .12); if (on) engG.gain.setTargetAtTime(0, DD.ac.currentTime, .1); },
     faster() { fast = 1.1; },
-    mute() { if (out) out.gain.setTargetAtTime(DD.save.mute ? 0 : .8, DD.ac.currentTime, .05); },
+    mute() { if (!out || !DD.ac) return; const g = (DD.save.mute || DD.musicMode === 'off') ? 0 : (typeof DD.musicVol === 'number' ? DD.musicVol : .28); out.gain.setTargetAtTime(g, DD.ac.currentTime, .05); },
     engine(sp, on) { if (!engG) return; eng.frequency.setTargetAtTime(48 + sp * 105, DD.ac.currentTime, .08); engG.gain.setTargetAtTime(on ? .035 + sp * .03 : 0, DD.ac.currentTime, .1); }
   };
 })();
@@ -60,3 +60,17 @@ DD.save.mute = false;
 DD.setCC(DD.save.cc || 100);
 DD.toggleSound = function toggleSound() { DD.save.mute = !DD.save.mute; DD.persist(); DD.audio(); DD.Music.mute(); DD.soundLabel(); }
 }
+DD.musicMode = 'street';
+DD.musicVol = 0.28;
+DD.sfxVol = 1;
+DD.applyMusic = function applyMusic(s) {
+  if (!s || typeof s !== 'object') return;
+  DD.musicMode = s.music === 'night' || s.music === 'off' ? s.music : 'street';
+  const mv = typeof s.musicVolume === 'number' ? s.musicVolume : 35;
+  DD.musicVol = DD.musicMode === 'off' ? 0 : Math.max(0, Math.min(1, mv / 100)) * 0.8;
+  const sv = typeof s.sfxVolume === 'number' ? s.sfxVolume : 80;
+  DD.sfxVol = Math.max(0, Math.min(1, sv / 80));
+  if (DD.Music && DD.Music.mute) DD.Music.mute();
+};
+window.addEventListener('ddsettings', (e) => { if (e && e.detail) DD.applyMusic(e.detail); });
+setTimeout(() => { try { if (window.DDUI && DDUI.settings && DDUI.settings.get) DD.applyMusic(DDUI.settings.get()); } catch (e) {} }, 0);

@@ -82,3 +82,7 @@ T-120 T-121 DONE. The race reads DDPacks.active() subjects and terms. bar-ny sta
 T-072 DONE. game/net.js exposes window.DDMP behind ?mp=1. Private rooms can share a photo; Quick Match never sends one. Inbound messages go through DDNet.validate.
 
 T-120 follow-up. The race reads window.DDPackQuestionBank for the LSAT, GRE, and MCAT files. bar-ny still uses the NY questions and docketdash.v1. On another pack, a course track asks that pack's questions.
+
+T-081 DONE. The music menu is Off, Street, or Night. Street keeps the current groove at the saved volume. Night is slower and darker. Off silences music and leaves the sound effects.
+
+[creative] Night lowers the tempo and closes the filter so the same race sits under a quieter street.
