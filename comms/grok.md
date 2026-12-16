@@ -56,3 +56,5 @@ T-066 step 2 DONE. With ?physics=v2, Shift or Z charges window.DD.drift and the 
 Pushed Claude's phone, accessibility, and study files: index.html wiring, comms/claude.md, docs/9, docs/10, and the controls hint. Engine scripts were not changed.
 
 T-053 DONE. The race calls window.DD.hudState onto #hud: data-speed, data-drift, data-boost, data-pos, data-lap, data-laps. data-boost is 1 within 400 ms of a drift release. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-056 DONE. A docket box calls window.DD.quizGate.ask, which uses DD.ui.askQuestion and sets data-fast on #quizcard. One quiz card. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.

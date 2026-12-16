@@ -65,7 +65,17 @@ DD.present = function present(q, first, tag) {
 DD.askQuestion = function askQuestion() {
   const item = DD.queue[DD.qPtr]; if (!item) return;
   const q = item.q, first = !DD.seen.has(q.id); DD.seen.add(q.id);
-  DD.present(q, first, 'Question ' + (DD.qPtr + 1) + ' of ' + DD.GPL * DD.LAPS + ' · ' + DD.SUBJECT[q.t] + (first ? '' : ' · rematch'));
+  const tag = 'Question ' + (DD.qPtr + 1) + ' of ' + DD.GPL * DD.LAPS + ' · ' + DD.SUBJECT[q.t] + (first ? '' : ' · rematch');
+  if (!(DD.quizGate && DD.ui && typeof DD.ui.askQuestion === 'function')) return DD.present(q, first, tag);
+  DD.quizT = 0; DD.state = 'quiz'; DD.keys.left = DD.keys.right = DD.keys.brake = DD.keys.drift = false; DD.driftDir = 0; DD.driftT = 0; DD.steerV = 0; DD.hop = 0; DD.slip = 0; DD.airT = -1;
+  DD.quizGate.ask(q, res => {
+    if (!res || res.skip || !DD.cur || DD.cur.q !== q) return;
+    if (DD.state === 'quiz' && !DD.cur.done) DD.answer(res.choice);
+    if (DD.state === 'quizdone') DD.resume();
+  });
+  const opts = DD.ansBtns.map(b => { const text = b.lastElementChild.textContent; return {text, ok: text === q.a}; });
+  DD.cur = {q, first, done:false, ok:false, boost:0, quick:Math.round(10 + (q.q.length + q.a.length + q.d.join('').length) / 25), opts};
+  DD.$('#quiztag').textContent = tag; DD.beep(600, .07); if (!DD.reviewList) DD.Music.duck(true);
 }
 DD.startReview = function startReview(list, counts, back) {
   if (!list.length) return;
