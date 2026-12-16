@@ -357,7 +357,66 @@
     return car;
   }
 
+  var BODY_MODEL = { coupe: 'coupe', hatch: 'gt', wedge: 'wedge' };
+
+  function paintHex(id) {
+    var C = root.DDCosmetics, i;
+    if (!C || !Array.isArray(C.PAINTS)) return null;
+    for (i = 0; i < C.PAINTS.length; i++) if (C.PAINTS[i].id === id && C.PAINTS[i].hex) return C.PAINTS[i].hex;
+    return null;
+  }
+
+  function trailHex(id) {
+    var C = root.DDCosmetics, i;
+    if (!id || id === 'none' || !C || !Array.isArray(C.TRAILS)) return '';
+    for (i = 0; i < C.TRAILS.length; i++) if (C.TRAILS[i].id === id) return C.TRAILS[i].hex || '';
+    return '';
+  }
+
+  function coloursFromCosmetics(spec) {
+    var body = hex(paintHex(spec.paint1), '#f6c433');
+    var accent = hex(paintHex(spec.paint2), '#1b1d24');
+    var stripe = spec.pattern === 'solid' ? body : accent;
+    return { id: 'custom', name: spec.nickname || 'Counsel', body: body, accent: accent, stripe: stripe };
+  }
+
+  function decorate(car, spec) {
+    var T = root.THREE, plate, canvas, ctx, tex, mesh, top, color;
+    if (!T || !car || !car.g || !spec) return car;
+    car.trail = trailHex(spec.trail);
+    plate = String(spec.number == null ? '' : spec.number).replace(/\s/g, '').slice(0, 4);
+    if (plate && T.CanvasTexture && root.document && root.document.createElement) {
+      canvas = root.document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 64;
+      ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#f3efe2';
+        ctx.fillRect(0, 0, 128, 64);
+        ctx.fillStyle = '#17191e';
+        ctx.font = '700 36px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(plate, 64, 34);
+        tex = new T.CanvasTexture(canvas);
+        mesh = new T.Mesh(new T.PlaneGeometry(0.72, 0.36), new T.MeshBasicMaterial({ map: tex }));
+        mesh.position.set(0, 0.72, 1.85);
+        car.g.add(mesh);
+      }
+    }
+    if (spec.topper && spec.topper !== 'none') {
+      color = spec.topper === 'gavel' ? '#c4a574' : spec.topper === 'scales' ? '#d5dae4' : spec.topper === 'wig' ? '#f3efe2' : '#e2323d';
+      top = new T.Mesh(new T.BoxGeometry(0.28, 0.36, 0.28), new T.MeshToonMaterial({ color: color }));
+      top.position.set(0, 1.7, -0.15);
+      car.g.add(top);
+    }
+    return car;
+  }
+
   function build(liveryId, opts) {
+    if (liveryId && typeof liveryId === 'object' && typeof liveryId.paint1 === 'string') {
+      return decorate(assemble(threeLib(), BODY_MODEL[liveryId.body] || 'coupe', coloursFromCosmetics(liveryId), opts || {}), liveryId);
+    }
     if (typeof opts === 'string') opts = { model: opts };
     var id = asId(liveryId);
     var model = pickModel(id, opts);

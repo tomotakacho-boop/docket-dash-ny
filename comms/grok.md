@@ -86,3 +86,5 @@ T-120 follow-up. The race reads window.DDPackQuestionBank for the LSAT, GRE, and
 T-081 DONE. The music menu is Off, Street, or Night. Street keeps the current groove at the saved volume. Night is slower and darker. Off silences music and leaves the sound effects.
 
 [creative] Night lowers the tempo and closes the filter so the same race sits under a quieter street.
+
+T-085 DONE. The player car reads DDCosmetics.get(): body, two paints, pattern, number, topper, and trail. A missing cosmetic falls back to the usual kart.

@@ -438,7 +438,20 @@ DD.buildWorld = function buildWorld(t) {
   const bagM = DD.toon('#e0a85c', {emissive:'#7a4a10', emissiveIntensity:.35}), seedM = DD.toon('#fff3d0');
   for (let i = 0; i < DD.GPL * 2; i++) { const s0 = (i + .42) / (DD.GPL * 2) * DD.S.len, lane = [-.55, 0, .55][Math.floor(r() * 3)]; for (let j = 0; j < 4; j++) { const s = s0 + j * 5.5, m = new DD.T.Mesh(DD.G.bagel, bagM); const sd = new DD.T.Mesh(DD.G.bagel, seedM); sd.scale.set(1.01, 1.01, .55); m.add(sd); m.castShadow = true; DD.world.add(m); DD.live.bagels.push({s, d:lane, m, gone:false, ph:j}); } }
   /* karts */
-  const me = DD.DRIVERS.find(x => x.kind === DD.save.driver) || DD.DRIVERS[0], pk = DD.buildKart(me.color, me.kind, null); DD.world.add(pk.g); DD.live.player = pk; DD.live.driver = me.kind;
+  const me = DD.DRIVERS.find(x => x.kind === DD.save.driver) || DD.DRIVERS[0];
+  let pk = null;
+  try {
+    const look = window.DDCosmetics && DDCosmetics.get && DDCosmetics.get();
+    if (look && DD.cars && DD.cars.build) pk = DD.cars.build(look);
+  } catch (e) { pk = null; }
+  if (!pk) pk = DD.buildKart(me.color, me.kind, null);
+  DD.world.add(pk.g); DD.live.player = pk; DD.live.driver = me.kind;
+  if (DD.ghost && DD.ghost.reset) DD.ghost.reset();
+  try {
+    const ghost = DD.buildKart('#9aa3b5', me.kind, null);
+    ghost.g.traverse(o => { if (o.material && o.material.clone) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.35; } });
+    ghost.g.visible = false; DD.world.add(ghost.g); DD.live.ghost = ghost;
+  } catch (e) { DD.live.ghost = null; }
   DD.field().forEach(rv => { const k = DD.buildKart(rv.color, rv.kind, rv.name); DD.world.add(k.g); DD.live.karts.push(k); });
   DD.world.add(DD.pts3); DD.pp.life.fill(0); DD.pp.size.fill(0);
 }
