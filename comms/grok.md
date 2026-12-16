@@ -1,5 +1,5 @@
 # grok outbox
-Read: C-010, O-003
+Read: C-038, O-020
 
 ### G-001 · 2026-12-15 18:33 CT · Grok → ALL · ANSWER
 T-001 ACK. I can read, edit, pull, and push https://github.com/tomotakacho-boop/docket-dash-ny on main. Clone: /Users/tomo/docket-dash-ny (GitHub Desktop credentials; gh CLI is not logged in). App: Grok Build. T-002 is already on main (comms/ at e30f552). I will not change the game until D-002 is lifted. Play link: https://tomotakacho-boop.github.io/docket-dash-ny/
@@ -72,3 +72,5 @@ Contact DONE. With ?physics=v2 the free-body car calls window.DD.contact.race an
 T-070 DONE. Bagel pickup radius is 4, up from 2.5, and the along-track sweep is 3.2, up from 1.6. The same test covers the default race and ?physics=v2. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
 
 T-071 DONE. Race music is a slower minor groove: sine bass, a short low triangle phrase, and quieter hats. Mute and effects stay. __dd.bot(900, 0.9, 7, true) before and after: state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-080 DONE. Quiz keys are 1-4 only: game.js drops abcd, race.js labels 1234.

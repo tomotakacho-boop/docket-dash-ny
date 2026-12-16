@@ -9,7 +9,7 @@ window.addEventListener('keydown', e => {
   if (DD.state === 'intro') { e.preventDefault(); DD.beginCount(); return; }
   if (DD.reviewList && e.key === 'Escape') { DD.endReview(); return; }
   if (DD.state === 'count' && (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') && !DD.startPress) DD.startPress = DD.countT;
-  if (DD.state === 'quiz') { const k = e.key.toLowerCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k); if (k.length === 1 && i >= 0) { DD.answer(i); e.preventDefault(); } return; }
+  if (DD.state === 'quiz') { const k = e.key, i = '1234'.indexOf(k); if (k.length === 1 && i >= 0) { DD.answer(i); e.preventDefault(); } return; }
   if (DD.state === 'quizdone') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); DD.resume(); } return; }
   if (DD.MAP[e.key]) { DD.keys[DD.MAP[e.key]] = true; e.preventDefault(); }
   else if (e.key === ' ') { e.preventDefault(); if (!e.repeat) DD.useItem(); }

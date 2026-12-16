@@ -61,7 +61,7 @@ DD.present = function present(q, first, tag) {
   DD.cur = {q, first, done:false, ok:false, boost:0, quick:Math.round(10 + (q.q.length + q.a.length + q.d.join('').length) / 25), opts:DD.shuffle([{text:q.a, ok:true}].concat(q.d.map(text => ({text, ok:false}))))};
   DD.quizT = 0; DD.state = 'quiz'; DD.keys.left = DD.keys.right = DD.keys.brake = DD.keys.drift = false; DD.driftDir = 0; DD.driftT = 0; DD.steerV = 0; DD.hop = 0; DD.slip = 0; DD.airT = -1;
   DD.$('#quiztag').textContent = tag; DD.$('#quizq').textContent = q.q; DD.$('#quizq').className = q.q.length > 180 ? 'long' : '';
-  DD.ansBtns.forEach((b, i) => { b.className = 'ans'; b.disabled = false; b.firstElementChild.textContent = 'ABCD'[i]; b.lastElementChild.textContent = DD.cur.opts[i].text; });
+  DD.ansBtns.forEach((b, i) => { b.className = 'ans'; b.disabled = false; b.firstElementChild.textContent = '1234'[i]; b.lastElementChild.textContent = DD.cur.opts[i].text; });
   DD.$('#quizcard').className = 'card ask'; DD.$('#quizbar i').style.transform = 'scaleX(1)';
   DD.show('#quizout', false); DD.show('#quizbonus', !DD.reviewList); DD.show('#quizbar', !DD.reviewList); DD.show('#quizexit', !!DD.reviewList); DD.show('#toast', false); DD.show('#quiz', true);
   DD.$('#quiz').scrollTop = 0; DD.beep(600, .07); if (!DD.reviewList) DD.Music.duck(true);
