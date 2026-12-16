@@ -1,8 +1,13 @@
 // Usage (from the project root):  node tools/check-data.js
-// Loads game/questions.js the way a browser would and validates the question bank.
+// Loads the question modules in browser order and validates the assembled bank.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 global.window = {};
-vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'game', 'questions.js'), 'utf8'));
+const game = path.join(__dirname, '..', 'game');
+const subjectFiles = ['core.js','civpro.js','evidence.js','conlaw.js','contracts.js','crim.js','property.js','torts.js','ny.js'];
+for (const file of subjectFiles) {
+  vm.runInThisContext(fs.readFileSync(path.join(game, 'q', file), 'utf8'), {filename: file});
+}
+vm.runInThisContext(fs.readFileSync(path.join(game, 'q', 'loader.js'), 'utf8'), {filename: 'loader.js'});
 const d = window.BAR_DATA, TR = ['civpro','conlaw','contracts','crim','evidence','property','torts','ny'];
 let bad = 0; const fail = m => { bad++; console.log('FAIL', m); };
 const ids = new Set();
@@ -16,6 +21,9 @@ d.questions.forEach(q => {
   if (!/^https?:\/\//.test(q.url || '')) fail(q.id + ' bad url');
   if (/^http:\/\//.test(q.url || '')) console.log('WARN', q.id, 'uses a non-https source link:', q.url);
 });
+if (d.questions.length !== 163) fail('expected 163 questions, got ' + d.questions.length);
+if (d.questions.filter(q => q.app).length !== 70) fail('expected 70 fact patterns');
+if (d.facts.length !== 8) fail('expected 8 exam facts');
 console.log(d.questions.length + ' questions, ' + d.questions.filter(q => q.app).length + ' fact patterns, ' + d.facts.length + ' facts');
 console.log(bad ? bad + ' problem(s)' : 'All data checks passed');
 process.exit(bad ? 1 : 0);
