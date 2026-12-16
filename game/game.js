@@ -36,9 +36,11 @@ DD.toMenu();
 DD.last = performance.now();
 DD.loop = function loop(now) {
   const dt = Math.min(.05, (now - DD.last) / 1000); DD.last = now;
-  DD.update(dt); DD.ambient(dt); DD.placeAll(dt);
+  if (DD.state === 'city' && DD.cityFrame) DD.cityFrame(dt);
+  else { DD.update(dt); DD.ambient(dt); DD.placeAll(dt); }
   if (DD.composer) DD.composer.render(); else DD.renderer.render(DD.scene, DD.camera);
-  DD.overlay(); requestAnimationFrame(loop);
+  if (DD.state !== 'city') DD.overlay();
+  requestAnimationFrame(loop);
 }
 requestAnimationFrame(DD.loop);
 window.__dd = {startRace: DD.startRace, TRACKS: DD.TRACKS, setCC: DD.setCC, S: DD.S,
