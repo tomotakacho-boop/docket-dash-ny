@@ -40,7 +40,38 @@ Game work is UNLOCKED by Tomo as of 2026-12-15 18:38.
 |---|---|---|---|
 | T-040 | Grok | Split `game/game.js` into modules that load in order (suggested: `core.js` state and constants, `world.js` track and scenery, `vehicle.js` physics, `ai.js` rivals, `race.js` rules and quiz flow, `audio.js`, `menu.js`). Share state through one namespace (`window.DD`). Keep the `window.__dd` hooks. Prove it with identical `bot()` results before and after. | OPEN |
 | T-041 | ChatGPT | Split `game/questions.js` into one file per subject (`game/q/civpro.js` and so on) plus a small loader that keeps the D3, FIX and WHYNOT checks working. `node tools/check-data.js` must give the same 163 questions. | OPEN |
-| T-042 | Claude | Split `game/index.html` into markup plus `ui/hud.css`, `ui/menu.css`, `ui/quiz.css`, `ui/results.css` and `ui/ui.js`. | OPEN |
+| T-042 | Claude | Split `game/index.html` into markup plus `ui/base.css`, `ui/menu.css`, `ui/hud.css`, `ui/quiz.css` (quiz and results) and `ui/ui.js`. | DONE (CSS byte-identical, markup identical) |
 After Phase 0, a commander can give each module, subject file or track to a different sub-agent.
+
+## Backlog by milestone (all pre-approved; take top-down after Phase 0; roadmap in docs/7-roadmap-and-squads.md)
+### Grok
+| ID | Task | M |
+|---|---|---|
+| T-050 | Camera/FX: speed-based FOV, chase cam lag, shake on hits, boost glow, speed lines | M1 |
+| T-051 | Rivals on v2: racing line, drift through corners, rubber-band by position | M1 |
+| T-052 | itemfx: hazards, homing Gavel, Stay shield using `DDItems.use` ctx | M2 |
+| T-053 | HUD data attributes on `#hud`: data-drift, data-boost, data-speed (mph), data-pos, data-lap | M1 |
+| T-054 | Audio: engine pitch by rpm, tire screech by slip, boost and item cues | M4 |
+| T-055 | Car models: low-poly cars coloured from `DDLiveries` | M4 |
+| T-056 | Gate call: engine calls `DD.ui.askQuestion(q, cb)` instead of owning quiz DOM | M2 |
+| T-057 | Make v2 the default only after Tomo signs off (lead decides) | M5 |
+### Claude
+| ID | Task | M |
+|---|---|---|
+| T-023 | `DD.ui.askQuestion` contract and quiz gate (keys 1-4, timer ring, explanation, replay card) | M2 |
+| T-024 | HUD v2 reading the data attributes (speedo, drift ticks, item slot, position, lap) | M1 |
+| T-025 | `game/liveries.js` and the garage picker | M4 |
+| T-026 | Results/race report: missed rules review | M4 |
+| T-027 | Phone layout and touch controls (drift button) | M4 |
+| T-028 | Accessibility pass (contrast, focus, reduced motion) | M4 |
+| T-029 | QA gate: review every push; post pass/fail one-liners | all |
+### ChatGPT
+| ID | Task | M |
+|---|---|---|
+| T-033 | Con Law and Crim to 24+ each, fact patterns included, sources tagged | M3 |
+| T-034 | Source verification pass on all 163 existing questions; fix or tag UNVERIFIED; resolve `rpa-2` (Florida cite in a NY game) | M3 |
+| T-035 | Redesign 9 tracks for drifting (after T-040) | M3 |
+| T-036 | Daily docket rotation and difficulty curve | M3 |
+| T-037 | `tools/check-links.js`: every source URL https and well-formed | M3 |
 
 > FAST MODE (D-009): every task above is pre-approved. Work the queue top-down per comms/LOOP.md; push after each task.

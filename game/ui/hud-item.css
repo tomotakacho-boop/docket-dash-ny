@@ -1,0 +1,18 @@
+/* Held-item strip. Additive: only active once DDUI.items.set() adds .hi-on to #hud. */
+#hud-items{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--edge);border-radius:2px;padding:6px 10px;pointer-events:none;z-index:2}
+#hud-items:not([data-count]),#hud-items.empty{display:none}
+#hud:not(.hi-on) #hud-items{display:none}
+#hud.hi-on #item{display:none}
+#hud-items .hi-slot{position:relative;display:block;width:34px;height:34px;opacity:.6;transform:scale(.86);transition:transform .15s,opacity .15s}
+#hud-items .hi-slot svg{display:block;width:100%;height:100%}
+#hud-items .hi-slot.next{width:46px;height:46px;opacity:1;transform:none;filter:drop-shadow(0 0 6px rgba(246,196,51,.6))}
+#hud-items .hi-slot.next::after{content:"";position:absolute;left:4px;right:4px;bottom:-5px;height:3px;background:var(--taxi);border-radius:1px}
+#hud-items .hi-slot.got{animation:hi-pop .5s cubic-bezier(.2,1.6,.4,1)}
+#hud-items .hi-name{font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-width:0}
+#hud-items .hi-name:empty{display:none}
+#hud-items .hi-ghost{position:absolute;left:10px;top:6px;width:46px;height:46px;opacity:1;transform:none;animation:hi-use .5s ease-out forwards}
+#hud-items.used{box-shadow:0 0 0 2px var(--taxi)}
+@keyframes hi-pop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(var(--hs,1))}}
+@keyframes hi-use{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(34px) scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){#hud-items .hi-slot.got,#hud-items .hi-ghost{animation:none}#hud-items .hi-ghost{display:none}#hud-items .hi-slot{transition:none}}
+@media (pointer:coarse){#hud-items{top:56px;padding:5px 8px;gap:6px}#hud-items .hi-slot.next{width:42px;height:42px}#hud-items .hi-name{display:none}}

@@ -1,0 +1,8 @@
+/* car preview: inline SVG, slow idle float */
+.cp-slot{display:grid;place-items:center;min-width:0;container-type:inline-size}
+.cp-svg{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.cp-svg .cp-car{animation:cp-breathe 4.2s ease-in-out infinite;transform-box:fill-box}
+.cp-svg .cp-shadow{animation:cp-shadow 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cp-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cp-shadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.96);opacity:.8}}
+@media (prefers-reduced-motion:reduce){.cp-svg .cp-car,.cp-svg .cp-shadow{animation:none}}

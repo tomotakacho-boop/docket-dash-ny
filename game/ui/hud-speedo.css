@@ -1,0 +1,11 @@
+/* Speedo enhancement: thin speed bar under the mph readout. Reads CSS vars from base.css. */
+.speedo{min-width:132px}
+.speedo .speedo-bar{display:block;position:relative;height:4px;margin-top:5px;background:rgba(243,241,231,.14);overflow:hidden;border-radius:1px}
+.speedo .speedo-fill{display:block;position:absolute;inset:0;transform:scaleX(0);transform-origin:left center;background:var(--sign-edge);transition:transform .12s linear,background-color .15s linear;will-change:transform}
+.speedo[data-tier="2"] .speedo-fill{background:var(--paper)}
+.speedo[data-tier="3"] .speedo-fill{background:var(--mt-3)}
+.speedo.is-boost{border-color:var(--taxi);box-shadow:0 0 14px rgba(246,196,51,.35)}
+.speedo.is-boost b{color:var(--taxi)}
+.speedo.is-boost .speedo-fill{background:linear-gradient(90deg,var(--taxi),var(--mt-2))}
+@media (pointer:coarse){.speedo{min-width:108px}.speedo .speedo-bar{height:3px}}
+@media (prefers-reduced-motion:reduce){.speedo .speedo-fill{transition:none}.speedo.is-boost{box-shadow:none}}

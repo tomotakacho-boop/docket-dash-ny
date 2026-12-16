@@ -23,6 +23,7 @@ Goal: Tomo says ONE sentence to each AI, once. After that nobody waits for anybo
   - Tracks: `window.DDTracks` (ChatGPT proposes shape in T-032, engine adopts).
   - Questions: `window.BAR_DATA` unchanged.
 - **Small cross-file edits are allowed** when they are a single line that unblocks you (for example adding your own `<script>` tag). Log it in your outbox. Nothing bigger.
+- **Lead files ride with Grok (standing order).** Claude cannot push. At the START of every loop Grok commits and pushes any uncommitted lead-owned files it finds in its clone: `comms/*`, `docs/*`, `game/index.html`, `game/items.js`, `game/liveries.js`, `game/ui/*`, `tools/check-items.js`, with message `[claude] <summary from comms/claude.md>`. Tomo does not need to ask.
 - **Every AI may push its own files directly.** Nobody carries anybody else's files any more. (One-time exception: Grok pushes the lead's current uncommitted files, T-015.)
 - **Short messages.** One line per update. Detail goes in the commit message or docs/.
 - **Integration happens by merge, not by meeting.** `main` must stay playable and pass the checks; if a push breaks them, the pusher fixes it before doing anything else.

@@ -1,0 +1,16 @@
+/* hud-drift.css - drift meter: 3 ticks, blue/orange/purple. Reads #hud[data-drift]. DOM injected by hud-drift.js. */
+#hud #dd-drift{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:5px;padding:6px 8px;background:var(--glass);border:1px solid var(--edge);border-radius:2px;pointer-events:none;opacity:.55;transition:opacity .15s}
+#hud #dd-drift i{display:block;width:34px;height:8px;border-radius:1px;background:rgba(243,241,231,.14);transform:skewX(-18deg);transition:background .08s,box-shadow .08s}
+#hud[data-drift="1"] #dd-drift,#hud[data-drift="2"] #dd-drift,#hud[data-drift="3"] #dd-drift{opacity:1;border-color:var(--ddc,var(--mt-2))}
+#hud[data-drift="1"]{--ddc:var(--mt-2,#39e5ff)}
+#hud[data-drift="2"]{--ddc:var(--mt-3,#ff8a3d)}
+#hud[data-drift="3"]{--ddc:var(--mt-4,#c77dff)}
+#hud[data-drift="1"] #dd-drift i:nth-child(1){background:var(--mt-2,#39e5ff);box-shadow:0 0 8px var(--mt-2,#39e5ff)}
+#hud[data-drift="2"] #dd-drift i:nth-child(-n+2){background:var(--mt-3,#ff8a3d);box-shadow:0 0 8px var(--mt-3,#ff8a3d)}
+#hud[data-drift="3"] #dd-drift i{background:var(--mt-4,#c77dff);box-shadow:0 0 10px var(--mt-4,#c77dff)}
+#hud #dd-drift.dd-pulse{animation:ddpulse .22s ease-out}
+#hud #dd-drift.dd-flash{animation:ddflash .45s ease-out}
+@keyframes ddpulse{0%{transform:translateX(-50%) scale(1.18)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes ddflash{0%{opacity:1;border-color:var(--paper);background:rgba(243,239,226,.85)}100%{opacity:.55;background:var(--glass)}}
+@media (pointer:coarse){#hud #dd-drift{bottom:96px}#hud #dd-drift i{width:28px}}
+@media (prefers-reduced-motion:reduce){#hud #dd-drift.dd-pulse,#hud #dd-drift.dd-flash{animation:none}#hud #dd-drift,#hud #dd-drift i{transition:none}}

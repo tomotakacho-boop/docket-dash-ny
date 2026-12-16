@@ -1,0 +1,44 @@
+:root{
+  /* One committed world: a New York highway at dusk. Answers are overhead lane signs. HUD is an instrument cluster, not a toy. */
+  --asphalt:#17191e;
+  --asphalt-2:#23262d;
+  --sign:#0a6a45;        /* highway guide-sign green */
+  --sign-edge:#f3f1e7;
+  --taxi:#f6c433;        /* accent, used for the one thing to look at */
+  --flag:#e2532d;        /* missed rule */
+  --paper:#f3efe2;
+  --muted:#a9adb8;
+  --glass:rgba(10,12,16,.82);
+  --edge:rgba(243,241,231,.2);
+  --mt-1:#e8ecef;        /* drift sparks: white → cyan → orange → purple */
+  --mt-2:#39e5ff;
+  --mt-3:#ff8a3d;
+  --mt-4:#c77dff;
+  --display:"Bungee","Arial Black",Impact,sans-serif;
+  --body:"Overpass","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--asphalt);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.45;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--taxi)}
+:focus-visible{outline:3px solid var(--taxi);outline-offset:2px}
+#cv,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}
+#cv{background:var(--asphalt)}
+#fx{pointer-events:none}
+#nogl{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;z-index:9}
+#banner{position:fixed;left:0;right:0;top:28%;text-align:center;font-family:var(--display);font-size:clamp(28px,6.5vw,72px);color:var(--paper);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 24px rgba(0,0,0,.7);pointer-events:none}
+#banner.go{animation:pop 1.5s ease both}
+#banner[data-kind=turbo]{color:var(--mt-2)}
+#banner[data-kind=trick]{color:var(--mt-3)}
+@keyframes pop{0%{opacity:0;letter-spacing:.35em}14%{opacity:1;letter-spacing:.08em}78%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#banner.go{animation:none;opacity:1}}
+.speedo{position:fixed;right:14px;bottom:14px;background:var(--glass);border:1px solid var(--edge);border-radius:2px;padding:5px 12px 4px;font-weight:800;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.speedo b{display:inline;font-family:var(--body);font-weight:800;font-size:28px;color:var(--paper);letter-spacing:.02em;line-height:1;margin:0 6px 0 0;font-variant-numeric:tabular-nums;text-transform:none;vertical-align:-2px}
+.speedo .unit{display:inline;margin:0}
+#hud[data-boost="1"] .speedo{border-color:var(--taxi);color:var(--taxi)}
+@media (min-width:761px){.speedo{right:178px}}
+@media (pointer:coarse){.speedo{bottom:auto;top:96px;right:8px}}
+.hidden{display:none!important}
+

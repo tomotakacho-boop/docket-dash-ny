@@ -1,0 +1,27 @@
+/* Answer-feedback panel (ui/quiz-explain.js). Sits inside .card (paper background, asphalt text). */
+.ddx{display:flex;flex-direction:column;gap:10px;color:var(--asphalt,#17191e)}
+.ddx-head{font-family:var(--display,"Bungee","Arial Black",Impact,sans-serif);font-weight:400;font-size:22px;margin:0}
+.ddx-good .ddx-head{color:var(--sign,#0a6a45)}
+.ddx-bad .ddx-head{color:var(--flag,#e2532d)}
+.ddx-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.ddx-ans,.ddx-wrong{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:2px;border-left:6px solid}
+.ddx-ans{background:rgba(10,106,69,.14);border-color:var(--sign,#0a6a45)}
+.ddx-wrong{background:rgba(226,83,45,.13);border-color:var(--flag,#e2532d)}
+.ddx-mark{font-weight:800;font-size:20px;line-height:1.1;text-align:center}
+.ddx-ans .ddx-mark{color:var(--sign,#0a6a45)}
+.ddx-wrong .ddx-mark{color:var(--flag,#e2532d)}
+.ddx-anstext{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.ddx-anstext strong{font-weight:800;font-size:16px}
+.ddx-whynot{margin-top:6px;font-size:14px;line-height:1.4}
+.ddx-rule{background:rgba(23,25,30,.06);border-radius:2px;padding:10px 12px}
+.ddx-rule p{margin:0;font-size:15px;line-height:1.5;max-width:72ch}
+.ddx-src{margin:0;font-size:14px}
+.ddx-src a{color:var(--sign,#0a6a45);font-weight:700;overflow-wrap:anywhere}
+.ddx-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--flag,#e2532d);color:#1b0802;border-radius:2px;padding:4px 8px}
+@media (prefers-reduced-motion:no-preference){
+  .ddx{animation:ddx-in .18s ease-out}
+  @keyframes ddx-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media (max-height:520px){
+  .ddx{gap:6px}.ddx-head{font-size:18px}.ddx-rule p,.ddx-whynot{font-size:13px}
+}

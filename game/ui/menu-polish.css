@@ -1,0 +1,114 @@
+/* menu-polish.css - grown-up arcade restyle. Load AFTER menu.css, hud.css and quiz.css (hud.css owns #cc/#daily/.drv).
+   Pure override, no markup changes. Owner: Claude UI (Garage). */
+
+/* ---------- 1. tokens (local, calmer palette) ---------- */
+#menu{
+  --mp-panel:rgba(18,20,25,.78);
+  --mp-panel-2:rgba(30,33,41,.86);
+  --mp-line:rgba(243,239,226,.14);
+  --mp-line-2:rgba(243,239,226,.28);
+  --mp-green:#1f8a5e;
+  --mp-hit:44px;
+}
+
+/* ---------- 2. page frame and typography ---------- */
+#menu{background:linear-gradient(180deg,rgba(18,20,25,.45),rgba(18,20,25,.78) 26%,rgba(18,20,25,.95) 62%)}
+#menu .wrap{gap:22px;padding:24px 20px 56px}
+#menu h1{font-size:clamp(34px,6vw,60px);line-height:.95;letter-spacing:.02em}
+#menu h1 small{font-size:clamp(11px,1.3vw,13px);letter-spacing:.2em;font-weight:600;color:var(--muted);margin-top:12px}
+#menu h2{font-family:var(--body);font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--mp-line)}
+#menu .mast{align-items:start;gap:24px}
+#menu .how{border-left:2px solid var(--mp-line-2);padding-left:14px;gap:6px;font-size:14px;line-height:1.4;color:#d4d1c6}
+#menu .how b{color:var(--paper);font-weight:800}
+#menu .scene{font-size:11px;font-weight:700;letter-spacing:.16em;border-radius:2px;background:transparent;border:0;padding:0;color:var(--muted);margin-bottom:12px!important}
+#menu .scene #scene{color:var(--paper)}
+#menu .note{font-size:13px}
+
+/* ---------- 3. Today's Docket: hero card ---------- */
+#menu #daily{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px;padding:22px 24px 22px 28px;margin:0 0 20px;background:linear-gradient(100deg,rgba(246,196,51,.13),rgba(18,20,25,.86) 55%),var(--mp-panel);border:1px solid rgba(246,196,51,.45);border-radius:3px;box-shadow:0 10px 32px rgba(0,0,0,.35)}
+#menu #daily::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--taxi)}
+#menu #daily h2{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);letter-spacing:.03em;text-transform:none;color:var(--taxi);border:0;padding:0;margin:0 0 6px}
+#menu #daily p{font-size:14px;line-height:1.45;color:#d4d1c6;max-width:58ch}
+#menu #daily .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+#menu #daily .btn{min-height:var(--mp-hit);padding:11px 22px;font-size:15px;border-radius:2px;transition:background-color .12s,border-color .12s,filter .12s,transform .12s}
+#menu #daily .actions .btn:not(.alt){font-size:18px;padding:13px 30px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 6px 18px rgba(246,196,51,.22)}
+#menu #daily .actions .btn:not(.alt):hover{filter:brightness(1.08);transform:translateY(-1px)}
+#menu #daily .actions .btn.alt{font-family:var(--body);font-weight:800;font-size:13px;letter-spacing:.04em;border-color:var(--mp-line-2);color:var(--paper)}
+#menu #daily .actions .btn.alt:hover:not(:disabled){border-color:var(--paper);background:rgba(243,239,226,.08)}
+#menu #daily .btn:disabled{opacity:.4}
+@media (max-width:640px){#menu #daily{grid-template-columns:1fr;padding:18px 16px 18px 20px}#menu #daily .actions{justify-content:stretch}#menu #daily .actions .btn{flex:1 1 100%;text-align:center}}
+
+/* ---------- 4. selector rows (driver, engine class) ---------- */
+#menu .ccrow{gap:10px 16px;margin:0 0 14px;align-items:center}
+#menu .cclabel{min-width:92px;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--muted)}
+
+/* driver chips */
+#menu #drivers{gap:6px}
+#menu .drv{min-height:var(--mp-hit);padding:6px 14px 6px 10px;font-size:14px;font-weight:700;background:var(--mp-panel);border:1px solid var(--mp-line);border-radius:2px;color:#d4d1c6;transition:background-color .12s,border-color .12s,color .12s}
+#menu .drv:hover{border-color:var(--mp-line-2);background:var(--mp-panel-2);color:var(--paper)}
+#menu .drv.on{background:var(--asphalt-2);border-color:var(--paper);color:var(--paper);box-shadow:inset 0 -3px 0 var(--taxi)}
+#menu .drv i{border-color:rgba(243,239,226,.35)}
+
+/* engine class: one segmented control, 50 / 100 / 150 */
+#menu #cc{display:inline-flex;gap:0;padding:3px;background:var(--mp-panel);border:1px solid var(--mp-line-2);border-radius:3px}
+#menu .cc{min-height:var(--mp-hit);min-width:84px;padding:6px 18px 5px;font-size:16px;letter-spacing:.02em;background:transparent;border:0;border-radius:2px;color:#d4d1c6;gap:0;transition:background-color .12s,color .12s}
+#menu .cc + .cc{box-shadow:-1px 0 0 var(--mp-line)}
+#menu .cc small{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+#menu .cc:hover:not(.on){background:rgba(243,239,226,.08);color:var(--paper)}
+#menu .cc.on{background:var(--taxi);color:var(--asphalt);box-shadow:none}
+#menu .cc.on small{color:rgba(23,25,30,.78)}
+#menu .cc.on + .cc,#menu .cc:has(+ .cc.on){box-shadow:none}
+@media (max-width:520px){#menu #cc{display:flex;width:100%}#menu .cc{flex:1 1 0;min-width:0;padding-inline:8px}}
+
+/* ---------- 5. track cards ---------- */
+#menu .tracks{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#menu .track{position:relative;grid-template-columns:auto 1fr;gap:2px 12px;min-height:var(--mp-hit);padding:14px 14px 12px 16px;background:linear-gradient(180deg,rgba(31,138,94,.16),rgba(18,20,25,.0) 60%),var(--mp-panel-2);color:var(--paper);border:1px solid var(--mp-line-2);border-left:4px solid var(--mp-green);border-radius:3px;box-shadow:none;overflow:hidden;transition:transform .12s,border-color .12s,background-color .12s,box-shadow .12s}
+#menu .track:hover{transform:translateY(-2px);filter:none;border-color:var(--paper);border-left-color:var(--taxi);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#menu .track:focus-visible{transform:none;filter:none;outline:3px solid var(--taxi);outline-offset:3px;border-color:var(--paper);border-left-color:var(--taxi)}
+#menu .track:active{transform:translateY(0)}
+#menu .track:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+#menu .track .no{width:38px;height:38px;font-size:18px;border-radius:3px;background:rgba(243,239,226,.1);color:var(--paper);border:1px solid var(--mp-line-2)}
+#menu .track .nm{font-size:17px;font-weight:800;letter-spacing:.005em;line-height:1.15}
+/* subject chip: styles the existing .sub line as a compact tag */
+#menu .track .sub{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#cfe9dc;background:rgba(31,138,94,.28);border:1px solid rgba(31,138,94,.55);border-radius:2px;padding:2px 8px;opacity:1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* best-time / mastery row: left = rules held, right = best result; bar slot beneath */
+#menu .track .held{flex-wrap:wrap;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid var(--mp-line);font-size:12px;font-weight:700;color:#d4d1c6}
+#menu .track .held > span:last-child{color:var(--paper);font-weight:800;letter-spacing:.04em}
+#menu .track .held::after{content:"";flex:0 0 100%;order:9;height:4px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,var(--taxi) 0,var(--taxi) calc(var(--m,0) * 100%),rgba(243,239,226,.14) calc(var(--m,0) * 100%))}
+#menu .track .troph{margin-top:8px;gap:2px 12px;font-size:11px;font-weight:700;opacity:.8}
+#menu .track .troph .on{color:var(--taxi)}
+/* Grand Prix: same card, taxi edge instead of a solid yellow slab */
+#menu .track.mixed{background:linear-gradient(180deg,rgba(246,196,51,.16),rgba(18,20,25,0) 65%),var(--mp-panel-2);color:var(--paper);border-color:rgba(246,196,51,.55);border-left-color:var(--taxi);box-shadow:none}
+#menu .track.mixed .no{background:var(--taxi);color:var(--asphalt);border-color:var(--taxi)}
+#menu .track.mixed .sub{color:#fbe9a8;background:rgba(246,196,51,.16);border-color:rgba(246,196,51,.5)}
+#menu .track.mixed .held{border-top-color:var(--mp-line)}
+#menu .track.mixed:hover{border-color:var(--taxi)}
+
+/* ---------- 6. controls legend, exam facts, kbd ---------- */
+#menu .keys{gap:6px 16px;font-size:13px;padding:12px 0;border-top:1px solid var(--mp-line);border-bottom:1px solid var(--mp-line)}
+#menu kbd{font-size:12px;padding:0 6px;border-color:#4a4f5b;background:var(--asphalt-2)}
+#menu .facts{border-top:1px solid var(--mp-line)}
+#menu .fact{border-bottom:1px solid var(--mp-line)}
+#menu .fact dt{font-size:11px;letter-spacing:.14em}
+#menu .fact dd{font-size:14px}
+#menu .fact a{display:inline-block;min-height:24px;padding:2px 0}
+
+/* ---------- 7. focus rings (every menu control, one consistent ring) ---------- */
+#menu button:focus-visible,#menu a:focus-visible{outline:3px solid var(--taxi);outline-offset:2px;box-shadow:0 0 0 5px rgba(18,20,25,.9)}
+#menu .cc:focus-visible{outline-offset:-3px;box-shadow:none;outline-color:var(--asphalt)}
+#menu .cc:not(.on):focus-visible{outline-color:var(--taxi)}
+
+/* ---------- 8. phone ---------- */
+@media (max-width:760px){
+  #menu .mast{grid-template-columns:1fr}
+  #menu .wrap{padding:18px 16px 48px;gap:18px}
+  #menu .tracks{grid-template-columns:1fr}
+  #menu .cclabel{flex:0 0 100%}
+}
+@media (pointer:coarse){#menu .drv,#menu .cc,#menu .track,#menu #daily .btn{min-height:48px}}
+
+/* ---------- 9. reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  #menu .track,#menu .track:hover,#menu .track:active,#menu #daily .actions .btn:not(.alt):hover{transform:none}
+  #menu *{transition:none!important}
+}

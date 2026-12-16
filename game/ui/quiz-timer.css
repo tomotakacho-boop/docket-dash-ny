@@ -1,0 +1,15 @@
+/* quiz-timer.css: calm "fast answer" ring on the quiz card. No time limit is implied. */
+.qt-ring{--qt-c:var(--taxi,#f6c433);position:relative;display:inline-block;width:22px;height:22px;flex:none;vertical-align:middle;margin-left:auto}
+.qt-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.qt-ring circle{fill:none;stroke-width:3}
+.qt-ring .qt-track{stroke:#d9d3c2}
+.qt-ring .qt-arc{stroke:var(--qt-c);stroke-linecap:butt;stroke-dasharray:50.27;stroke-dashoffset:0}
+.qt-ring.qt-run .qt-arc{animation:qt-drain var(--qt-dur,15s) linear forwards}
+.qt-ring.qt-done{--qt-c:#9a9ea8}
+.qt-ring.qt-done .qt-arc{stroke-dashoffset:50.27;opacity:.0}
+.qt-ring.qt-done .qt-track{stroke:#c9c5b8}
+.qt-ring.qt-off{display:none}
+@keyframes qt-drain{from{stroke-dashoffset:0}to{stroke-dashoffset:50.27}}
+@media (prefers-reduced-motion:reduce){
+  .qt-ring.qt-run .qt-arc{animation:none;stroke-dashoffset:0}
+}

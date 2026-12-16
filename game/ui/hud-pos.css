@@ -1,0 +1,15 @@
+/* hud-pos.css - additive to #bigpos in hud.css */
+#bigpos{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px}
+#bigpos::before{flex-basis:100%}
+#bigpos[data-place="1"] #pos{color:var(--taxi)}
+#bigpos .hp-lap{flex-basis:100%;align-self:flex-start;margin-top:8px;width:max-content;background:var(--glass);border:1px solid var(--edge);border-radius:2px;padding:4px 9px 3px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-shadow:none;line-height:1.2}
+#bigpos .hp-lap:empty{display:none}
+#bigpos .hp-arrow{position:absolute;left:100%;top:22px;margin-left:8px;font-size:.3em;line-height:1;opacity:0;letter-spacing:0;text-shadow:none}
+#bigpos[data-hp-flash=up] .hp-arrow{color:#3ddc8f;animation:hpup .9s ease-out}
+#bigpos[data-hp-flash=down] .hp-arrow{color:var(--flag);animation:hpdown .9s ease-out}
+@keyframes hpup{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes hpdown{0%{opacity:0;transform:translateY(-10px)}20%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){
+  #bigpos[data-hp-flash] .hp-arrow{animation:none;opacity:1}
+}
+@media (pointer:coarse){#bigpos .hp-lap{font-size:10px;margin-top:6px}#bigpos .hp-arrow{top:14px}}
