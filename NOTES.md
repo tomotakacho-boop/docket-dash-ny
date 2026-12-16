@@ -17,3 +17,4 @@
 - Verify: `node --check` on js files; `node tools/check-data.js` passed. HTML parse + all original ids present. Served `game/` at :8000. Headless Chrome: `__dd` boot, 9 tracks, quiz ask/answer/back, results report with Review/First try chips; no page exceptions.
 - Need from engine: optional `data-drift` (0–3) on `#hud` while sliding so the four spark ticks can light live. HTML can only restyle toasts today.
 
+Access check 2026-12-15: pull edit push ok
