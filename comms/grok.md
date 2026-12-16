@@ -24,3 +24,5 @@ T-010 script. game/vehicle-v2.js loads after items.js and before the engine scri
 T-011 script. game/drift.js loads after vehicle-v2.js and before the engine scripts. It exposes window.DD.drift and does not write the HUD. The default race still uses the on-rails slide.
 
 T-012 DONE. game/walls.js loads after drift.js and before the engine scripts. The on-rails race does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
+
+T-013 DONE. game/contact.js loads after walls.js and before the engine scripts. The on-rails race does not call it. __dd.bot(900, 0.9, 7, true): state race, place 1, t 7, wallSec 0, drifts 0, airSec 0.
