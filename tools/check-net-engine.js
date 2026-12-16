@@ -1,0 +1,33 @@
+/* Multiplayer transport rules. Run with node tools/check-net-engine.js. */
+const assert = require('node:assert/strict');
+global.window = global;
+global.DDItems = { defs: { Nitro: 1, Objection: 1, Stay: 1 } };
+global.DDUI = { avatar: {
+  publicProfile(priv) { var o = { name: 'Counsel', preset: 'gavel', color: '#f6c433' }; if (priv) o.photo = 'data:image/jpeg;base64,aaaa'; return o; },
+  validatePeer(obj, priv) { var o = { name: obj.name || 'Counsel', preset: 'gavel', color: '#f6c433' }; if (priv && obj.photo) o.photo = obj.photo; return o; }
+}};
+require('../game/net-protocol.js');
+const mp = require('../game/net.js');
+assert.equal(typeof mp.host, 'function');
+assert.equal(typeof mp.find, 'function');
+assert.equal(typeof mp.send, 'function');
+const room = mp._room;
+room.privateRoom = false;
+room.limiter = { allow() { return true; }, forget() {} };
+room.role = 'guest'; room.code = 'BCDF'; room.nonces = { host: 5, me: 9 };
+const badPhoto = mp._profileIn({ name: 'Ava', photo: 'data:image/jpeg;base64,aaaa' }, false);
+assert.equal(badPhoto.photo, undefined);
+const okPhoto = mp._profileIn({ name: 'Ava', photo: 'data:image/jpeg;base64,aaaa' }, true);
+assert.equal(okPhoto.photo, 'data:image/jpeg;base64,aaaa');
+mp._ingest('p1', { type: 'state', t: 1, d: 0, dist: 10, speed: 20, drift: false, item: 'NotARealItem' });
+assert.equal(room.ghosts.p1.item, null);
+mp._ingest('p1', { type: 'state', t: 2, d: 0.1, dist: 12, speed: 21, drift: 0, item: 'Nitro' });
+assert.equal(room.ghosts.p1.item, 'Nitro');
+mp._ingest('p1', { type: 'item', kind: 'constructor', from: 'p1', to: 'p2', at: 1 });
+assert.equal(room.ghosts.p1.dist, 12);
+const seed = mp._hashJoin('BCDF', { host: 5, me: 9 });
+assert.equal(seed, mp._hashJoin('BCDF', { me: 9, host: 5 }));
+room.on = true;
+mp._ingest('host', { type: 'start', seed: 1, t0: 10, track: 'mixed', laps: 3, qseed: 1 });
+assert.equal(room.on, false);
+console.log('net engine ok');
