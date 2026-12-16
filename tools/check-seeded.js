@@ -11,7 +11,10 @@ for (const f of barFiles) vm.runInThisContext(fs.readFileSync(path.join(game, 'q
 vm.runInThisContext(fs.readFileSync(path.join(game, 'q', 'loader.js'), 'utf8'), { filename: 'loader.js' });
 
 global.DDPackQuestionBank = Object.create(null);
-for (const id of ['lsat','gre','mcat']) require(path.join(game, 'packs', id, 'q-' + id + '.js'));
+for (const [id, files] of Object.entries({
+  lsat: ['q-lsat.js'], gre: ['q-gre.js'], mcat: ['q-mcat.js'],
+  'bar-ca': ['q-bar-ca-core.js', 'q-bar-ca-state.js', 'q-bar-ca-specialty.js', 'q-bar-ca-business.js']
+})) for (const file of files) require(path.join(game, 'packs', id, file));
 const banks = { 'bar-ny': window.BAR_DATA.questions, ...global.DDPackQuestionBank };
 const errors = [];
 for (const [packId, questions] of Object.entries(banks)) {

@@ -22,6 +22,6 @@
       { id: 'trusts', label: 'Trusts', short: 'Trusts' },
       { id: 'wills', label: 'Wills and Succession', short: 'Wills' }
     ],
-    questionFiles: ['q-bar-ca-core.js', 'q-bar-ca-state.js', 'q-bar-ca-specialty.js']
+    questionFiles: ['q-bar-ca-core.js', 'q-bar-ca-state.js', 'q-bar-ca-specialty.js', 'q-bar-ca-business.js']
   });
 })(typeof window !== 'undefined' ? window : globalThis);
