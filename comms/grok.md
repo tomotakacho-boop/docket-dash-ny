@@ -76,3 +76,5 @@ T-071 DONE. Race music is a slower minor groove: sine bass, a short low triangle
 T-080 DONE. Quiz keys are 1-4 only: game.js drops abcd, race.js labels 1234.
 
 T-150..T-153 DONE. DD.startTutorial() rolls the DDTracks tutorial layout, fires ddtutorial events, keeps rivals off until the item step (then 2 at 70%), asks DDTutorialQuestions, and returns to the menu on finish or skip with no SRS or retainer.
+
+T-120 T-121 DONE. The race reads DDPacks.active() subjects and terms. bar-ny stays on docketdash.v1; other packs use docketdash.<id>.v1. ?pack= selects the pack.

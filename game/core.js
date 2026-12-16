@@ -33,7 +33,8 @@ DD.TH = {
 };
 DD.KEY = 'docketdash.v1';
 DD.save = {q:{}, best:{}, mute:false};
-try { const s = JSON.parse(localStorage.getItem(DD.KEY) || 'null'); if (s && s.q) DD.save = Object.assign(DD.save, s); } catch (e) {}
+if (window.DDPackState && DDPackState.boot) DDPackState.boot(DD);
+else { try { const s = JSON.parse(localStorage.getItem(DD.KEY) || 'null'); if (s && s.q) DD.save = Object.assign(DD.save, s); } catch (e) {} }
 DD.persist = () => { try { localStorage.setItem(DD.KEY, JSON.stringify(DD.save)); } catch (e) {} };
 DD.save.tr = DD.save.tr || {};
 DD.save.days = DD.save.days || [];

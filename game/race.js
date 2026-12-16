@@ -19,7 +19,10 @@ DD.gateS = i => Math.floor(i / DD.GPL) * DD.S.len + DD.live.boxes[i % DD.GPL].s;
 DD.padS = i => DD.live.pads.length ? Math.floor(i / DD.live.pads.length) * DD.S.len + DD.live.pads[i % DD.live.pads.length].s : 1e12;
 DD.finishS = () => DD.LAPS * DD.S.len;
 DD.shuffle = function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-DD.poolFor = function poolFor(t) { return DD.D.questions.filter(q => t.id === 'mixed' || q.t === t.id); }
+DD.poolFor = function poolFor(t) {
+  const enabled = typeof DD.enabledSubjects === 'function' ? DD.enabledSubjects() : null;
+  return DD.D.questions.filter(q => (enabled ? enabled.indexOf(q.t) >= 0 : true) && (t.id === 'mixed' || q.t === t.id));
+};
 DD.prio = function prio(q) { const r = DD.save.q[q.id]; if (!r) return 2; const due = DD.isDue(r); return r.w && due ? 0 : due ? 1 : r.w ? 3 : 4; }
 DD.byId = {};
 DD.D.questions.forEach(q => DD.byId[q.id] = q);
@@ -48,7 +51,7 @@ DD.startRace = function startRace(t, daily) {
   DD.rivals = DD.field().map((r, i) => ({...r, slot:i, steer:0, z:-5 - i * 5, off:i % 2 ? .3 : -.3, lane:i % 3, speed:0, boostT:0, slowT:0, spinT:0, next:0, done:0, kart:DD.live.karts[i]}));
   DD.live.boxes.forEach(b => b.hideT = 0);
   ['#menu', '#results', '#quiz', '#hud', '#touch', '#count', '#fx'].forEach(s => DD.show(s, false));
-  DD.$('#introname').textContent = DD.raceDaily ? "Today's Docket" : t.name; DD.$('#introsub').textContent = (DD.raceDaily ? 'All subjects on ' + t.name : t.subject) + ' · ' + DD.ccNow + ' cc';
+  DD.$('#introname').textContent = DD.raceDaily ? "Today's " + (typeof DD.term === 'function' ? DD.term('docket', 'Docket') : 'Docket') : t.name; DD.$('#introsub').textContent = (DD.raceDaily ? 'All subjects on ' + t.name : t.subject) + ' · ' + DD.ccNow + ' cc';
   DD.show('#intro', true); DD.state = 'intro'; DD.introT = 0; DD.camInit = false;
   DD.audio(); DD.Music.start(t.id); DD.soundLabel();
 }
@@ -106,7 +109,7 @@ DD.answer = function answer(i) {
   if (!DD.reviewList || DD.reviewCounts) {
     if (DD.vehicleV2 && window.DDSRS && !DD.reviewList) {
       const grade = ok ? (quick ? 'easy' : 'good') : 'again';
-      let examDay; try { const raw = localStorage.getItem('docketdash.exam'); if (raw) examDay = Math.floor(Date.parse(raw + 'T00:00:00Z') / 864e5); } catch (e) {}
+      let examDay; try { const examKey = (typeof DD.packKey === 'function') ? DD.packKey('exam') : 'docketdash.exam'; const raw = localStorage.getItem(examKey); if (raw) examDay = Math.floor(Date.parse(raw + 'T00:00:00Z') / 864e5); } catch (e) {}
       const next = DDSRS.review(DDSRS.migrate(s), grade, DD.today(), Number.isFinite(examDay) ? {examDay} : {});
       const seen = s.s, correct = s.c;
       Object.assign(s, next); s.s = seen; s.c = correct; s.w = !ok; s.m = next.reps || 0;
@@ -205,7 +208,7 @@ DD.finish = function finish() {
     if (DD.state !== 'finish') return;
     ['#hud', '#touch', '#toast', '#quiz', '#fx'].forEach(s => DD.show(s, false));
     DD.$('#rplace').textContent = DD.ord(place); DD.$('#racc').textContent = first + '/' + ids.length;
-    DD.$('#rtime').textContent = Math.floor(DD.raceT / 60) + ':' + String(Math.floor(DD.raceT % 60)).padStart(2, '0'); DD.$('#rtrack').textContent = DD.raceDaily ? "Today's Docket" : DD.track.name;
+    DD.$('#rtime').textContent = Math.floor(DD.raceT / 60) + ':' + String(Math.floor(DD.raceT % 60)).padStart(2, '0'); DD.$('#rtrack').textContent = DD.raceDaily ? "Today's " + (typeof DD.term === 'function' ? DD.term('docket', 'Docket') : 'Docket') : DD.track.name;
     DD.$('#rsum').textContent = (newBest ? 'New best finish. ' : '') + first + ' right first time, ' + rec + ' recovered on the rematch, ' + miss + ' still to review. Missed rules return tomorrow; a rule counts as held once you get it right on a later day.';
     const todo = ids.filter(id => stat[id] !== 'first').map(id => DD.byId[id]); DD.show('#rreview', todo.length > 0); DD.$('#rreview').onclick = () => DD.startReview(todo, false, 'results');
     const rep = DD.$('#report'); rep.textContent = '';
