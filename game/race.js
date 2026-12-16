@@ -21,7 +21,8 @@ DD.finishS = () => DD.LAPS * DD.S.len;
 DD.shuffle = function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 DD.poolFor = function poolFor(t) {
   const enabled = typeof DD.enabledSubjects === 'function' ? DD.enabledSubjects() : null;
-  return DD.D.questions.filter(q => (enabled ? enabled.indexOf(q.t) >= 0 : true) && (t.id === 'mixed' || q.t === t.id));
+  const pack = typeof DD.packId === 'function' ? DD.packId() : 'bar-ny';
+  return DD.D.questions.filter(q => (enabled ? enabled.indexOf(q.t) >= 0 : true) && (pack !== 'bar-ny' || t.id === 'mixed' || q.t === t.id));
 };
 DD.prio = function prio(q) { const r = DD.save.q[q.id]; if (!r) return 2; const due = DD.isDue(r); return r.w && due ? 0 : due ? 1 : r.w ? 3 : 4; }
 DD.byId = {};

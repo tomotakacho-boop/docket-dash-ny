@@ -33,4 +33,13 @@ DDPacks.setActive('bar-ny');
 assert.equal(DD.KEY, 'docketdash.v1');
 assert.equal(DD.save.q['ny-1'].s, 3);
 assert.equal(DD.D.questions[0].id, 'ny-1');
+global.DDPackQuestionBank = { 'demo-bank': [{ id: 'bank-1', t: 'lr', q: 'q', a: 'a', d: ['b', 'c', 'd'] }] };
+assert.equal(DDPacks.register({
+  id: 'demo-bank', name: 'Bank', kind: 'law', status: 'beta', accent: '#111111',
+  subjects: [{ id: 'lr', label: 'LR', short: 'LR' }], questionFiles: []
+}).id, 'demo-bank');
+DDPacks.setActive('demo-bank');
+assert.equal(DD.D.questions[0].id, 'bank-1');
+DDPacks.setActive('bar-ny');
+assert.equal(DD.D.questions[0].id, 'ny-1');
 console.log('pack state ok');

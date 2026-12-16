@@ -1,6 +1,6 @@
 /* Active exam pack for the engine (owner: Grok, T-120, T-121).
    bar-ny keeps docketdash.v1 and docketdash.exam. Other packs use docketdash.<id>.*.
-   Question banks for new packs live on window.DDPackBanks[id] when content lands. */
+   Question banks for new packs live on window.DDPackQuestionBank[id]. */
 (function (root) {
   'use strict';
   function packs() { return root.DDPacks || null; }
@@ -35,7 +35,7 @@
   }
   function bankFor(DD, pack) {
     if (!pack || pack.id === 'bar-ny') return barBank(DD);
-    var banks = root.DDPackBanks;
+    var banks = root.DDPackQuestionBank || root.DDPackBanks;
     if (banks && Array.isArray(banks[pack.id])) return banks[pack.id];
     return [];
   }

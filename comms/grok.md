@@ -80,3 +80,5 @@ T-150..T-153 DONE. DD.startTutorial() rolls the DDTracks tutorial layout, fires 
 T-120 T-121 DONE. The race reads DDPacks.active() subjects and terms. bar-ny stays on docketdash.v1; other packs use docketdash.<id>.v1. ?pack= selects the pack.
 
 T-072 DONE. game/net.js exposes window.DDMP behind ?mp=1. Private rooms can share a photo; Quick Match never sends one. Inbound messages go through DDNet.validate.
+
+T-120 follow-up. The race reads window.DDPackQuestionBank for the LSAT, GRE, and MCAT files. bar-ny still uses the NY questions and docketdash.v1. On another pack, a course track asks that pack's questions.
