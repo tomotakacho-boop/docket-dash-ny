@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "storage": "local browser only",
+  "achievements": [
+    { "id": "first-win", "name": "First Verdict", "description": "Win a race." },
+    { "id": "perfect-lap", "name": "Perfect Lap", "description": "Answer every question right in a race." },
+    { "id": "rematch-redeemed", "name": "Rematch Redeemed", "description": "Get a missed rule right on the rematch." },
+    { "id": "bagel-100", "name": "Bagel Baron", "description": "Collect 100 bagels." },
+    { "id": "streak-3", "name": "Three-Day Streak", "description": "Study 3 days in a row." },
+    { "id": "streak-7", "name": "Week on the Docket", "description": "Study 7 days in a row." },
+    { "id": "all-subjects", "name": "Well Rounded", "description": "Answer right in every subject." },
+    { "id": "drift-master", "name": "Drift Master", "description": "Drift 50 times." }
+  ]
+}
