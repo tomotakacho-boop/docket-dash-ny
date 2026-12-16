@@ -1,4 +1,10 @@
-GitHub remote: https://github.com/tomotakacho-boop/docket-dash-ny (private, default branch main).
+## Shared repo for the three AIs
+
+Clone `https://github.com/tomotakacho-boop/docket-dash-ny.git`. This repo is private. Work on branch `main`. Pull before every edit, and push your own file only.
+
+Ownership: ChatGPT owns `game/questions.js` and `data/`. Grok owns `game/game.js`. Claude owns `game/index.html`.
+
+No API keys. Do not run `groupchat.py`.
 
 # Docket Dash New York: START HERE
 
