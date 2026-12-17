@@ -173,7 +173,7 @@
   var camX = 0, camY = 2.2, camZ = -12, camBack = 4.8;
   var saved = null, savedLabel = '';
   var targetMission = null;
-  var ui, nextEl, dirEl, noteEl, hintEl, talkBtn, dlg, dlgTitle, dlgRole, dlgGreet, dlgBody, goBtn, noBtn;
+    var ui, nextEl, dirEl, noteEl, hintEl, talkBtn, mapEl, dlg, dlgTitle, dlgRole, dlgGreet, dlgBody, goBtn, noBtn;
   var styleOn = false;
 
   function el(tag, cls, text) {
@@ -321,6 +321,7 @@
         '#city-dlg p{margin:0 0 10px}',
         '#city-actions{display:flex;flex-wrap:wrap;gap:8px}',
         '#city-ui button,#city-dlg button{appearance:none;min-height:44px;min-width:44px;padding:10px 16px;font:inherit;font-weight:800;color:var(--paper);background:var(--asphalt);border:1px solid var(--edge-strong);border-radius:2px;cursor:pointer}',
+        '#city-map{position:fixed;top:16px;right:16px;z-index:6;width:140px;height:140px;background:rgba(16,20,28,.82);border:1px solid var(--edge);pointer-events:none}',
         '#city-go{background:var(--taxi);color:var(--asphalt);border-color:var(--taxi)}',
         '#city-enter{min-height:64px}',
         '@media (pointer:coarse){#city-ui,#city-dlg{bottom:112px}}',
@@ -340,7 +341,8 @@
     talkBtn.addEventListener('click', function () { openNearest(); });
     var leave = el('button', '', 'Back to menu'); leave.type = 'button';
     leave.addEventListener('click', leaveToMenu);
-    ui.appendChild(nextEl); ui.appendChild(dirEl); ui.appendChild(noteEl); ui.appendChild(hintEl); ui.appendChild(talkBtn); ui.appendChild(leave);
+    mapEl = el('canvas'); mapEl.id = 'city-map'; mapEl.width = 140; mapEl.height = 140; mapEl.setAttribute('aria-hidden', 'true');
+    ui.appendChild(nextEl); ui.appendChild(dirEl); ui.appendChild(noteEl); ui.appendChild(hintEl); ui.appendChild(talkBtn); ui.appendChild(leave); ui.appendChild(mapEl);
 
     dlg = el('div', 'hidden');
     dlg.id = 'city-dlg';
@@ -663,6 +665,7 @@
       var phrase = directionPhrase(targetMission.npc);
       if (dirEl.textContent !== phrase) dirEl.textContent = phrase;
     }
+    drawCityMap();
     if (talkBtn) {
       var n = nearest();
       var label = n ? 'Talk to ' + (n.name || 'them') : '';
@@ -670,6 +673,31 @@
       if (n && talkBtn.textContent !== label) talkBtn.textContent = label;
     }
   };
+
+  function drawCityMap() {
+    if (!mapEl || !mapEl.getContext) return;
+    var g = mapEl.getContext('2d');
+    if (!g) return;
+    var w = mapEl.width, h = mapEl.height, span = 56;
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = 'rgba(16,20,28,.9)';
+    g.fillRect(0, 0, w, h);
+    function pt(x, z) { return [(x + 28) / span * w, (z + 28) / span * h]; }
+    g.fillStyle = '#3a4150';
+    for (var i = 0; i < BLOCKS.length; i++) {
+      var b = BLOCKS[i], p = pt(b.x - b.w / 2, b.z - b.d / 2);
+      g.fillRect(p[0], p[1], b.w / span * w, b.d / span * h);
+    }
+    var tid = targetMission && targetMission.npc, spot = tid && SPOTS[tid];
+    if (spot) {
+      var q = pt(spot.x, spot.z);
+      g.fillStyle = '#f6c433';
+      g.beginPath(); g.arc(q[0], q[1], 4, 0, 6.3); g.fill();
+    }
+    var me = pt(body.x, body.z);
+    g.fillStyle = '#f4f1ea';
+    g.beginPath(); g.arc(me[0], me[1], 4, 0, 6.3); g.fill();
+  }
 
   function onKey(e) {
     if (DD.state !== 'city') return;

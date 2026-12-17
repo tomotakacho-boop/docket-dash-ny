@@ -5,6 +5,7 @@ var DD = window.DD;
 if (!DD.noGl) {
 DD.MAP = {ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ArrowDown:'brake', s:'brake', S:'brake', Shift:'drift', z:'drift', Z:'drift'};
 window.addEventListener('keydown', e => {
+  if ((e.key === 'r' || e.key === 'R') && (DD.state === 'finish' || DD.state === 'results') && typeof DD.restart === 'function') { e.preventDefault(); DD.restart(); return; }
   if (DD.state === 'menu' || DD.state === 'results') return;
   if (DD.state === 'intro') { e.preventDefault(); DD.beginCount(); return; }
   if (DD.reviewList && e.key === 'Escape') { DD.endReview(); return; }

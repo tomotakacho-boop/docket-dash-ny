@@ -222,13 +222,32 @@ DD.disposeWorld = function disposeWorld() {
   DD.world.traverse(o => { if (o.geometry && !Object.values(DD.G).includes(o.geometry) && o.geometry !== DD.pGeo) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m === DD.pMat) return; for (const k of ['map', 'emissiveMap']) if (m[k]) m[k].dispose(); m.dispose(); }); });
   DD.scene.remove(DD.world);
 }
+/* Jungle, desert, beach, and mountain dress the same road. Urban keeps the subject theme. */
+function biomeLook(t) {
+  var name = t && t.biome;
+  if (!name && t && t.id && /^(jungle|desert|beach|coast|mountain)$/.test(t.id)) name = t.id;
+  if (!name && DD.cityMission && window.DDCampaign && typeof DDCampaign.getMission === 'function') {
+    var mission = DDCampaign.getMission(DD.cityMission);
+    var districts = mission && (DDCampaign.districts || []);
+    if (mission && districts) for (var i = 0; i < districts.length; i++) if (districts[i].id === mission.district) name = districts[i].biome;
+  }
+  if (name === 'beach') name = 'coast';
+  if (!name || name === 'urban') return null;
+  var looks = {
+    jungle: {top:'#12382c', hor:'#d7e7b0', sun:['#fff1c4', .95, [.35, .72, .25]], hemi:['#e7f2c8', '#2f5a38', .7], ground:'grass', night:0, pal:['#2f6a45', '#3d7a52', '#24563a', '#4e8a5c', '#1e4630'], kit:{tree:.86, lamp:.08, tower:.06}, h:[10, 22], bloom:[.18, .9], accent:'#c6a15a', skyline:false, autumn:false, taxis:false, neon:false, train:false, harbor:false, bridge:false, spire:false},
+    desert: {top:'#7eb6e6', hor:'#f6d7a2', sun:['#fff4d2', 1.2, [.55, .82, .15]], hemi:['#ffe7c2', '#c4a06a', .85], ground:'sand', night:0, pal:['#e7c48a', '#d7a86a', '#c48b62', '#f0d7a8', '#b8895c'], kit:{tree:.22, lamp:.18, cone:.25, tower:.12}, h:[8, 18], bloom:[.15, .94], accent:'#e07a3d', skyline:false, autumn:false, taxis:false, neon:false, train:false, harbor:false, bridge:false, spire:false, wet:false},
+    coast: {top:'#2f7ec4', hor:'#ffd0a4', sun:['#fff0d0', 1.05, [-.55, .42, .28]], hemi:['#ffe0c0', '#3d78a0', .72], ground:'water', night:.12, pal:['#f4e2c4', '#e8c99a', '#d7b48a', '#f7f1e4', '#8fb8d0'], kit:{boat:.42, tree:.34, lamp:.14, tower:.1}, h:[12, 34], bloom:[.26, .88], accent:'#f0c24b', skyline:false, autumn:false, taxis:false, neon:false, train:false, harbor:false, bridge:false, spire:false, wet:false},
+    mountain: {top:'#6ea0d4', hor:'#e7eef6', sun:['#fff6e4', 1.05, [.4, .55, -.45]], hemi:['#e8f0f8', '#6a7380', .7], ground:'grass', night:.05, pal:['#8d939c', '#6e7680', '#aeb6c0', '#5c656e', '#c5b8a4'], kit:{tree:.55, cone:.12, tower:.1, lamp:.23}, h:[14, 36], bloom:[.16, .92], accent:'#d4553a', skyline:false, autumn:false, taxis:false, neon:false, train:false, harbor:false, bridge:false, spire:false}
+  };
+  return looks[name] || null;
+}
 DD.buildWorld = function buildWorld(t) {
   const lesson = t && t.id === 'tutorial' && window.DDTracks && DDTracks.tutorial && DDTracks.tutorial.lesson;
   const wide = lesson && +lesson.roadWidthScale > 0 ? +lesson.roadWidthScale : 1;
   DD.HALF = 13 * wide; DD.WALL = DD.HALF + 1.6;
   if (t && t.id === 'tutorial' && !DD.TH.tutorial) DD.TH.tutorial = Object.assign({}, DD.TH.civpro);
   DD.disposeWorld();
-  DD.track = t; DD.th = DD.TH[t.id]; DD.world = new DD.T.Group(); DD.scene.add(DD.world); DD.live = {boxes:[], pads:[], blink:[], clouds:[], steam:[], lights:[], bagels:[], train:null, blimp:null, padTex:null, water:null, karts:[]};
+  DD.track = t; DD.th = Object.assign({}, DD.TH[t.id] || DD.TH.mixed, biomeLook(t) || {}); DD.world = new DD.T.Group(); DD.scene.add(DD.world); DD.live = {boxes:[], pads:[], blink:[], clouds:[], steam:[], lights:[], bagels:[], train:null, blimp:null, padTex:null, water:null, karts:[]};
   const r = DD.rng(t.seed * 7 + 3), night = DD.th.night;
   DD.buildPath(t);
   DD.scene.fog = new DD.T.Fog(DD.th.hor, 140, night > .9 ? 1100 : 1500);
@@ -265,6 +284,9 @@ DD.buildWorld = function buildWorld(t) {
   } else if (DD.th.ground === 'grass') {
     const gt = DD.tex(128, 128, (c, w, h) => { c.fillStyle = DD.th.autumn ? '#5f7436' : '#3d7038'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = Math.random() < .5 ? 'rgba(255,255,200,.07)' : 'rgba(0,40,0,.1)'; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, true); gt.repeat.set(160, 160);
     gm = new DD.T.MeshStandardMaterial({map:gt, roughness:1});
+  } else if (DD.th.ground === 'sand') {
+    const st = DD.tex(128, 128, (c, w, h) => { c.fillStyle = '#e4c07a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c.fillStyle = Math.random() < .5 ? 'rgba(255,236,190,.18)' : 'rgba(120,70,30,.08)'; c.fillRect(Math.random() * w, Math.random() * h, 3, 2); } }, true); st.repeat.set(80, 80);
+    gm = new DD.T.MeshStandardMaterial({map:st, color:'#f0d7a4', roughness:1});
   } else {
     const ct = DD.tex(256, 256, (c, w, h) => { c.fillStyle = night > .6 ? '#15171d' : '#4a4d55'; c.fillRect(0, 0, w, h); c.fillStyle = night > .6 ? '#22252d' : '#6a6d75'; c.fillRect(28, 28, w - 56, h - 56); c.fillStyle = night > .6 ? '#1b1e25' : '#5c5f67'; c.fillRect(36, 36, w - 72, h - 72); c.strokeStyle = 'rgba(246,196,51,.35)'; c.setLineDash([10, 10]); c.lineWidth = 2; c.strokeRect(13, 13, w - 26, h - 26); }, true); ct.repeat.set(50, 50);
     gm = new DD.T.MeshStandardMaterial({map:ct, roughness:DD.th.wet ? .45 : .95, metalness:DD.th.wet ? .3 : 0});
@@ -368,16 +390,18 @@ DD.buildWorld = function buildWorld(t) {
     for (let i = 0; i < 5; i++) { M.box(b, 50, 1.3 * (i + 1), 2.6, 0, 0, -i * 2.6, i % 2 ? '#dfe3ea' : '#c9ced8'); for (let j = 0; j < 22; j++) if (r() < .85) { const cx2 = -23 + j * 2.2 + r() * .5, cy = 1.3 * (i + 1); M.geo(DD.G.sph, b, cx2, cy + .75, -i * 2.6, .5, .72, .45, pick(party)); M.geo(DD.G.sph, b, cx2, cy + 1.75, -i * 2.6, .36, .36, .36, pick(['#f1c9a5', '#c98f6a', '#8a5a3c', '#f6dcc0'])); } }
     for (const ex of [-24, 24]) M.box(b, .5, 13, .5, ex, 0, -12.4, '#3b3f49'); M.geo(DD.G.box, b, 0, 12.6, -5.5, 52, .5, 15, DD.th.accent, .12, 0, 0);
   }
-  if (night < .6) { const bl = new DD.T.Group(), bm2 = new DD.Merger(), I = new DD.T.Matrix4(); bm2.geo(DD.G.sph, I, 0, 0, 0, 30, 9, 9, DD.th.accent); bm2.geo(DD.G.sph, I, 0, 0, 0, 30.2, 2.4, 9.2, '#ffffff'); bm2.box(I, 9, 3, 4, 0, -11.5, 0, '#3b3f49'); for (const a of [0, 1.57, 3.14, 4.71]) bm2.geo(DD.G.box, I, -26, Math.sin(a) * 5.5, Math.cos(a) * 5.5, 8, 6.5, .5, '#ffffff', a, 0, 0); const bme = bm2.mesh(new DD.T.MeshToonMaterial({vertexColors:true, gradientMap:DD.gradT, fog:false})); bl.add(bme); DD.world.add(bl); DD.live.blimp = bl; }
+  if (night < .6 && DD.th.skyline !== false) { const bl = new DD.T.Group(), bm2 = new DD.Merger(), I = new DD.T.Matrix4(); bm2.geo(DD.G.sph, I, 0, 0, 0, 30, 9, 9, DD.th.accent); bm2.geo(DD.G.sph, I, 0, 0, 0, 30.2, 2.4, 9.2, '#ffffff'); bm2.box(I, 9, 3, 4, 0, -11.5, 0, '#3b3f49'); for (const a of [0, 1.57, 3.14, 4.71]) bm2.geo(DD.G.box, I, -26, Math.sin(a) * 5.5, Math.cos(a) * 5.5, 8, 6.5, .5, '#ffffff', a, 0, 0); const bme = bm2.mesh(new DD.T.MeshToonMaterial({vertexColors:true, gradientMap:DD.gradT, fog:false})); bl.add(bme); DD.world.add(bl); DD.live.blimp = bl; }
   /* the inside of the loop and the far skyline */
   const cx = (DD.S.minX + DD.S.maxX) / 2, cz = (DD.S.minZ + DD.S.maxZ) / 2, I4 = new DD.T.Matrix4();
   for (let i = 0; i < 260; i++) {
     const far = i < 150, a = r() * 6.28, rad = far ? 700 + r() * 500 : r() * 420, x = cx + Math.cos(a) * rad * (far ? 1 : 1), z = cz + Math.sin(a) * rad * (far ? .85 : .6);
     if (DD.distToTrack(x, z) < 95 || (trainZ !== null && Math.abs(z - trainZ) < 22)) continue;
     I4.makeTranslation(x, DD.th.ground === 'water' && !far ? -1.6 : 0, z);
-    if (!far && (DD.th.ground === 'grass')) { if (r() < .8) tree(I4, 0, 0, 1.2 + r()); else tower(I4, 14, 14 + r() * 20, 14, 0, 0); }
+    if (!far && (DD.th.ground === 'grass')) { if (r() < .8) tree(I4, 0, 0, 1.2 + r()); else if (DD.th.skyline !== false) tower(I4, 14, 14 + r() * 20, 14, 0, 0); }
+    else if (!far && DD.th.ground === 'sand') { if (r() < .28) tree(I4, 0, 0, .55 + r() * .45); }
     else if (!far && DD.th.ground === 'water') { if (r() < .5) boat(I4.makeTranslation(x, 0, z), 0, 0); }
-    else tower(I4, 20 + r() * 26, (far ? 90 + r() * r() * 300 : DD.th.h[0] + r() * (DD.th.h[1] - DD.th.h[0])), 20 + r() * 26, 0, 0);
+    else if (DD.th.skyline !== false) tower(I4, 20 + r() * 26, (far ? 90 + r() * r() * 300 : DD.th.h[0] + r() * (DD.th.h[1] - DD.th.h[0])), 20 + r() * 26, 0, 0);
+    else if (!far && r() < .45) tree(I4, 0, 0, 1 + r() * .8);
   }
   if (DD.th.spire) { I4.makeTranslation(cx, 0, cz); const c = '#8f8a9c'; let y = 0; for (const [w, h] of [[70, 60], [54, 130], [40, 70], [26, 40], [14, 26]]) { B.bld(I4, w, h, w * .8, 0, 0, y, c, r); y += h; } M.geo(DD.G.cone, I4, 0, y + 22, 0, 4, 44, 4, '#c9c4d6'); GL.box(I4, 1.2, 46, 1.2, 0, y + 30, 0, DD.th.accent); }
   if (DD.th.harbor) { /* a harbor statue on a star-shaped base */

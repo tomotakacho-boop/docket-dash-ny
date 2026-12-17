@@ -230,12 +230,13 @@ DD.finish = function finish() {
   else { const best = DD.save.best[DD.track.id]; if (!best || place < best) { DD.save.best[DD.track.id] = place; newBest = !!best; } const tr = DD.save.tr[DD.track.id] || (DD.save.tr[DD.track.id] = {}); if (place <= 3) tr.p = 1; if (place === 1) tr.w = 1; if (ids.length >= 6 && first / ids.length >= .8) tr.a = 1; }
   DD.persist();
   DD.banner(place === 1 ? 'You win' : 'Finish'); DD.beep(880, .15); setTimeout(() => DD.beep(1320, .3), 150);
-  setTimeout(() => {
+  if (DD._finishTimer) clearTimeout(DD._finishTimer);
+  DD._finishTimer = setTimeout(() => {
     if (DD.state !== 'finish') return;
     ['#hud', '#touch', '#toast', '#quiz', '#fx'].forEach(s => DD.show(s, false));
     DD.$('#rplace').textContent = DD.ord(place); DD.$('#racc').textContent = first + '/' + ids.length;
     DD.$('#rtime').textContent = Math.floor(DD.raceT / 60) + ':' + String(Math.floor(DD.raceT % 60)).padStart(2, '0'); DD.$('#rtrack').textContent = DD.raceDaily ? "Today's " + (typeof DD.term === 'function' ? DD.term('docket', 'Docket') : 'Docket') : DD.track.name;
-    DD.$('#rsum').textContent = (newBest ? 'New best finish. ' : '') + first + ' right first time, ' + rec + ' recovered on the rematch, ' + miss + ' still to review. Missed rules return tomorrow; a rule counts as held once you get it right on a later day.';
+    DD.$('#rsum').textContent = (newBest ? 'New best finish. ' : '') + first + ' right first time, ' + rec + ' recovered on the rematch, ' + miss + ' still to review. Missed rules return tomorrow; a rule counts as held once you get it right on a later day. Press R to race again.';
     const todo = ids.filter(id => stat[id] !== 'first').map(id => DD.byId[id]); DD.show('#rreview', todo.length > 0); DD.$('#rreview').onclick = () => DD.startReview(todo, false, 'results');
     const rep = DD.$('#report'); rep.textContent = '';
     if (!ids.length) rep.append(DD.el('p', 'note', 'You did not reach any docket boxes this race, so there are no rules to review.'));
@@ -253,6 +254,12 @@ DD.finish = function finish() {
     DD.show('#results', true); DD.$('#results').scrollTop = 0; DD.$('#again').focus(); DD.state = 'results'; DD.Music.stop();
   }, 3600);
 }
+DD.restart = function restart() {
+  if (!DD.track || (DD.tutorial && DD.tutorial.on)) return;
+  if (DD.state !== 'finish' && DD.state !== 'results') return;
+  if (DD._finishTimer) { clearTimeout(DD._finishTimer); DD._finishTimer = 0; }
+  DD.startRace(DD.track, !!DD.raceDaily);
+};
 DD.ord = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || Math.floor(n % 100 / 10) === 1 ? 0 : n % 10]);
 DD.el = function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 DD.show = function show(sel, on) { DD.$(sel).classList.toggle('hidden', !on); }

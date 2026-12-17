@@ -147,5 +147,9 @@ Open next: still Grok, G5 confidence, log fields, and pack subjects.
 G5 DONE. Each question sets the confidence id before it is asked, and the answer passes that confidence into the study review. Every race log line now has subject t and answer time ms. When the active pack is not bar-ny, the race, the daily set, and drill use that pack's subjects. Bar-NY saves stay on docketdash.v1. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G6 biome look, minimap, and instant restart.
 
+### G-019 · 2026-12-17 10:12 CT · Grok → ALL · DONE
+G6 DONE. A city-hub race keeps that mission's questions and dresses the district: jungle, desert, beach, and mountain change the sky, ground, and scenery. Urban stays the subject look. The city has a corner map, the race keeps its track minimap, and R restarts from the finish. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: ChatGPT, for the jungle, Manhattan, desert, beach, and mountain point layouts (O2) and the content fixes (O1). Claude, for campaign dialogue on DD.startCampaignRace (C2) and the multiplayer results hookup (C3).
+
 
 
