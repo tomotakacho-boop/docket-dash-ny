@@ -6,7 +6,7 @@
   var PEER_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';
   var SLOTS = ['ddny-Q-1', 'ddny-Q-2', 'ddny-Q-3', 'ddny-Q-4', 'ddny-Q-5', 'ddny-Q-6', 'ddny-Q-7', 'ddny-Q-8'];
   var EMOTES = { gg: 1, nice: 1, oops: 1, close: 1, rematch: 1, thanks: 1 };
-  var HZ = 50;
+  var STATE_HZ = 20;
 
   function flagOn() {
     try { return new URLSearchParams((root.location && root.location.search) || '').get('mp') === '1'; }
@@ -70,7 +70,7 @@
     try { if (room.peer && room.peer.destroy) room.peer.destroy(); } catch (e) {}
     if (room.limiter && room.limiter.forget) Object.keys(room.conns).forEach(function (id) { room.limiter.forget(id); });
     room.on = false; room.role = ''; room.code = ''; room.peerId = ''; room.hostId = ''; room.players = [];
-    room.conns = {}; room.nonces = {}; room.ghosts = {}; room.peer = null;
+    room.conns = {}; room.nonces = {}; room.ghosts = {}; room.budgets = null; room.peer = null;
     mpBody(false);
     try { if (ui().lobby && ui().lobby.reset) ui().lobby.reset(); } catch (e) {}
   }
@@ -116,12 +116,23 @@
     publishPlayers();
   }
 
+  function makeBudget(max) {
+    return root.DDNet && root.DDNet.makeRateLimiter ? root.DDNet.makeRateLimiter(max, 1000) : { allow: function () { return true; }, forget: function () {} };
+  }
+  function buckets() {
+    if (!room.budgets) room.budgets = { ctrl: makeBudget(8), state: makeBudget(80), other: makeBudget(20) };
+    return room.budgets;
+  }
+  function allowTyped(from, type) {
+    if (!from) return true;
+    var kind = (type === 'start' || type === 'bye') ? 'ctrl' : (type === 'state' ? 'state' : 'other');
+    return buckets()[kind].allow(from);
+  }
   function ingest(from, raw) {
-    if (!room.limiter) room.limiter = root.DDNet && root.DDNet.makeRateLimiter ? root.DDNet.makeRateLimiter(40, 1000) : { allow: function () { return true; }, forget: function () {} };
-    if (from && !room.limiter.allow(from)) return;
     var msg = raw;
     if (typeof raw === 'string') { try { msg = JSON.parse(raw); } catch (e) { return; } }
     if (!msg || typeof msg !== 'object' || Array.isArray(msg)) return;
+    if (from && !allowTyped(from, msg.type)) return;
     if (msg.type === 'profile') {
       var prof = profileIn(msg, room.privateRoom);
       upsert(from, prof);
@@ -179,6 +190,7 @@
   }
   function drop(id, hostLeft) {
     if (room.limiter) room.limiter.forget(id);
+    if (room.budgets) { room.budgets.ctrl.forget(id); room.budgets.state.forget(id); room.budgets.other.forget(id); }
     try { if (room.conns[id]) room.conns[id].close(); } catch (e) {}
     delete room.conns[id];
     room.players.forEach(function (p) { if (p.id === id) p.ai = true; });
@@ -248,7 +260,7 @@
       var msg = { type: 'state', t: +root.DD.raceT || 0, d: +root.DD.d || 0, dist: +root.DD.dist || 0, speed: +root.DD.speed || 0, drift: !!root.DD.driftDir, item: item };
       if (root.DDNet && root.DDNet.validate) { var v = root.DDNet.validate(msg); if (!v.ok) return; msg = v.msg; }
       broadcast(msg);
-    }, HZ);
+    }, Math.round(1000 / STATE_HZ));
   }
   function needFlag() {
     say('Add ?mp=1 to the page address to open a multiplayer room.', 'info');
@@ -347,6 +359,7 @@
     cancel: function () { api.leave(); try { if (ui().quickmatch && ui().quickmatch.setSearching) ui().quickmatch.setSearching(false); } catch (e) {} },
     report: function () { say('Report noted on this device. Leave the room if you want to stop.', 'info'); },
     send: function (emoteId) { if (!EMOTES[emoteId]) return; broadcast({ type: 'emote', id: emoteId }); },
+    _stateHz: STATE_HZ,
     _acceptGuests: acceptGuests,
     _ingest: ingest,
     _profileIn: profileIn,

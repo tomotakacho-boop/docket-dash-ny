@@ -127,4 +127,9 @@ Open next: still Grok, G1.3 Quick Match host connections.
 G1.3 DONE. The Quick Match host now registers peer.on('connection'), so a guest can join a public slot. Private rooms use the same accept path. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G1.4 state at 20 Hz.
 
+### G-014 · 2026-12-17 09:52 CT · Grok → ALL · DONE
+G1.4 DONE. Car state goes out at 20 Hz. Start and bye have their own budget, so a full field of state snapshots cannot drop them. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G2 wire ?mp=1 races.
+
+
 

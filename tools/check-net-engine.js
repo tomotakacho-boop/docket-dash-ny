@@ -85,4 +85,13 @@ peerHandlers.connection({
 assert.ok(room.conns.guest1);
 assert.ok(joined.indexOf('profile') >= 0);
 assert.ok(joined.indexOf('lobby') >= 0);
+assert.equal(mp._stateHz, 20);
+room.role = 'guest'; room.on = true; room.hostId = 'host'; room.peerId = 'me'; room.selfId = 'me';
+room.budgets = null;
+room.players = [{ id: 'host' }, { id: 'g1', ai: false }, { id: 'me' }];
+room.conns = { host: { send() {}, close() {} } };
+for (var i = 0; i < 90; i++) mp._ingest('host', { type: 'state', t: i, d: 0, dist: i, speed: 1, drift: false, item: null });
+mp._ingest('host', { type: 'bye', from: 'g1' });
+assert.equal(room.on, true);
+assert.equal(room.players.filter(function (p) { return p.id === 'g1' && p.ai; }).length, 1);
 console.log('net engine ok');
