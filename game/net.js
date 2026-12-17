@@ -61,7 +61,7 @@
 
   var room = {
     on: false, role: '', code: '', peerId: '', privateRoom: false, pack: 'bar-ny',
-    selfId: '', players: [], conns: {}, nonces: {}, ghosts: {}, limiter: null, timer: null, peer: null
+    selfId: '', hostId: '', players: [], conns: {}, nonces: {}, ghosts: {}, limiter: null, timer: null, peer: null
   };
 
   function resetRoom() {
@@ -69,7 +69,7 @@
     Object.keys(room.conns).forEach(function (id) { try { room.conns[id].close(); } catch (e) {} });
     try { if (room.peer && room.peer.destroy) room.peer.destroy(); } catch (e) {}
     if (room.limiter && room.limiter.forget) Object.keys(room.conns).forEach(function (id) { room.limiter.forget(id); });
-    room.on = false; room.role = ''; room.code = ''; room.peerId = ''; room.players = [];
+    room.on = false; room.role = ''; room.code = ''; room.peerId = ''; room.hostId = ''; room.players = [];
     room.conns = {}; room.nonces = {}; room.ghosts = {}; room.peer = null;
     mpBody(false);
     try { if (ui().lobby && ui().lobby.reset) ui().lobby.reset(); } catch (e) {}
@@ -105,6 +105,16 @@
     if (room.role !== 'host') return;
     broadcast(msg, from);
   }
+  function safeId(v) {
+    return typeof v === 'string' && /^[A-Za-z0-9_.:-]{1,64}$/.test(v) ? v : '';
+  }
+  function noteGuestLeft(id) {
+    var known = false;
+    room.players.forEach(function (p) { if (p.id === id) { p.ai = true; known = true; } });
+    if (!known) return;
+    say('A racer disconnected. Their car keeps going slowly.', 'info');
+    publishPlayers();
+  }
 
   function ingest(from, raw) {
     if (!room.limiter) room.limiter = root.DDNet && root.DDNet.makeRateLimiter ? root.DDNet.makeRateLimiter(40, 1000) : { allow: function () { return true; }, forget: function () {} };
@@ -124,6 +134,20 @@
       room.players.forEach(function (p) { if (p.id === from) who = p.name; });
       try { if (ui().emotes && ui().emotes.receive) ui().emotes.receive(from, msg.id, who); } catch (e) {}
       if (room.role === 'host') relay(from, { type: 'emote', id: msg.id });
+      return;
+    }
+    if (msg.type === 'bye') {
+      if (room.role === 'host') {
+        relay(from, { type: 'bye', from: from });
+        drop(from, false);
+        return;
+      }
+      var named = safeId(msg.from);
+      if (named && named !== room.hostId) {
+        noteGuestLeft(named);
+        return;
+      }
+      drop(from, true);
       return;
     }
     if (msg.type === 'nonce') {
@@ -151,7 +175,6 @@
       room.ghosts[from] = { t: clean.t, d: clean.d, dist: clean.dist, speed: clean.speed, drift: clean.drift, item: clean.item, at: Date.now() };
     }
     if (room.role === 'host' && clean.type !== 'start') relay(from, clean);
-    if (clean.type === 'bye') drop(from, false);
   }
   function drop(id, hostLeft) {
     if (room.limiter) room.limiter.forget(id);
@@ -202,7 +225,7 @@
     });
   }
   function begin(role, code, peerId, priv) {
-    room.role = role; room.code = code; room.peerId = peerId; room.privateRoom = priv === true;
+    room.role = role; room.code = code; room.peerId = peerId; room.hostId = role === 'host' ? peerId : ''; room.privateRoom = priv === true;
     room.pack = packId(); room.selfId = peerId; room.on = true; room.nonces = {};
     room.nonces[peerId] = myNonce();
     room.players = [{ id: peerId, name: profileOut(room.privateRoom).name, color: profileOut(room.privateRoom).color, ready: role === 'host', host: role === 'host' }];
@@ -258,6 +281,7 @@
       return openPeer(undefined).then(function (peer) {
         room.peer = peer;
         begin('guest', norm, peer.id, true);
+        room.hostId = hostId;
         return new Promise(function (resolve, reject) {
           var conn = peer.connect(hostId, { reliable: true });
           var timer = setTimeout(function () { reject(new Error('notfound')); }, 8000);
@@ -296,6 +320,7 @@
             conn.on('open', function () {
               clearTimeout(timer);
               begin('guest', slot.slice(5), peer.id, false);
+              room.hostId = slot;
               bindConn(slot, conn); hello(conn);
               say('Joined a quick match.', 'ok');
               resolve(true);

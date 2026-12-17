@@ -30,4 +30,27 @@ assert.equal(seed, mp._hashJoin('BCDF', { me: 9, host: 5 }));
 room.on = true;
 mp._ingest('host', { type: 'start', seed: 1, t0: 10, track: 'mixed', laps: 3, qseed: 1 });
 assert.equal(room.on, false);
+var relayed = [];
+room.role = 'host'; room.on = true; room.hostId = 'host'; room.peerId = 'host'; room.selfId = 'host';
+room.limiter = { allow() { return true; }, forget() {} };
+room.players = [{ id: 'host' }, { id: 'g1', ai: false }, { id: 'g2', ai: false }];
+room.conns = {
+  g1: { send() {}, close() {} },
+  g2: { send(m) { relayed.push(m); }, close() {} }
+};
+mp._ingest('g1', { type: 'bye' });
+assert.equal(relayed.length, 1);
+assert.equal(relayed[0].type, 'bye');
+assert.equal(relayed[0].from, 'g1');
+assert.equal(room.conns.g1, undefined);
+var hostClosed = false;
+room.role = 'guest'; room.on = true; room.hostId = 'host'; room.peerId = 'me'; room.selfId = 'me';
+room.players = [{ id: 'host' }, { id: 'g1' }, { id: 'me' }];
+room.conns = { host: { send() {}, close() { hostClosed = true; } } };
+mp._ingest('host', { type: 'bye', from: 'g1' });
+assert.equal(hostClosed, false);
+assert.equal(room.on, true);
+assert.equal(room.players.filter(function (p) { return p.id === 'g1' && p.ai; }).length, 1);
+mp._ingest('host', { type: 'bye' });
+assert.equal(room.on, false);
 console.log('net engine ok');

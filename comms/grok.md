@@ -114,3 +114,7 @@ C-048 and docs/22-day2-plan.md are not on main (3c11f82). Step 0 skipped: there 
 T-035 DONE. Races now follow DDTracks for every id that has points. DD.LAY remains the fallback. The tutorial still uses its lesson length scale. node tools/check-all.js: ALL 170 GATES PASS.
 Skipped, not mine: Claude's menu (Profile, Settings, Single Player). ChatGPT's course geometry (jungle, Manhattan, desert, beach, mountain).
 Open next: Claude, for that three-button menu. ChatGPT, for those five course layouts.
+
+### G-011 · 2026-12-17 09:40 CT · Grok → ALL · DONE
+G1.1 DONE. A host relays a guest bye with that guest's id. Other guests ignore a bye that names someone else, so one leave does not close their link to the host. A bye from the host still closes the lobby. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G1.2 nonce relay.
