@@ -61,7 +61,7 @@
 
   var room = {
     on: false, role: '', code: '', peerId: '', privateRoom: false, pack: 'bar-ny',
-    selfId: '', hostId: '', players: [], conns: {}, nonces: {}, ghosts: {}, limiter: null, timer: null, peer: null
+    selfId: '', hostId: '', subjects: [], laps: 3, players: [], conns: {}, nonces: {}, ghosts: {}, finishes: {}, limiter: null, timer: null, peer: null
   };
 
   function resetRoom() {
@@ -70,7 +70,9 @@
     try { if (room.peer && room.peer.destroy) room.peer.destroy(); } catch (e) {}
     if (room.limiter && room.limiter.forget) Object.keys(room.conns).forEach(function (id) { room.limiter.forget(id); });
     room.on = false; room.role = ''; room.code = ''; room.peerId = ''; room.hostId = ''; room.players = [];
-    room.conns = {}; room.nonces = {}; room.ghosts = {}; room.budgets = null; room.peer = null;
+    room.conns = {}; room.nonces = {}; room.ghosts = {}; room.finishes = {}; room.budgets = null; room.peer = null;
+    room.subjects = []; room.laps = 3;
+    if (root.DD) root.DD.mpRace = false;
     mpBody(false);
     try { if (ui().lobby && ui().lobby.reset) ui().lobby.reset(); } catch (e) {}
   }
@@ -171,6 +173,17 @@
     }
     if (msg.type === 'room') {
       if (typeof msg.pack === 'string' && /^[a-z0-9-]{1,32}$/.test(msg.pack)) room.pack = msg.pack;
+      if (Array.isArray(msg.subjects)) room.subjects = msg.subjects.filter(function (s) { return typeof s === 'string' && /^[a-z0-9_-]{1,24}$/.test(s); }).slice(0, 16);
+      if (typeof msg.laps === 'number' && msg.laps >= 1 && msg.laps <= 20) room.laps = msg.laps | 0;
+      return;
+    }
+    if (msg.type === 'finish') {
+      var fin = { type: 'finish', t: +msg.t, place: msg.place | 0, correct: msg.correct | 0 };
+      if (root.DDNet && root.DDNet.validate) { var fv = root.DDNet.validate(fin); if (!fv.ok) return; fin = fv.msg; }
+      var finWho = room.role === 'host' ? from : (safeId(msg.from) || from);
+      room.finishes[finWho] = { id: finWho, t: fin.t, place: fin.place, correct: fin.correct };
+      if (room.role === 'host') relay(from, { type: 'finish', t: fin.t, place: fin.place, correct: fin.correct, from: from });
+      showMatchResults();
       return;
     }
     if (!root.DDNet || typeof root.DDNet.validate !== 'function') return;
@@ -182,6 +195,7 @@
     if (clean.type === 'start') {
       var expect = hashJoin(room.code || room.peerId, room.nonces);
       if (room.role !== 'host' && clean.qseed !== expect) { say('The room seed did not match. Leaving.', 'error'); api.leave(); return; }
+      beginMatch(clean);
     }
     if (clean.type === 'state') {
       room.ghosts[from] = { t: clean.t, d: clean.d, dist: clean.dist, speed: clean.speed, drift: clean.drift, item: clean.item, at: Date.now() };
@@ -262,6 +276,101 @@
       broadcast(msg);
     }, Math.round(1000 / STATE_HZ));
   }
+  function trackById(id) {
+    var list = root.DD && root.DD.TRACKS || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function beginMatch(msg) {
+    var DD = root.DD;
+    if (!DD || typeof DD.startRace !== 'function' || !msg) return;
+    var laps = msg.laps >= 1 && msg.laps <= 20 ? msg.laps : (room.laps || 3);
+    DD.LAPS = laps;
+    var list = root.DD.TRACKS || [];
+    var track = trackById(msg.track) || trackById('mixed') || list[list.length - 1];
+    if (!track) return;
+    var subjects = room.subjects && room.subjects.length ? room.subjects.slice() : (track.id && track.id !== 'mixed' ? [track.id] : []);
+    try { DD.startRace(track, false); } catch (e) { return; }
+    DD.mpRace = true;
+    DD.mpSeed = msg.qseed;
+    if (root.DDSRS && typeof root.DDSRS.buildSeeded === 'function' && typeof DD.poolFor === 'function' && DD.byId) {
+      var n = (DD.GPL || 4) * laps;
+      var ids = root.DDSRS.buildSeeded(DD.poolFor(track), subjects, msg.qseed, n);
+      DD.queue = ids.map(function (id) { return { q: DD.byId[id], rematch: false }; }).filter(function (item) { return item.q; });
+    }
+    var wait = (msg.t0 - Date.now()) / 1000;
+    if (!(wait > 0)) wait = 0.05;
+    DD.state = 'count';
+    DD.countT = wait;
+    try {
+      if (DD.show) { DD.show('#intro', false); DD.show('#menu', false); DD.show('#hud', true); DD.show('#touch', true); DD.show('#count', true); DD.show('#fx', true); }
+    } catch (e) {}
+    var others = room.players.filter(function (p) { return p.id !== room.selfId; });
+    if (DD.live && DD.live.karts) {
+      DD.rivals = others.map(function (p, i) {
+        return { name: p.name || 'Counsel', color: p.color || '#888888', netId: p.id, slot: i, steer: 0, z: -8 - i * 4, off: 0, lane: i % 3, speed: 0, boostT: 0, slowT: 0, spinT: 0, next: 0, done: 0, kart: DD.live.karts[i] };
+      });
+    }
+    room.finishes = {};
+    try { if (ui().lobby && ui().lobby.hide) ui().lobby.hide(); } catch (e) {}
+    hookFinish();
+  }
+  function localFinish() {
+    var DD = root.DD || {};
+    var correct = 0, total = 0;
+    (DD.log || []).forEach(function (l) { if (!l) return; total++; if (l.ok) correct++; });
+    return { type: 'finish', t: +DD.raceT || 0, place: DD.finalPlace || 1, correct: correct, total: total };
+  }
+  function hookFinish() {
+    var DD = root.DD;
+    if (!DD || DD._mpFinish || typeof DD.finish !== 'function') return;
+    var prev = DD.finish;
+    DD.finish = function () {
+      var out = prev.apply(this, arguments);
+      if (room.on && DD.mpRace) {
+        var fin = localFinish();
+        room.finishes[room.selfId] = { id: room.selfId, t: fin.t, place: fin.place, correct: fin.correct, total: fin.total, you: true };
+        var place = fin.place < 1 ? 1 : fin.place > 4 ? 4 : fin.place;
+        var wire = { type: 'finish', t: fin.t < 0 ? 0 : fin.t, place: place, correct: fin.correct };
+        if (root.DDNet && root.DDNet.validate) { var v = root.DDNet.validate(wire); if (!v.ok) return out; wire = v.msg; }
+        broadcast(wire);
+        showMatchResults();
+      }
+      return out;
+    };
+    DD._mpFinish = true;
+  }
+  function missedLocal() {
+    var DD = root.DD, seen = {}, out = [];
+    if (!DD || !DD.log) return out;
+    DD.log.forEach(function (l) {
+      if (!l || !l.q || l.ok || seen[l.q.id]) return;
+      seen[l.q.id] = 1;
+      out.push({ id: l.q.id, q: l.q.q, why: (l.q.a ? l.q.a + '. ' : '') + (l.q.why || ''), missedBy: ['You'] });
+    });
+    return out;
+  }
+  function showMatchResults() {
+    var players = room.players.map(function (p) {
+      var f = room.finishes[p.id] || {};
+      var mine = p.id === room.selfId;
+      return { id: p.id, name: p.name, color: p.color || '#888888', place: f.place, time: f.t, correct: f.correct, total: mine ? f.total : f.total, avgMs: f.avgMs, you: mine };
+    });
+    try { if (root.DDUI && root.DDUI.results && root.DDUI.results.decorate && root.document) root.DDUI.results.decorate(root.document.getElementById('results')); } catch (e) {}
+    var mp = root.DDUI && root.DDUI.mpresults;
+    if (!mp || !root.document) return;
+    var host = root.document.getElementById('mpr-slot');
+    if (!host) {
+      host = root.document.createElement('div');
+      host.id = 'mpr-slot';
+      var results = root.document.getElementById('results') || root.document.body;
+      if (results) results.appendChild(host);
+    }
+    try {
+      if (mp.render) mp.render(host, { leave: function () { api.leave(); }, rematch: function () { api.start(); } });
+      if (root.DDUI.mpresults.show) root.DDUI.mpresults.show({ players: players, missed: missedLocal() });
+    } catch (e) {}
+  }
   function needFlag() {
     say('Add ?mp=1 to the page address to open a multiplayer room.', 'info');
     return Promise.reject(new Error('mp-flag'));
@@ -312,15 +421,28 @@
       });
     },
     ready: function (on) { upsert(room.selfId, { ready: !!on }); broadcast({ type: 'ready', on: !!on }); },
-    start: function () {
-      if (room.role !== 'host') return;
+    start: function (opts) {
+      if (room.role !== 'host' || !room.on) return;
+      opts = opts || {};
+      if (Array.isArray(opts.subjects) && opts.subjects.length) room.subjects = opts.subjects.filter(function (s) { return typeof s === 'string' && /^[a-z0-9_-]{1,24}$/.test(s); }).slice(0, 16);
+      var laps = opts.laps || room.laps || 3;
+      if (laps < 1) laps = 1; if (laps > 20) laps = 20;
+      room.laps = laps;
+      var subjects = room.subjects || [];
+      var track = subjects.length === 1 ? subjects[0] : 'mixed';
       var seed = hashJoin(room.code || room.peerId, room.nonces);
-      var msg = { type: 'start', seed: seed, t0: Date.now() + 3000, track: 'mixed', laps: 3, qseed: seed };
+      var msg = { type: 'start', seed: seed, t0: Date.now() + 3000, track: track, laps: laps, qseed: seed };
       if (root.DDNet && root.DDNet.validate) { var v = root.DDNet.validate(msg); if (!v.ok) return; msg = v.msg; }
+      broadcast({ type: 'room', pack: room.pack, subjects: subjects, laps: laps });
       broadcast(msg);
+      beginMatch(msg);
     },
     leave: function () { broadcast({ type: 'bye' }); resetRoom(); say('You left the room.', 'info'); },
-    options: function () {},
+    options: function (o) {
+      o = o || {};
+      if (Array.isArray(o.subjects)) room.subjects = o.subjects.filter(function (s) { return typeof s === 'string' && /^[a-z0-9_-]{1,24}$/.test(s); }).slice(0, 16);
+      if (typeof o.laps === 'number' && o.laps >= 1 && o.laps <= 20) room.laps = o.laps | 0;
+    },
     find: function () {
       if (!flagOn()) return needFlag();
       say('Looking for racers.', 'info');

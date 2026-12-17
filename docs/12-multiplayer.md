@@ -1,4 +1,4 @@
-# Multiplayer design (lead: Claude). Status: PLAN, nothing built yet.
+# Multiplayer design (lead: Claude). Status: the match flow below runs behind ?mp=1. Lobby screens and the rest of this design are still the plan.
 
 Goal (Tomo, play-test 2): 2 to 4 friends on different devices join one lobby with a short code (Jackbox / Kahoot style), race each other, and answer bar questions during the race.
 
@@ -45,6 +45,18 @@ No accounts, no stored personal data. Names are what players type. The public br
 - Claude: `game/net-protocol.js` + `tools/check-net.js` (schema, validators, seeded question list), lobby UI, results additions, `DDSRS.buildSeeded`.
 - ChatGPT: make sure every question works in a shared seeded list (unique ids, no dependency on order), and a "multiplayer-safe" flag if any question needs a prior one.
 - Milestone M6: two browser tabs on one machine can race each other via a code. Then two devices.
+
+## Shipped match flow (?mp=1)
+
+This is the path in `game/net.js`. It runs only while the room is open. A solo race does not send these messages.
+
+1. The host's Start sends `room` first, then `start`. `room` is `{type:'room', pack, subjects, laps}`. `subjects` is the list picked in the lobby. `start` is `{type:'start', seed, t0, track, laps, qseed}`. `track` is that one subject when the host picked one, and `mixed` when they picked more than one. `laps` is 1 to 20.
+2. `seed` and `qseed` are the same number: a hash of the room code plus every player's nonce. The host relays each nonce with the sender id, so a second guest does not replace the host nonce. A guest leaves if `qseed` does not match the nonces it has.
+3. `t0` is the host's clock plus 3 seconds. The host and every guest call the race start, then set the countdown so `state` becomes `race` at `t0`. They do not use the solo intro timer.
+4. Each device builds the question list with `DDSRS.buildSeeded(pool, subjects, qseed, boxes)`. `boxes` is gates per lap times laps. Same seed and same subject list means the same question ids in the same order. Each player still answers on their own screen.
+5. During the race each device sends `state` at 20 Hz. The host relays those snapshots. Other cars use the relayed `dist`, `d`, and `speed`. They are not driven by the solo rival AI.
+6. When a car finishes, that device sends `finish` `{t, place, correct}`. `t` is that device's race time, `place` is 1 to 4, `correct` is how many of its answers were right. The host relays it with `from` set to the sender id. A guest files the result under that id, and files a finish with no `from` under the host. One guest finishing does not close the room. A `bye` still follows the sender-id rule: a guest ignores a bye that names someone other than the host.
+7. The results step calls `DDUI.results.decorate` on `#results` and `DDUI.mpresults.show`. The board lists each player with place, time, and correct count, and lists the questions this device missed.
 
 ## Addendum: avatars and usernames (D-016, 2026-12-16)
 Local-first: a profile = username + avatar, stored only in this browser (`docketdash.avatar`). No accounts, no server.

@@ -94,4 +94,81 @@ for (var i = 0; i < 90; i++) mp._ingest('host', { type: 'state', t: i, d: 0, dis
 mp._ingest('host', { type: 'bye', from: 'g1' });
 assert.equal(room.on, true);
 assert.equal(room.players.filter(function (p) { return p.id === 'g1' && p.ai; }).length, 1);
+
+var wire = [], seeds = [], decorated = 0, shown = null;
+global.DDSRS = { buildSeeded: function (pool, subjects, seed, count) { seeds.push({ subjects: subjects.slice(), seed: seed, count: count }); return ['qa', 'qb']; } };
+global.DD = {
+  TRACKS: [{ id: 'mixed', name: 'Grand Prix' }, { id: 'civpro', name: 'Removal' }],
+  LAPS: 3, GPL: 4,
+  byId: { qa: { id: 'qa', q: 'Q', a: 'A', why: 'W' }, qb: { id: 'qb', q: 'Q2', a: 'B', why: 'W2' } },
+  poolFor: function () { return [{ id: 'qa', t: 'civpro' }, { id: 'qb', t: 'civpro' }]; },
+  log: [],
+  startRace: function (t) { this.started = (this.started || 0) + 1; this.track = t; this.state = 'intro'; this.queue = []; this.mpRace = false; },
+  show: function () {},
+  finish: function () { this.raceT = 42.5; this.finalPlace = 1; this.log = [{ ok: false, q: { id: 'qa', q: 'Q', a: 'A', why: 'W' } }]; }
+};
+global.document = {
+  getElementById: function (id) { return id === 'results' ? { appendChild: function () {} } : null; },
+  createElement: function () { return { id: '' }; }
+};
+global.DDUI.results = { decorate: function () { decorated++; } };
+global.DDUI.mpresults = { render: function () { this.show = function (data) { shown = data; }; }, show: function (data) { shown = data; } };
+room.role = 'host'; room.on = true; room.code = 'BCDF'; room.hostId = 'host'; room.peerId = 'host'; room.selfId = 'host';
+room.nonces = { host: 11, g1: 22 }; room.laps = 3; room.subjects = []; room.budgets = null; room.privateRoom = true;
+room.players = [{ id: 'host', name: 'Host', color: '#111111' }, { id: 'g1', name: 'Guest', color: '#222222' }];
+room.conns = { g1: { send: function (m) { wire.push(JSON.parse(JSON.stringify(m))); }, close: function () {} } };
+mp.start({ subjects: ['civpro'], laps: 2 });
+assert.equal(global.DD.started, 1);
+assert.equal(global.DD.mpRace, true);
+assert.equal(global.DD.state, 'count');
+assert.equal(global.DD.LAPS, 2);
+assert.equal(global.DD.track.id, 'civpro');
+assert.ok(global.DD.countT > 2 && global.DD.countT < 4);
+assert.deepEqual(global.DD.queue.map(function (item) { return item.q.id; }), ['qa', 'qb']);
+assert.deepEqual(seeds[0].subjects, ['civpro']);
+assert.equal(seeds[0].count, 8);
+var startMsg = wire.filter(function (m) { return m.type === 'start'; })[0];
+var roomMsg = wire.filter(function (m) { return m.type === 'room'; })[0];
+assert.equal(startMsg.qseed, mp._hashJoin('BCDF', { host: 11, g1: 22 }));
+assert.equal(startMsg.track, 'civpro');
+assert.equal(startMsg.laps, 2);
+assert.deepEqual(roomMsg.subjects, ['civpro']);
+var hostIds = global.DD.queue.map(function (item) { return item.q.id; });
+room.role = 'guest'; room.on = true; room.hostId = 'host'; room.selfId = 'g1'; room.peerId = 'g1';
+room.nonces = { host: 11, g1: 22 }; room.budgets = null;
+room.players = [{ id: 'host', name: 'Host' }, { id: 'g1', name: 'Guest' }];
+mp._ingest('host', roomMsg);
+mp._ingest('host', startMsg);
+assert.equal(global.DD.started, 2);
+assert.equal(global.DD.mpRace, true);
+assert.equal(global.DD.state, 'count');
+assert.deepEqual(global.DD.queue.map(function (item) { return item.q.id; }), hostIds);
+assert.equal(seeds[1].seed, seeds[0].seed);
+room.role = 'host'; room.on = true; room.selfId = 'host'; room.hostId = 'host';
+room.players = [{ id: 'host', name: 'Host', color: '#111111' }, { id: 'g1', name: 'Guest', color: '#222222' }];
+room.conns = { g1: { send: function (m) { wire.push(m); }, close: function () {} } };
+global.DD.mpRace = true;
+global.DD.finish();
+var fin = wire.filter(function (m) { return m.type === 'finish'; }).pop();
+assert.equal(fin.t, 42.5);
+assert.equal(fin.place, 1);
+assert.equal(fin.correct, 0);
+assert.ok(decorated > 0);
+assert.equal(shown.players.length, 2);
+assert.equal(shown.missed.length, 1);
+var relayedFin = [];
+room.conns = { g1: { send: function () {}, close: function () {} }, g2: { send: function (m) { relayedFin.push(m); }, close: function () {} } };
+mp._ingest('g1', { type: 'finish', t: 33, place: 2, correct: 3 });
+assert.equal(room.finishes.g1.place, 2);
+assert.equal(relayedFin[0].from, 'g1');
+room.role = 'guest'; room.on = true; room.hostId = 'host'; room.selfId = 'g1'; room.finishes = {};
+mp._ingest('host', { type: 'finish', t: 30, place: 2, correct: 4, from: 'g2' });
+assert.equal(room.finishes.g2.correct, 4);
+assert.equal(room.finishes.host, undefined);
+mp._ingest('host', { type: 'finish', t: 28, place: 1, correct: 5 });
+assert.equal(room.finishes.host.place, 1);
+room.role = 'guest'; room.on = true; room.code = 'BCDF'; room.hostId = 'host'; room.selfId = 'g1';
+room.nonces = { host: 11, g1: 22 }; room.conns = { host: { send: function () {}, close: function () {} } };
+mp._ingest('host', { type: 'start', seed: 1, t0: Date.now() + 3000, track: 'civpro', laps: 2, qseed: 1 });
+assert.equal(room.on, false);
 console.log('net engine ok');

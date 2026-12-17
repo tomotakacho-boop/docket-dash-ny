@@ -45,6 +45,7 @@ DD.buildQueue = function buildQueue(t) {
   return out;
 }
 DD.startRace = function startRace(t, daily) {
+  DD.mpRace = false;
   if (DD.track !== t || !DD.world || DD.live.driver !== (DD.save.driver || 'owl')) DD.buildWorld(t);
   DD.raceDaily = !!daily; DD.reviewList = null; DD.slipT = 0; DD.attacks = 0; DD.incomingT = 0; DD.spinP = 0; DD.trick = false;
   DD.dist = -30; DD.d = .3; DD.speed = 0; DD.boostT = 0; DD.stunT = 0; DD.steerV = 0; DD.driftDir = 0; DD.driftT = 0; DD.hop = 0; DD.slip = 0; DD.raceT = 0; DD.gateIdx = 0; DD.padIdx = 0; DD.qPtr = 0; DD.streak = 0; DD.items = []; DD.log = []; DD.cur = null; DD.lastLap = 1; DD.finT = 0; DD.bagels = 0; DD.finalPlace = 0; DD.airT = -1; DD.jumpIdx = 0; DD.seen.clear(); DD.live.bagels.forEach(b => b.gone = false);

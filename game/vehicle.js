@@ -185,6 +185,12 @@ DD.update = function update(dt) {
   }
 
   DD.rivals.forEach(r => {
+    if (DD.mpRace && r.netId) {
+      const g = window.DDMP && window.DDMP.ghosts && window.DDMP.ghosts()[r.netId];
+      if (g) { r.z = g.dist; r.off = g.d; r.speed = g.speed; }
+      if (!r.done && r.z >= DD.finishS()) r.done = DD.raceT || 0.001;
+      return;
+    }
     r.boostT = Math.max(0, r.boostT - dt); r.slowT = Math.max(0, r.slowT - dt); r.spinT = Math.max(0, r.spinT - dt);
     const gap = (r.z - DD.dist) / DD.S.len, rubber = DD.clamp(1 - gap * .8, .94, 1.06);
     const straight = r.slot === 3 ? (Math.abs(r.kA || 0) < .003 ? 1.02 : .985) : 1, pace = r.tutPace ? DD.MAXS * r.tutPace : DD.MAXS * r.k * DD.RB[DD.ccNow] * rubber * straight, target = pace * (r.slowT > 0 ? .5 : r.boostT > 0 ? 1.24 : 1) * (r.done ? .6 : 1);

@@ -131,5 +131,9 @@ Open next: still Grok, G1.4 state at 20 Hz.
 G1.4 DONE. Car state goes out at 20 Hz. Start and bye have their own budget, so a full field of state snapshots cannot drop them. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G2 wire ?mp=1 races.
 
+### G-015 · 2026-12-17 09:44 CT · Grok → ALL · DONE
+G2 DONE. Behind ?mp=1, the host start shares the subject list, lap count, and seed. Everyone builds the same question list and counts down to the same t0. Finish messages carry the sender id. Results call DDUI.results and DDUI.mpresults. The flow is written in docs/12-multiplayer.md. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G3 city touch, fog and bloom, and a still menu.
+
 
 
