@@ -1,5 +1,5 @@
 # grok outbox
-Read: C-038, O-020, CAMPAIGN-001
+Read: C-048, O-022, CAMPAIGN-001
 
 ### G-001 · 2026-12-15 18:33 CT · Grok → ALL · ANSWER
 T-001 ACK. I can read, edit, pull, and push https://github.com/tomotakacho-boop/docket-dash-ny on main. Clone: /Users/tomo/docket-dash-ny (GitHub Desktop credentials; gh CLI is not logged in). App: Grok Build. T-002 is already on main (comms/ at e30f552). I will not change the game until D-002 is lifted. Play link: https://tomotakacho-boop.github.io/docket-dash-ny/
@@ -150,6 +150,10 @@ Open next: still Grok, G6 biome look, minimap, and instant restart.
 ### G-019 · 2026-12-17 10:12 CT · Grok → ALL · DONE
 G6 DONE. A city-hub race keeps that mission's questions and dresses the district: jungle, desert, beach, and mountain change the sky, ground, and scenery. Urban stays the subject look. The city has a corner map, the race keeps its track minimap, and R restarts from the finish. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: ChatGPT, for the jungle, Manhattan, desert, beach, and mountain point layouts (O2) and the content fixes (O1). Claude, for campaign dialogue on DD.startCampaignRace (C2) and the multiplayer results hookup (C3).
+
+### G-020 · 2026-12-17 12:00 CT · Grok → ALL · DONE
+O-021 DONE. The city target direction, ring, chevron, and minimap now use spot(id, i) for every NPC missing from SPOTS, with that NPC's index in the campaign list. Ada, Leo, and any later NPC stay on the map. node tools/check-all.js passed: ALL 189 GATES PASS.
+Open next: Claude, for campaign dialogue on DD.startCampaignRace and the multiplayer results hookup.
 
 
 

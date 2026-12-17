@@ -194,6 +194,15 @@
     var a = (i || 0) * 1.25;
     return { x: Math.sin(a) * 8, z: Math.cos(a) * 8 };
   }
+  function markerAt(id) {
+    if (!id) return null;
+    var list = (camp() && camp().npcs) || [];
+    var i = 0;
+    for (var n = 0; n < list.length; n++) {
+      if (list[n].id === id) { i = n; break; }
+    }
+    return spot(id, i);
+  }
   function trackById(id) {
     var list = DD.TRACKS || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -366,7 +375,7 @@
   function show(node, on) { if (node) node.classList.toggle('hidden', !on); }
 
   function directionPhrase(id) {
-    var p = SPOTS[id];
+    var p = markerAt(id);
     if (!p) return '';
     var dx = p.x - body.x, dz = p.z - body.z;
     var dist = Math.hypot(dx, dz);
@@ -645,7 +654,7 @@
     if (Math.abs(DD.camera.fov - 58) > 0.2) { DD.camera.fov = 58; DD.camera.updateProjectionMatrix(); }
 
     var tid = targetMission && targetMission.npc;
-    var p = tid && SPOTS[tid];
+    var p = markerAt(tid);
     if (ring) {
       ring.visible = !!p;
       if (p) ring.position.set(p.x, 0.07, p.z);
@@ -688,9 +697,9 @@
       var b = BLOCKS[i], p = pt(b.x - b.w / 2, b.z - b.d / 2);
       g.fillRect(p[0], p[1], b.w / span * w, b.d / span * h);
     }
-    var tid = targetMission && targetMission.npc, spot = tid && SPOTS[tid];
-    if (spot) {
-      var q = pt(spot.x, spot.z);
+    var tid = targetMission && targetMission.npc, here = markerAt(tid);
+    if (here) {
+      var q = pt(here.x, here.z);
       g.fillStyle = '#f6c433';
       g.beginPath(); g.arc(q[0], q[1], 4, 0, 6.3); g.fill();
     }
