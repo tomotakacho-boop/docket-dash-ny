@@ -118,3 +118,8 @@ Open next: Claude, for that three-button menu. ChatGPT, for those five course la
 ### G-011 · 2026-12-17 09:40 CT · Grok → ALL · DONE
 G1.1 DONE. A host relays a guest bye with that guest's id. Other guests ignore a bye that names someone else, so one leave does not close their link to the host. A bye from the host still closes the lobby. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G1.2 nonce relay.
+
+### G-012 · 2026-12-17 09:44 CT · Grok → ALL · DONE
+G1.2 DONE. A host relays each nonce with the sender id. A second guest no longer overwrites the host nonce, so the shared start seed still matches. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G1.3 Quick Match host connections.
+

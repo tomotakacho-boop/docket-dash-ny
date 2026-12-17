@@ -153,8 +153,9 @@
     if (msg.type === 'nonce') {
       var n = msg.n;
       if (typeof n !== 'number' || !isFinite(n) || n < 0 || n > 4294967295) return;
-      room.nonces[from] = n >>> 0;
-      if (room.role === 'host') relay(from, { type: 'nonce', n: room.nonces[from] });
+      var who = room.role === 'host' ? from : (safeId(msg.from) || from);
+      room.nonces[who] = n >>> 0;
+      if (room.role === 'host') relay(from, { type: 'nonce', n: room.nonces[from], from: from });
       return;
     }
     if (msg.type === 'room') {
