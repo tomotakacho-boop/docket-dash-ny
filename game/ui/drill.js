@@ -25,7 +25,16 @@
   function saveKey() { return root.DD && root.DD.KEY || KEY; }
   function examKey() { try { if (root.DD && typeof root.DD.packKey === 'function') return root.DD.packKey('exam'); } catch (e) {} return EXAM; }
   function activeSubjects() {
-    try { var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active(); if (p && Array.isArray(p.subjects) && p.subjects.length) return p.subjects.map(function (s) { return s.id; }); } catch (e) {}
+    var id = packId();
+    try {
+      var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active();
+      if (id !== 'bar-ny' && p && Array.isArray(p.subjects) && p.subjects.length) return p.subjects.map(function (s) { return s.id; });
+      if (id !== 'bar-ny') {
+        var seen = {}, out = [];
+        questionsNow().forEach(function (q) { if (q && q.t && !seen[q.t]) { seen[q.t] = 1; out.push(q.t); } });
+        if (out.length) return out;
+      }
+    } catch (e) {}
     return SUBJECTS.slice();
   }
   function subjectName(id) {

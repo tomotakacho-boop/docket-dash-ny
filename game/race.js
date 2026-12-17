@@ -19,10 +19,29 @@ DD.gateS = i => Math.floor(i / DD.GPL) * DD.S.len + DD.live.boxes[i % DD.GPL].s;
 DD.padS = i => DD.live.pads.length ? Math.floor(i / DD.live.pads.length) * DD.S.len + DD.live.pads[i % DD.live.pads.length].s : 1e12;
 DD.finishS = () => DD.LAPS * DD.S.len;
 DD.shuffle = function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+DD.packSubjects = function packSubjects() {
+  const pack = typeof DD.packId === 'function' ? DD.packId() : 'bar-ny';
+  if (!pack || pack === 'bar-ny') return null;
+  try {
+    const p = window.DDPacks && DDPacks.active && DDPacks.active();
+    if (p && p.id === pack && p.subjects && p.subjects.length) return p.subjects.map(s => s.id);
+  } catch (e) {}
+  return null;
+};
+DD.subjectName = function subjectName(id) {
+  if (DD.SUBJECT && DD.SUBJECT[id]) return DD.SUBJECT[id];
+  try {
+    const p = window.DDPacks && DDPacks.active && DDPacks.active();
+    const s = p && p.subjects && p.subjects.find(x => x.id === id);
+    if (s) return s.label || s.short || id;
+  } catch (e) {}
+  return id || '';
+};
 DD.poolFor = function poolFor(t) {
   const enabled = typeof DD.enabledSubjects === 'function' ? DD.enabledSubjects() : null;
+  const subs = DD.packSubjects();
   const pack = typeof DD.packId === 'function' ? DD.packId() : 'bar-ny';
-  return DD.D.questions.filter(q => (enabled ? enabled.indexOf(q.t) >= 0 : true) && (pack !== 'bar-ny' || t.id === 'mixed' || q.t === t.id));
+  return DD.D.questions.filter(q => (enabled ? enabled.indexOf(q.t) >= 0 : true) && (subs ? subs.indexOf(q.t) >= 0 : true) && (pack !== 'bar-ny' || t.id === 'mixed' || q.t === t.id));
 };
 DD.prio = function prio(q) { const r = DD.save.q[q.id]; if (!r) return 2; const due = DD.isDue(r); return r.w && due ? 0 : due ? 1 : r.w ? 3 : 4; }
 DD.byId = {};
@@ -30,7 +49,8 @@ DD.D.questions.forEach(q => DD.byId[q.id] = q);
 DD.dueList = () => DD.D.questions.filter(q => DD.isDue(DD.save.q[q.id])).sort((a, b) => DD.prio(a) - DD.prio(b));
 DD.dailyIds = function dailyIds() {
   const t = DD.today(), N = DD.GPL * DD.LAPS; if (DD.save.daily && DD.save.daily.day === t && DD.save.daily.ids && DD.save.daily.ids.every(id => DD.byId[id])) return DD.save.daily.ids;
-  const all = DD.shuffle(DD.D.questions.slice()), A = all.filter(q => DD.isDue(DD.save.q[q.id])).sort((a, b) => DD.prio(a) - DD.prio(b)), B = all.filter(q => !DD.save.q[q.id]), C = all.filter(q => DD.save.q[q.id] && !DD.isDue(DD.save.q[q.id]));
+  const subs = DD.packSubjects();
+  const all = DD.shuffle(DD.D.questions.filter(q => !subs || subs.indexOf(q.t) >= 0)), A = all.filter(q => DD.isDue(DD.save.q[q.id])).sort((a, b) => DD.prio(a) - DD.prio(b)), B = all.filter(q => !DD.save.q[q.id]), C = all.filter(q => DD.save.q[q.id] && !DD.isDue(DD.save.q[q.id]));
   const pick = [].concat(A.slice(0, 6), B.slice(0, 4), C.slice(0, 2)); for (const src of [A, B, C]) for (const q of src) if (pick.length < N && !pick.includes(q)) pick.push(q);
   DD.save.daily = {day:t, ids:DD.shuffle(pick.slice(0, N)).map(q => q.id), done:false}; DD.persist(); return DD.save.daily.ids;
 }
@@ -74,7 +94,8 @@ DD.present = function present(q, first, tag) {
 DD.askQuestion = function askQuestion() {
   const item = DD.queue[DD.qPtr]; if (!item) return;
   const q = item.q, first = !DD.seen.has(q.id); DD.seen.add(q.id);
-  const tag = 'Question ' + (DD.qPtr + 1) + ' of ' + DD.GPL * DD.LAPS + ' · ' + DD.SUBJECT[q.t] + (first ? '' : ' · rematch');
+  try { if (window.DDUI && DDUI.confidence && DDUI.confidence.setQid) DDUI.confidence.setQid(q.id); } catch (e) {}
+  const tag = 'Question ' + (DD.qPtr + 1) + ' of ' + DD.GPL * DD.LAPS + ' · ' + DD.subjectName(q.t) + (first ? '' : ' · rematch');
   if (!(DD.quizGate && DD.ui && typeof DD.ui.askQuestion === 'function')) return DD.present(q, first, tag);
   DD.quizT = 0; DD.state = 'quiz'; DD.keys.left = DD.keys.right = DD.keys.brake = DD.keys.drift = false; DD.driftDir = 0; DD.driftT = 0; DD.steerV = 0; DD.hop = 0; DD.slip = 0; DD.airT = -1;
   DD.quizGate.ask(q, res => {
@@ -93,7 +114,7 @@ DD.startReview = function startReview(list, counts, back) {
 }
 DD.reviewNext = function reviewNext() {
   if (!DD.reviewList || DD.reviewI >= DD.reviewList.length) return DD.endReview();
-  const q = DD.reviewList[DD.reviewI++]; DD.present(q, true, 'Review ' + DD.reviewI + ' of ' + DD.reviewList.length + ' · ' + DD.SUBJECT[q.t]);
+  const q = DD.reviewList[DD.reviewI++]; DD.present(q, true, 'Review ' + DD.reviewI + ' of ' + DD.reviewList.length + ' · ' + DD.subjectName(q.t));
 }
 DD.endReview = function endReview() {
   DD.reviewList = null; DD.cur = null; DD.show('#quiz', false);
@@ -112,7 +133,10 @@ DD.answer = function answer(i) {
     if (DD.vehicleV2 && window.DDSRS && !DD.reviewList) {
       const grade = ok ? (quick ? 'easy' : 'good') : 'again';
       let examDay; try { const examKey = (typeof DD.packKey === 'function') ? DD.packKey('exam') : 'docketdash.exam'; const raw = localStorage.getItem(examKey); if (raw) examDay = Math.floor(Date.parse(raw + 'T00:00:00Z') / 864e5); } catch (e) {}
-      const next = DDSRS.review(DDSRS.migrate(s), grade, DD.today(), Number.isFinite(examDay) ? {examDay} : {});
+      const opts = {};
+      if (Number.isFinite(examDay)) opts.examDay = examDay;
+      try { const conf = window.DDUI && DDUI.confidence && DDUI.confidence.take && DDUI.confidence.take(q.id); if (conf) opts.conf = conf; } catch (e) {}
+      const next = DDSRS.review(DDSRS.migrate(s), grade, DD.today(), opts);
       const seen = s.s, correct = s.c;
       Object.assign(s, next); s.s = seen; s.c = correct; s.w = !ok; s.m = next.reps || 0;
     } else if (DD.cur.first) DD.schedule(s, ok);
@@ -120,7 +144,7 @@ DD.answer = function answer(i) {
   }
   DD.persist();
   }
-  if (!tut && !DD.reviewList) DD.log.push({q, ok, first:DD.cur.first, rematch:!DD.cur.first, chose:DD.cur.opts[i].text});
+  if (!tut && !DD.reviewList) DD.log.push({q, ok, first:DD.cur.first, rematch:!DD.cur.first, chose:DD.cur.opts[i].text, t: q.t, ms: Math.max(0, Math.round((DD.quizT || 0) * 1000))});
   DD.ansBtns.forEach((b, j) => { b.disabled = true; b.classList.add(j === okI ? 'right' : j === i ? 'wrong' : 'dim'); if (j === okI) b.firstElementChild.textContent = '✓'; else if (j === i) b.firstElementChild.textContent = '✗'; });
   if (!DD.reviewList) DD.qPtr++; DD.cur.ok = ok;
   let head;
@@ -218,7 +242,7 @@ DD.finish = function finish() {
     const row = id => { const q = DD.byId[id], st = stat[id], picks = DD.log.filter(x => x.q.id === id && !x.ok).map(x => x.chose);
       const r = DD.el('div', 'rep'); r.append(DD.el('span', 'chip ' + (st === 'missed' ? 'miss' : st === 'recovered' ? 'rec' : 'ok'), st === 'missed' ? 'Review' : st === 'recovered' ? 'Recovered' : 'First try'));
       const b = DD.el('div'); b.append(DD.el('h4', '', q.q), DD.el('p', '', (q.app ? '' : q.a + '. ') + q.why));
-      const sr = DD.el('p', 'src', DD.SUBJECT[q.t] + ' · '), a = DD.el('a', '', q.src); a.href = q.url; a.target = '_blank'; a.rel = 'noopener'; sr.append(a); b.append(sr);
+      const sr = DD.el('p', 'src', DD.subjectName(q.t) + ' · '), a = DD.el('a', '', q.src); a.href = q.url; a.target = '_blank'; a.rel = 'noopener'; sr.append(a); b.append(sr);
       if (q.x) { const ul = DD.el('ul', 'opts'); const li = (mark, cls, text, note, mine) => { const i = DD.el('li', cls); i.append(DD.el('b', '', mark), DD.el('span', '', text)); if (mine) i.append(DD.el('em', '', 'your answer')); if (note) i.append(DD.el('small', '', note)); ul.append(i); };
         li('✓', 'yes', q.a, '', false); q.d.forEach((d, k) => li('✗', 'no', d, q.x[k], picks.includes(d)));
         if (st === 'first') b.append(ul); else { const dt = DD.el('details', 'whynot'); dt.open = true; dt.append(DD.el('summary', '', 'Why the other options are wrong'), ul); b.append(dt); } }

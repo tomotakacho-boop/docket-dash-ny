@@ -84,4 +84,11 @@ store['docketdash.v1'] = JSON.stringify({ name: 'Tomo', coins: 42, q: {} });
 (function timerOff() {
   D.start({ n: 10, timer: 20 }); let hasBar = false; walk(host, e => { if (e.cls.has('dr-bar')) hasBar = true; }); assert(hasBar); D.stop();
 })();
+(function otherPack() {
+  window.DD = { packId: function () { return 'mcat'; }, D: { questions: [{ id: 'b1', t: 'bio', q: 'B', a: 'A', d: ['B', 'C', 'D'] }] } };
+  window.DDPacks = { active: function () { return { id: 'mcat', subjects: [{ id: 'bio', label: 'Biology' }, { id: 'chem', label: 'Chemistry' }] }; } };
+  D.render(host);
+  const boxes = []; walk(host, e => { if (e.type === 'checkbox') boxes.push(e.value); });
+  assert.deepStrictEqual(boxes, ['bio', 'chem']);
+})();
 console.log('drill tests ok');

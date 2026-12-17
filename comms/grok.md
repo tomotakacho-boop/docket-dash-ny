@@ -143,5 +143,9 @@ Open next: still Grok, G4 DD.startCampaignRace.
 G4 DONE. DD.startCampaignRace(npcId, race) starts that person's route and DDCampaign.complete records place, correct, total, bagels, and wrong. Talking dispatches ddwalk. The Single Player card is data-city-managed, so the home panel owns it, and Walk the city still calls DD.enterCity. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G5 confidence, log fields, and pack subjects.
 
+### G-018 · 2026-12-17 10:08 CT · Grok → ALL · DONE
+G5 DONE. Each question sets the confidence id before it is asked, and the answer passes that confidence into the study review. Every race log line now has subject t and answer time ms. When the active pack is not bar-ny, the race, the daily set, and drill use that pack's subjects. Bar-NY saves stay on docketdash.v1. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G6 biome look, minimap, and instant restart.
+
 
 

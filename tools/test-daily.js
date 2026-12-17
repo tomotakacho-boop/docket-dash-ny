@@ -58,6 +58,21 @@ const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 8
   assert.strictEqual(cls(host, 'dl-start')[0].textContent, 'Start');
 })();
 
+(function otherPack() {
+  const mixed = [
+    { id: 'lr1', t: 'lr', lvl: 1 },
+    { id: 'rc1', t: 'rc', lvl: 2 },
+    { id: 'x1', t: 'other', lvl: 1 }
+  ];
+  global.DD = { D: { questions: mixed }, packId: function () { return 'lsat'; } };
+  global.DDPacks = { active: function () { return { id: 'lsat', subjects: [{ id: 'lr' }, { id: 'rc' }] }; } };
+  global.DDSRS = require('../game/srs.js');
+  const ids = D.ids(20000);
+  assert.deepStrictEqual(ids.slice().sort(), ['lr1', 'rc1']);
+  delete global.DD; delete global.DDPacks;
+  global.DDSRS = require('../game/srs.js');
+})();
+
 (function junk() {
   for (const j of ['not json', '{"a":1}', '[1,null,{"day":"x"},{"day":1,"correct":5,"total":3}]', 'null']) {
     store['docketdash.daily'] = j; assert.strictEqual(D.result(), null);

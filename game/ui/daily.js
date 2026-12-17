@@ -27,11 +27,20 @@
     return h >>> 0;
   }
 
+  function packSubjects() {
+    if (activePackId() === 'bar-ny') return [];
+    try {
+      if (root.DD && typeof root.DD.packSubjects === 'function') { var own = root.DD.packSubjects(); if (own && own.length) return own; }
+      var p = root.DDPacks && root.DDPacks.active && root.DDPacks.active();
+      if (p && p.subjects && p.subjects.length) return p.subjects.map(function (s) { return s.id; });
+    } catch (e) {}
+    return [];
+  }
   function ids(day) {
     var srs = root.DDSRS, pool = poolNow();
     if (!srs || !srs.buildSeeded || !pool.length) return [];
     try {
-      var order = srs.buildSeeded(pool, [], seedForDay(day), COUNT), lvl = {};
+      var order = srs.buildSeeded(pool, packSubjects(), seedForDay(day), COUNT), lvl = {};
       pool.forEach(function (q) { if (q && typeof q === 'object') lvl[q.id] = (q.lvl >= 1 && q.lvl <= 3) ? q.lvl : 2; });
       return order.map(function (id, i) { return { id: id, i: i }; })
         .sort(function (a, b) { return (lvl[a.id] || 2) - (lvl[b.id] || 2) || a.i - b.i; })
