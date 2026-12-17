@@ -53,7 +53,7 @@ r = C.complete('mara', { place: 5, correct: 5, total: 8 }); assert.strictEqual(r
 // locked person cannot complete
 r = C.complete('sol', { place: 1, correct: 10, total: 10 }); assert.strictEqual(r.passed, false); assert(!C.state().results['redline-01']);
 // full run to the end
-['imani', 'imani', 'sol', 'sol', 'bea', 'bea', 'kenji'].forEach(id => assert.strictEqual(C.complete(id, { place: 1, correct: 20, total: 20 }).passed, true, id));
+['imani', 'imani', 'ada', 'leo', 'sol', 'sol', 'bea', 'bea', 'kenji'].forEach(id => assert.strictEqual(C.complete(id, { place: 1, correct: 20, total: 20 }).passed, true, id));
 let last = C.complete('kenji', { place: 1, correct: 15, total: 15 });
 assert.strictEqual(last.passed, true); assert.strictEqual(last.chapterDone, true); assert.strictEqual(last.next, null); assert.strictEqual(C.nextHint(), null); assert.deepStrictEqual(C.available(), []);
 

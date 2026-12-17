@@ -6,20 +6,25 @@
   var DISTRICTS = [
     { id: 'boroughs', name: 'Borough Circuit', biome: 'urban', course: 'city', description: 'A compact city hub links the first neighborhood routes.', hub: true },
     { id: 'canopy', name: 'Canopy Run', biome: 'jungle', course: 'jungle', description: 'Humid switchbacks, old stone, and a river crossing.' },
+    { id: 'manhattan', name: 'Manhattan Grid', biome: 'manhattan', course: 'manhattan', description: 'Long avenues meet tight cross streets and a diagonal boulevard.' },
     { id: 'redline', name: 'Redline Flats', biome: 'desert', course: 'desert', description: 'Open sightlines, hard braking zones, and a dry lakebed.' },
     { id: 'coast', name: 'Tideway', biome: 'coast', course: 'beach', description: 'Cliffside sweepers above a working harbor.' },
     { id: 'summit', name: 'Summit Pass', biome: 'mountain', course: 'mountain', description: 'A long climb followed by a technical descent.' }
   ];
   var MISSIONS = [
     { id: 'boroughs-01', district: 'boroughs', npc: 'mara', title: 'First Shift', track: 'civpro', questions: 6, requires: [],
-      brief: 'Learn the route and bring back a clean first result.', pass: { place: 6, accuracy: 0.50 }, stars: [{ accuracy: 0.50 }, { accuracy: 0.75 }, { place: 3, accuracy: 0.90 }] },
+      brief: 'Follow the broad city bends and bring back a clean first result.', pass: { place: 6, accuracy: 0.50 }, stars: [{ accuracy: 0.50 }, { accuracy: 0.75 }, { place: 3, accuracy: 0.90 }] },
     { id: 'boroughs-02', district: 'boroughs', npc: 'mara', title: 'The Long Block', track: 'contracts', questions: 8, requires: ['boroughs-01'],
       brief: 'Hold a line through the financial district and keep your answers sharp.', pass: { place: 5, accuracy: 0.55 }, stars: [{ accuracy: 0.55 }, { place: 4, accuracy: 0.75 }, { place: 2, accuracy: 0.90 }] },
     { id: 'canopy-01', district: 'canopy', npc: 'imani', title: 'Greenway Trial', track: 'property', questions: 8, requires: ['boroughs-02'],
-      brief: 'Take the jungle route without giving away too much time in the bends.', pass: { place: 5, accuracy: 0.60 }, stars: [{ accuracy: 0.60 }, { place: 4, accuracy: 0.80 }, { place: 2, accuracy: 0.90 }] },
+      brief: 'Drift through the canopy bends and keep enough speed for the climb.', pass: { place: 5, accuracy: 0.60 }, stars: [{ accuracy: 0.60 }, { place: 4, accuracy: 0.80 }, { place: 2, accuracy: 0.90 }] },
     { id: 'canopy-02', district: 'canopy', npc: 'imani', title: 'River Cut', track: 'evidence', questions: 10, requires: ['canopy-01'],
       brief: 'A technical route rewards consistency over risky shortcuts.', pass: { place: 4, accuracy: 0.60 }, stars: [{ accuracy: 0.60 }, { place: 3, accuracy: 0.80 }, { place: 1, accuracy: 0.90 }] },
-    { id: 'redline-01', district: 'redline', npc: 'sol', title: 'Dry Lake Qualifier', track: 'torts', questions: 10, requires: ['canopy-02'],
+    { id: 'manhattan-01', district: 'manhattan', npc: 'ada', title: 'Avenue Run', track: 'ny', questions: 10, requires: ['canopy-02'],
+      brief: 'Brake before the cross streets and accelerate along the avenues.', pass: { place: 4, accuracy: 0.62 }, stars: [{ accuracy: 0.62 }, { place: 3, accuracy: 0.80 }, { place: 1, accuracy: 0.90 }] },
+    { id: 'manhattan-02', district: 'manhattan', npc: 'leo', title: 'Diagonal Dash', track: 'mixed', questions: 12, requires: ['manhattan-01'],
+      brief: 'Follow the diagonal boulevard through a sequence of tight turns.', pass: { place: 4, accuracy: 0.65 }, stars: [{ accuracy: 0.65 }, { place: 3, accuracy: 0.82 }, { place: 1, accuracy: 0.92 }] },
+    { id: 'redline-01', district: 'redline', npc: 'sol', title: 'Dry Lake Qualifier', track: 'torts', questions: 10, requires: ['manhattan-02'],
       brief: 'Carry speed across the flats, then brake early for the hairpins.', pass: { place: 4, accuracy: 0.65 }, stars: [{ accuracy: 0.65 }, { place: 3, accuracy: 0.80 }, { place: 1, accuracy: 0.90 }] },
     { id: 'redline-02', district: 'redline', npc: 'sol', title: 'Dust to Dust', track: 'crim', questions: 12, requires: ['redline-01'],
       brief: 'A full-length event tests both race pace and recall under pressure.', pass: { place: 3, accuracy: 0.65 }, stars: [{ accuracy: 0.65 }, { place: 2, accuracy: 0.80 }, { place: 1, accuracy: 0.92 }] },
@@ -35,6 +40,8 @@
   var NPCS = [
     { id: 'mara', name: 'Mara Velez', role: 'route steward', district: 'boroughs', greeting: 'The city circuit is open. Prove you can finish cleanly, then I will point you toward the next district.' },
     { id: 'imani', name: 'Imani Okafor', role: 'trail mechanic', district: 'canopy', greeting: 'The canopy route is fast only if you respect its corners. Bring back a solid result and I will show you the river cut.' },
+    { id: 'ada', name: 'Ada Mercer', role: 'avenue dispatcher', district: 'manhattan', greeting: 'Welcome to the grid. Brake early at the intersections and take the long avenues cleanly.' },
+    { id: 'leo', name: 'Leo Navarro', role: 'boulevard marshal', district: 'manhattan', greeting: 'Broadway cuts across the grid. Show me a clean diagonal run and I will clear your desert invitation.' },
     { id: 'sol', name: 'Sol Reyes', role: 'desert marshal', district: 'redline', greeting: 'Out here, speed is easy. Consistency is the hard part. Clear the qualifier to earn the longer event.' },
     { id: 'bea', name: 'Bea Chen', role: 'harbor captain', district: 'coast', greeting: 'The cliff road rewards patience. Earn your night invitation and the mountain crew will meet you.' },
     { id: 'kenji', name: 'Kenji Sato', role: 'summit champion', district: 'summit', greeting: 'You have made it to the final climb. Two events stand between you and the season title.' }

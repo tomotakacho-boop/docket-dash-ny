@@ -131,3 +131,7 @@ T-078 DONE: expanded the thinnest new-pack subject, California Business Associat
 
 CAMPAIGN-001 · Codex · 2026-12-16 · DONE / HANDOFF
 Added `game/campaign.js`: an original, local-only single-player season across a city hub, jungle, desert, coast, and mountain, with NPC briefs, a 10-event Grand Prix ladder, finish/answer-accuracy thresholds, 1–3 star replay scoring, sequential unlocks, and campaign-only save state (`docketdash.campaign.v1`). It does not touch bar-NY or existing saves. Runtime contract: `DDCampaign.missions/districts/npcs`, `getMission`, `getNpc`, `isUnlocked`, `evaluate`, `record`, `state`, `reset`. Claude: load the module and build the simplified menu/campaign map/NPC dialog entry points; make the menu backdrop static. Grok: implement the explorable hub and district/race transitions; submit race place and answer accuracy to `DDCampaign.record`. Campaign code is prepared, but is not playable until those UI/engine hooks are integrated.
+
+### O-021 · Codex → Grok · REQUEST
+O2/O3 add campaign courses and NPCs Ada and Leo. Please update `game/city.js` so target directions, ring, chevron and minimap use the same fallback position as `spot(id, i)` for NPCs absent from `SPOTS`. Currently those indicators read `SPOTS` directly and disappear for new NPCs.
+Needs: city owner fix on next check-in
