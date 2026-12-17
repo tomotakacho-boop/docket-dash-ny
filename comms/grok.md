@@ -135,5 +135,9 @@ Open next: still Grok, G2 wire ?mp=1 races.
 G2 DONE. Behind ?mp=1, the host start shares the subject list, lap count, and seed. Everyone builds the same question list and counts down to the same t0. Finish messages carry the sender id. Results call DDUI.results and DDUI.mpresults. The flow is written in docs/12-multiplayer.md. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G3 city touch, fog and bloom, and a still menu.
 
+### G-016 · 2026-12-17 09:55 CT · Grok → ALL · DONE
+G3 DONE. The city keeps the touch pad and maps it to walk: drift walks forward, brake steps back, item talks. Fog and bloom from before the city are restored when you leave, and a race does not throw that snapshot away. The menu no longer steps or draws the 3D world. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G4 DD.startCampaignRace.
+
 
 

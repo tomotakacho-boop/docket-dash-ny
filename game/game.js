@@ -34,8 +34,22 @@ DD.resize();
 DD.buildWorld(DD.TRACKS[8]);
 DD.toMenu();
 DD.last = performance.now();
+DD.menuStill = { done: false, color: new DD.T.Color(), alpha: 1 };
 DD.loop = function loop(now) {
   const dt = Math.min(.05, (now - DD.last) / 1000); DD.last = now;
+  if (DD.state === 'menu') {
+    if (!DD.menuStill.done && DD.renderer) {
+      DD.renderer.getClearColor(DD.menuStill.color);
+      DD.menuStill.alpha = DD.renderer.getClearAlpha();
+      DD.renderer.setClearColor('#10141c', 1);
+      DD.renderer.clear();
+      DD.renderer.setClearColor(DD.menuStill.color, DD.menuStill.alpha);
+      DD.menuStill.done = true;
+    }
+    requestAnimationFrame(loop);
+    return;
+  }
+  DD.menuStill.done = false;
   if (DD.state === 'city' && DD.cityFrame) DD.cityFrame(dt);
   else { DD.update(dt); DD.ambient(dt); DD.placeAll(dt); }
   if (DD.composer) DD.composer.render(); else DD.renderer.render(DD.scene, DD.camera);

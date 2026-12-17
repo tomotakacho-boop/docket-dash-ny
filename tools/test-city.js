@@ -57,6 +57,28 @@ b = { yaw: 0, yawVel: 0, vx: 0, vz: 0 };
 for (var k = 0; k < 6; k++) city.stepBody(b, { throttle: 0, yaw: 1 }, 1 / 60);
 assert(Math.abs(b.yaw) > 0.005 && Math.abs(b.yaw) < 0.35, 'yaw ' + b.yaw);
 
+var pad = city.walkInput({}, { drift: true, left: true }, false);
+assert.strictEqual(pad.throttle, 1);
+assert.strictEqual(pad.yaw, -1);
+assert.deepStrictEqual(city.walkInput({ ArrowUp: true }, { drift: true }, false), { throttle: 1, yaw: 0 });
+assert.deepStrictEqual(city.walkInput({ ArrowDown: true }, {}, true), { throttle: 0, yaw: 0 });
+var scene = { fog: 'menu-fog', background: 'menu-sky' };
+var bloom = { strength: 0.5, threshold: 0.8, radius: 0.3 };
+var snap = city.snapshotLook(scene, bloom);
+scene.fog = 'city-fog'; scene.background = 'city-sky';
+bloom.strength = 0.12; bloom.threshold = 0.86; bloom.radius = 0.4;
+city.applyLook(scene, bloom, snap);
+assert.strictEqual(scene.fog, 'menu-fog');
+assert.strictEqual(scene.background, 'menu-sky');
+assert.strictEqual(bloom.strength, 0.5);
+assert.strictEqual(bloom.threshold, 0.8);
+assert.strictEqual(bloom.radius, 0.3);
+var kept = city.snapshotLook({ fog: 'menu-fog', background: 'menu-sky' }, { strength: 0.5, threshold: 0.8, radius: 0.3 });
+scene.fog = 'race-fog';
+var second = city.snapshotLook(scene, bloom);
+assert.strictEqual(kept.fog, 'menu-fog');
+assert.strictEqual(second.fog, 'race-fog');
+
 camp.reset();
 assert.strictEqual(mem['docketdash.v1'], undefined);
 console.log('city hub: weighted walk, campaign door, five-npc chain');

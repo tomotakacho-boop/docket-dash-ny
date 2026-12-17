@@ -69,7 +69,46 @@
     return null;
   }
 
-  var logic = { accuracyFromLog: accuracyFromLog, stepBody: stepBody, nextMission: nextMission, openForNpc: openForNpc, walkSpeed: WALK };
+  function walkInput(held, keys, talkOpen) {
+    var throttle = 0, yawIn = 0;
+    if (talkOpen) return { throttle: 0, yaw: 0 };
+    held = held || {};
+    keys = keys || {};
+    if (held.ArrowUp || keys.drift) throttle += 1;
+    if (held.ArrowDown || keys.brake) throttle -= 1;
+    if (held.ArrowRight || keys.right) yawIn += 1;
+    if (held.ArrowLeft || keys.left) yawIn -= 1;
+    if (throttle > 1) throttle = 1;
+    if (throttle < -1) throttle = -1;
+    if (yawIn > 1) yawIn = 1;
+    if (yawIn < -1) yawIn = -1;
+    return { throttle: throttle, yaw: yawIn };
+  }
+
+  function snapshotLook(scene, bloom) {
+    if (!scene) return null;
+    return {
+      fog: scene.fog,
+      background: scene.background,
+      bloom: bloom ? { strength: bloom.strength, threshold: bloom.threshold, radius: bloom.radius } : null
+    };
+  }
+
+  function applyLook(scene, bloom, snap) {
+    if (!scene || !snap) return;
+    scene.fog = snap.fog;
+    scene.background = snap.background;
+    if (bloom && snap.bloom) {
+      bloom.strength = snap.bloom.strength;
+      bloom.threshold = snap.bloom.threshold;
+      bloom.radius = snap.bloom.radius;
+    }
+  }
+
+  var logic = {
+    accuracyFromLog: accuracyFromLog, stepBody: stepBody, nextMission: nextMission, openForNpc: openForNpc, walkSpeed: WALK,
+    walkInput: walkInput, snapshotLook: snapshotLook, applyLook: applyLook
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = logic;
 
   var doc = root.document, DD = root.DD;
@@ -250,7 +289,9 @@
         '#city-ui button,#city-dlg button{appearance:none;min-height:44px;min-width:44px;padding:10px 16px;font:inherit;font-weight:800;color:var(--paper);background:var(--asphalt);border:1px solid var(--edge-strong);border-radius:2px;cursor:pointer}',
         '#city-go{background:var(--taxi);color:var(--asphalt);border-color:var(--taxi)}',
         '#city-enter{min-height:64px}',
-        '@media (max-width:360px){#city-ui{left:8px;right:8px;bottom:8px;max-width:none}#city-dlg{left:8px;right:8px;width:auto}}'
+        '@media (pointer:coarse){#city-ui,#city-dlg{bottom:112px}}',
+        '@media (max-width:360px){#city-ui{left:8px;right:8px;max-width:none}#city-dlg{left:8px;right:8px;width:auto}}',
+        '@media (max-width:360px) and (pointer:fine){#city-ui,#city-dlg{bottom:8px}}'
       ].join('');
       (doc.head || doc.documentElement).appendChild(css);
       styleOn = true;
@@ -260,7 +301,7 @@
     nextEl = el('p'); nextEl.id = 'city-next'; nextEl.setAttribute('role', 'status'); nextEl.setAttribute('aria-live', 'polite');
     dirEl = el('p'); dirEl.id = 'city-dir';
     noteEl = el('p'); noteEl.id = 'city-note'; noteEl.setAttribute('role', 'status'); noteEl.setAttribute('aria-live', 'polite');
-    hintEl = el('p', '', 'Arrow keys walk. E talks. Esc steps back.'); hintEl.id = 'city-hint';
+    hintEl = el('p', '', 'Arrows or the touch pad walk. Item or E talks. Esc steps back.'); hintEl.id = 'city-hint';
     talkBtn = el('button', '', 'Talk'); talkBtn.id = 'city-talk'; talkBtn.type = 'button';
     talkBtn.addEventListener('click', function () { openNearest(); });
     var leave = el('button', '', 'Back to menu'); leave.type = 'button';
@@ -408,22 +449,33 @@
 
   function pushScene() {
     if (saved || !DD.scene) return;
-    saved = {
-      fog: DD.scene.fog,
-      background: DD.scene.background,
-      bloom: DD.bloom ? { strength: DD.bloom.strength, threshold: DD.bloom.threshold, radius: DD.bloom.radius } : null
-    };
+    saved = logic.snapshotLook(DD.scene, DD.bloom);
   }
   function popScene() {
     if (!saved || !DD.scene) { saved = null; return; }
-    DD.scene.fog = saved.fog;
-    DD.scene.background = saved.background;
-    if (DD.bloom && saved.bloom) {
-      DD.bloom.strength = saved.bloom.strength;
-      DD.bloom.threshold = saved.bloom.threshold;
-      DD.bloom.radius = saved.bloom.radius;
-    }
+    logic.applyLook(DD.scene, DD.bloom, saved);
     saved = null;
+  }
+  var TOUCH_WALK = { left: 'LEFT', right: 'RIGHT', item: 'TALK', drift: 'WALK', brake: 'BACK' };
+  function labelTouch(on) {
+    if (!doc.querySelectorAll) return;
+    var buttons = doc.querySelectorAll('#touch button');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i], k = b.getAttribute('data-k');
+      if (on) {
+        if (!b.getAttribute('data-race-label')) b.setAttribute('data-race-label', b.textContent);
+        if (TOUCH_WALK[k]) b.textContent = TOUCH_WALK[k];
+      } else if (b.getAttribute('data-race-label')) b.textContent = b.getAttribute('data-race-label');
+    }
+  }
+  function bindTouch() {
+    if (bindTouch.done || !doc.querySelector) return;
+    bindTouch.done = true;
+    var item = doc.querySelector('#touch button[data-k="item"]');
+    if (!item) return;
+    item.addEventListener('pointerdown', function () {
+      if (DD.state === 'city' && !talkOpen) openNearest();
+    });
   }
 
   function hideRaceChrome() {
@@ -438,6 +490,7 @@
     if (group) group.visible = false;
     if (DD.world) DD.world.visible = true;
     popScene();
+    labelTouch(false);
     if (DD.cv && savedLabel) DD.cv.setAttribute('aria-label', savedLabel);
     DD.cityRace = false;
     DD.cityMission = null;
@@ -450,7 +503,9 @@
     closeTalk();
     show(ui, false);
     if (group) group.visible = false;
-    saved = null;
+    logic.applyLook(DD.scene, DD.bloom, saved);
+    labelTouch(false);
+    if (typeof DD.show === 'function') DD.show('#touch', false);
     if (DD.world) DD.world.visible = true;
     DD.cityMission = mission.id;
     DD.cityRace = true;
@@ -469,13 +524,16 @@
     if (!DD.scene || DD.noGl) return;
     build();
     ensureUi();
-    if (DD.state !== 'city') pushScene();
+    if (!saved) pushScene();
     if (DD.world) DD.world.visible = false;
     group.visible = true;
     DD.scene.background = new T.Color('#141820');
     DD.scene.fog = new T.Fog('#141820', 22, 78);
     if (DD.bloom) { DD.bloom.strength = 0.12; DD.bloom.threshold = 0.86; DD.bloom.radius = 0.4; }
     hideRaceChrome();
+    bindTouch();
+    labelTouch(true);
+    if (typeof DD.show === 'function') DD.show('#touch', true);
     try { if (DD.Music && DD.Music.stop) DD.Music.stop(); } catch (e) {}
     if (DD.keys) DD.keys.left = DD.keys.right = DD.keys.brake = DD.keys.drift = false;
     held = {};
@@ -497,14 +555,8 @@
   DD.cityFrame = function cityFrame(dt) {
     if (DD.state !== 'city' || !group) return;
     DD.clock = (DD.clock || 0) + dt;
-    var throttle = 0, yawIn = 0;
-    if (!talkOpen) {
-      if (held.ArrowUp) throttle += 1;
-      if (held.ArrowDown) throttle -= 1;
-      if (held.ArrowRight) yawIn += 1;
-      if (held.ArrowLeft) yawIn -= 1;
-    }
-    logic.stepBody(body, { throttle: throttle, yaw: yawIn }, dt);
+    var move = logic.walkInput(held, DD.keys, talkOpen);
+    logic.stepBody(body, move, dt);
     if (!DD.REDUCE && torso) torso.rotation.x = Math.max(-0.08, Math.min(0.04, -Math.hypot(body.vx, body.vz) * 0.03));
     var nx = body.x + body.vx * dt, nz = body.z + body.vz * dt;
     if (!blocked(nx, nz)) { body.x = nx; body.z = nz; }
@@ -572,7 +624,7 @@
       e.stopPropagation();
       return;
     }
-    if (k === 'e' || k === 'E') {
+    if (k === 'e' || k === 'E' || k === ' ') {
       if (!e.repeat) openNearest();
       e.preventDefault();
       e.stopPropagation();
