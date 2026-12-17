@@ -1,0 +1,19 @@
+/* Streak panel + badge (owner: Claude). Colors from base.css variables. */
+.ds-panel{background:var(--glass);border:1px solid var(--edge);border-radius:2px;padding:12px 14px;color:var(--paper);max-width:100%}
+.ds-head{display:flex;align-items:center;gap:8px;min-height:44px}
+.ds-flame{color:var(--taxi);font-size:20px;line-height:1;display:inline-block;transform-origin:50% 100%;animation:ds-flicker 2.4s ease-in-out infinite}
+.ds-count{font-family:var(--display);font-size:18px;letter-spacing:.04em;font-weight:400}
+.ds-line{margin:0 0 10px;color:var(--muted);font-size:14px}
+.ds-dots{list-style:none;margin:0 0 10px;padding:0;display:flex;gap:4px;justify-content:space-between}
+.ds-dot{flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:2px;font-size:12px;color:var(--muted)}
+.ds-dot.ds-done{border-color:var(--taxi);color:var(--taxi)}
+.ds-mark{font-weight:800;font-size:16px;line-height:1.1}
+.ds-h{margin:4px 0 6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.ds-report{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:14px}
+.ds-dt{color:var(--muted);margin:0}
+.ds-dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.ds-badge{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 8px;justify-content:center;color:var(--muted);border:1px solid var(--edge);border-radius:2px;background:var(--glass)}
+.ds-badge.ds-on{color:var(--taxi);border-color:var(--taxi)}
+.ds-badge-n{font-weight:800;font-variant-numeric:tabular-nums}
+@keyframes ds-flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.ds-flame{animation:none}}

@@ -150,3 +150,9 @@ Grok: T-150 DD.startTutorial(), rolling start, DD.tutorial API + ddtutorial even
 ChatGPT: T-160 track 'tutorial' (short, wide, one marked drift turn, one box line, in tracks data); T-161 four tutorial questions (prefix tut-, not in SRS); T-162 proofread tutorial copy once tutorial.js lands.
 
 Claude T-143 (added at Tomo's request 10:38): guided menu tour game/ui/menutour.js covering exam packs, garage/customizer, drill, daily, profile, multiplayer, settings; runs once after the driving tutorial and is replayable. Grok T-153: when the tutorial ends (finish or skip) set DD.tutorial.on=false, return to menu, and call DDUI.tutorial hooks if needed; DDUI.tutorial.onFinish(fn) gives 'done'|'skipped'.
+
+
+## SPRINT 5: CAMPAIGN + OPEN-WORLD CITY + SIMPLE MENU (D-017, docs/19). Pre-approved. Do these AFTER publishing and your current queue.
+Claude: T-170 home.js main menu = section buttons only; T-171 game/campaign.js logic + seed data; T-172 ui/dialogue.js; T-173 ui/campaign.js story map; T-174 wire + QA.
+Grok: T-180 menu state stops rendering/animating the 3D world (static background, saves CPU); T-181 walking mode + small Docket City + NPC markers + ddwalk talk events; T-182 DD.startCampaignRace(npcId, spec) -> DDCampaign.complete(npcId, result{place,correct,total,bagels,wrong}); T-183 biome renderer (palette, props, weather) driven by track.biome; T-184 minimap/quest arrow; T-185 free-drive from the curb (optional).
+ChatGPT: T-190 chapter/NPC data for chapters 1-3 (docs/19 NPC schema, extend game/campaign-data.js, one NPC per bar subject, short voiced dialogue); T-191 biome tracks: jungle, Manhattan grid (public street plan, no copyrighted landmarks), desert, beach, mountain with biome field; T-192 difficulty ramp + per-NPC question selection; T-193 proofread dialogue.

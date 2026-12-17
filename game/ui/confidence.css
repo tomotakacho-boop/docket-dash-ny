@@ -1,0 +1,10 @@
+/* confidence.css: Sure / Guessing buttons inside the answered quiz card. */
+.dd-conf{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}
+.dd-conf.hidden{display:none}
+.dd-conf-btn{min-height:44px;min-width:44px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--edge-strong,rgba(243,241,231,.55));border-radius:10px;background:var(--asphalt-2,#23262d);color:var(--paper,#f3efe2);font:700 14px var(--body,Arial,sans-serif);cursor:pointer}
+.dd-conf-btn b{font:700 12px var(--body,Arial,sans-serif);padding:1px 6px;border-radius:5px;background:var(--taxi,#f6c433);color:var(--asphalt,#17191e)}
+.dd-conf-guess b{background:var(--muted,#a9adb8)}
+.dd-conf-btn:focus-visible{outline:3px solid var(--taxi,#f6c433);outline-offset:2px}
+.dd-conf-btn:hover{border-color:var(--taxi,#f6c433)}
+@media (max-width:360px){.dd-conf-btn{padding:6px 10px;font-size:13px}}
+@media (prefers-reduced-motion:no-preference){.dd-conf{animation:dd-conf-in .18s ease-out}@keyframes dd-conf-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}

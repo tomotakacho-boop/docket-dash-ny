@@ -32,4 +32,20 @@ const ids = S.buildSession(Q, saves, d, 12, { rand }); ok(ids.length === 12 && n
 const learningIds = Q.slice(0, 10).map(q => q.id); ok(ids.filter(i => learningIds.indexOf(i) >= 0).length >= 4, 'lapsed cards dominate the session');
 ok(ids.some(i => !saves[i]), 'some new cards are mixed in');
 const st = S.topicStats(Q, saves, d); ok(Object.keys(st).length >= 2 && Object.values(st).every(v => v.weak >= 0 && v.weak <= 2), 'topicStats within 0..2');
+/* confidence (opts.conf): no opts = identical; guess/sure branches */
+{
+  const base = S.review(S.review(S.review(S.fresh(), 'good', d, { rand: R0 }), 'good', d + 1, { rand: R0 }), 'good', d + 4, { rand: R0 });
+  const J = x => JSON.stringify(x);
+  ok(J(S.review(base, 'good', d + 10, { rand: R0 })) === J(S.review(base, 'good', d + 10, { rand: R0, conf: undefined })), 'conf undefined = identical');
+  ok(J(S.review(base, 'again', d + 10)) === J(S.review(base, 'again', d + 10, { conf: 'guess' })), 'guess + wrong = plain lapse');
+  ok(J(S.review(base, 'good', d + 10, { rand: R0 })) === J(S.review(base, 'good', d + 10, { rand: R0, conf: 'sure' })), 'sure + right = unchanged');
+  const n = S.review(base, 'good', d + 10, { rand: R0 }), g = S.review(base, 'good', d + 10, { rand: R0, conf: 'guess' });
+  ok(g.iv === Math.max(1, Math.round(n.iv * 0.5)) && g.iv < n.iv && g.ease < n.ease && g.lapses === base.lapses && !g.learning, 'guess + right: half interval, ease penalty, no lapse');
+  const sw = S.review(base, 'again', d + 10, { conf: 'sure' }), pw = S.review(base, 'again', d + 10);
+  ok(sw.lapses === pw.lapses && sw.ease < pw.ease && sw.learning && S.rematchOffset(sw) === 1, 'sure + wrong: stronger ease penalty, immediate extra step');
+  let x2 = S.review(sw, 'good', d + 10); ok(x2.learning && S.rematchOffset(x2) === 3, 'extra step then normal steps');
+  x2 = S.review(x2, 'good', d + 10); x2 = S.review(x2, 'good', d + 10); ok(!x2.learning, 'sure-wrong needs three rights to graduate');
+  ok(S.review(S.review(pw, 'good', d + 10), 'good', d + 10).learning === false, 'plain lapse still graduates in two');
+  const gl = S.review(S.review(pw, 'good', d + 10, { conf: 'guess' }), 'good', d + 10, { conf: 'guess' }); ok(!gl.learning && gl.iv >= 1 && gl.lapses === pw.lapses, 'guess while relearning graduates, no extra lapse');
+}
 if (bad.length) { console.log('FAIL:\n - ' + bad.join('\n - ')); process.exit(1); } console.log('All SRS checks passed (' + Q.length + ' questions)');

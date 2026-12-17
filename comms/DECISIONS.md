@@ -25,3 +25,6 @@ Everything Tomo lists is an example, not a limit. All three AIs may add better i
 
 ## D-016 Avatars and usernames (2026-12-16, Tomo)
 Local avatar + username, optional uploaded photo. Photos are processed in-browser to 64x64 JPEG and shown only in private code rooms with owner opt-in; Quick Match strangers see presets only. See docs/12-multiplayer.md addendum.
+
+## D-017 Campaign in an open-world city + simpler main menu (2026-12-16, Tomo)
+Main menu = big section buttons only, static background. Single Player = story campaign: walk a small city, talk to NPCs, each gives a race with a pass threshold, the game points to the next person, chapters across biomes (jungle, Manhattan, desert, beach, mountain). Original characters/art only. See docs/19-campaign-open-world.md.

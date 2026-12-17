@@ -1,0 +1,19 @@
+/* review.css - 'What to review' panel on #results. Uses base.css variables. */
+.dd-review{margin:18px 0 8px;padding:14px;border:1px solid #3a3e48;border-radius:2px;background:#1e2026;color:var(--paper);text-align:left}
+.dd-review .rv-title{margin:0 0 8px;font-size:18px}
+.dd-review .rv-empty{margin:0;color:var(--muted)}
+.dd-review .rv-subject{margin:14px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--taxi)}
+.dd-review .rv-list{list-style:none;margin:0;padding:0}
+.dd-review .rv-item{margin:0 0 10px;padding:10px 12px;border:1px solid #3a3e48;border-left:5px solid var(--flag);background:#23262d;overflow-wrap:anywhere}
+.dd-review .rv-item[data-status="recovered"],.dd-review .rv-item[data-status="slow"]{border-left-color:var(--taxi)}
+.dd-review .rv-chip{display:inline-block;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dd-review p{margin:4px 0}
+.dd-review .rv-pick span{display:block}
+.dd-review .rv-wrong{color:var(--flag)}
+.dd-review .rv-right{color:#4cc790}
+.dd-review a.rv-src{display:inline-flex;align-items:center;min-height:44px;color:var(--taxi)}
+.dd-review a.rv-src:focus-visible,.dd-review .rv-drill:focus-visible{outline:3px solid var(--taxi);outline-offset:2px}
+.dd-review .rv-note{font-size:13px;color:var(--muted)}
+.dd-review .rv-drill{display:block;width:100%;min-height:44px;margin-top:6px}
+@media (max-width:400px){.dd-review{padding:10px}}
+@media (prefers-reduced-motion:reduce){.dd-review *{transition:none!important;animation:none!important}}

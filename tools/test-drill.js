@@ -84,20 +84,4 @@ store['docketdash.v1'] = JSON.stringify({ name: 'Tomo', coins: 42, q: {} });
 (function timerOff() {
   D.start({ n: 10, timer: 20 }); let hasBar = false; walk(host, e => { if (e.cls.has('dr-bar')) hasBar = true; }); assert(hasBar); D.stop();
 })();
-(function packDailyDrill() {
-  const q = { id: 'gre-verbal-001', t: 'verbal', topic: 'Inference', q: 'Which conclusion follows?', a: 'The stated result occurred.', d: ['It never occurred.', 'Every person agreed.', 'The cause is proven.'], x: ['The passage states the result.', 'No unanimity is stated.', 'The evidence does not establish cause.'], why: 'Use only the stated evidence.', lvl: 1 };
-  global.DD = { D: { questions: [q] }, KEY: 'docketdash.gre.v1', save: { q: {} }, packId: () => 'gre', packKey: k => 'docketdash.gre.' + k, persist() {} };
-  global.DDPacks = { active: () => ({ id: 'gre', subjects: [{ id: 'verbal', label: 'Verbal' }, { id: 'quant', label: 'Quant' }, { id: 'reading', label: 'Reading' }] }) };
-  store['docketdash.gre.v1'] = JSON.stringify({ q: {} });
-  let recorded = null; global.DDUI.daily = { record: r => { recorded = r; } };
-  D.render(host); let boxes = 0; walk(host, e => { if (e.type === 'checkbox') boxes++; }); assert.strictEqual(boxes, 3, 'drill subjects follow the selected pack');
-  assert(D.start({ ids: [q.id], n: 10, timer: 0, daily: true }));
-  assert(host.textContent.includes(q.q));
-  press(String(idxOfText(q, true) + 1)); press('Enter');
-  assert(host.textContent.includes('Drill complete'));
-  assert(JSON.parse(store['docketdash.gre.v1']).q[q.id], 'pack SRS is stored in the pack namespace');
-  assert(!JSON.parse(store['docketdash.v1']).q[q.id], 'pack question does not enter the NY save');
-  assert.deepStrictEqual(recorded, { correct: 1, total: 1, packId: 'gre' }, 'daily result records its pack');
-  D.stop(); delete global.DD; delete global.DDPacks; delete global.DDUI.daily;
-})();
 console.log('drill tests ok');

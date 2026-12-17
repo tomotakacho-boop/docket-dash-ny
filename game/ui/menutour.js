@@ -6,7 +6,7 @@
   var KEY = 'docketdash.menutour', TOUR = 'docketdash.tour';
   /* labels: visible button text to look for, first visible one wins; a stop with no visible target is skipped silently. */
   var STOPS = [
-    { labels: ['Play now'], h: 'Play now', p: 'Pick your exam, driver, class and track here, then race. Quiz boxes on the track teach you as you drive.' },
+    { labels: ['Single Player', 'Play now'], h: 'Single Player', p: 'Continue the campaign, take a quick race on any track, or run the tutorial.' },
     { labels: ['Choose exam', 'Study'], h: 'Exam packs', p: 'Study opens Choose exam. Pick the bar exam or another pack. Each pack keeps its own progress.' },
     { labels: ['Garage', 'Customize'], h: 'Garage', p: 'Make the kart yours: body, paint, pattern, number, topper, trail and a nickname.' },
     { labels: ['Drill', 'Study'], h: 'Drill and Today’s Docket', p: 'Under Study, Drill is quick practice on your weak spots. Today’s Docket is one fresh daily challenge.' },

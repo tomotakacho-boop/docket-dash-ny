@@ -35,53 +35,86 @@ const examSec = el('section'); const ex = el('h2'); ex.id = 'exam'; examSec.appe
 const note = el('p'); note.id = 'note'; wrap.appendChild(note);
 const hub = el('nav'); hub.id = 'hub'; wrap.appendChild(hub);
 const clicks = [];
-['Choose exam', 'Customize', 'Drill', 'Profile', 'Name and avatar', 'Play with friends', 'Quick Match', 'Settings'].forEach(l => { const b = el('button'); b.textContent = l; b.addEventListener('click', () => clicks.push(l)); hub.appendChild(b); });
+['Choose exam', 'Customize', 'Drill', 'Profile', 'Name and avatar', 'Play with friends', 'Quick Match', 'Settings', 'Streak and week'].forEach(l => { const b = el('button'); b.textContent = l; b.addEventListener('click', () => clicks.push(l)); hub.appendChild(b); });
 
 const H = require('../game/ui/home.js');
 assert.strictEqual(global.DDUI.home, H);
-['show', 'showSetup'].forEach(f => assert.strictEqual(typeof H[f], 'function'));
+['show', 'showSetup', 'build', 'mode'].forEach(f => assert.strictEqual(typeof H[f], 'function'));
 assert(menu.className.includes('dh-home') && H.mode() === 'home');
 
-// no innerHTML anywhere, structure moved into details
-const how1 = cls(wrap, 'dh-disc'); assert.strictEqual(how1.length, 2);
-assert.strictEqual(how.parentNode.parentNode, ids['dh-how']);
-assert.strictEqual(keys.parentNode.parentNode, ids['dh-how']);
-assert.strictEqual(examSec.parentNode.parentNode, ids['dh-exam']);
-assert.strictEqual(ids['dh-how'].tag, 'details'); assert.strictEqual(ids['dh-how'].children[0].tag, 'summary');
-assert(daily.parentNode === pickSec, 'daily stays');
-
-// buttons
-const labels = cls(wrap, 'dh-label').map(x => x.textContent);
-assert.deepStrictEqual(labels, ['Play now', 'Multiplayer', 'Tutorial', 'Garage', 'Study', 'Profile', 'Settings']);
+// front page: wordmark + exactly six big cards, nothing else big
+assert.strictEqual(cls(wrap, 'dh-title')[0].textContent, 'Docket Dash');
+const gridCards = cls(ids['home'], 'dh-grid')[0].children;
+assert.deepStrictEqual(gridCards.map(b => cls(b, 'dh-label')[0].textContent), ['Single Player', 'Multiplayer', 'Study', 'Garage', 'Profile', 'Settings']);
+gridCards.forEach(b => { assert.strictEqual(b.tag, 'button'); assert.strictEqual(b.type, 'button'); assert(cls(b, 'dh-sub')[0].textContent.length > 0, 'subtitle'); });
 all(wrap, x => x.tag === 'button' && x.parentNode !== hub).forEach(b => assert.strictEqual(b.type, 'button'));
+
+// help content moved into holders, nothing deleted; daily stays
+assert.strictEqual(how.parentNode, ids['dh-how']); assert.strictEqual(keys.parentNode, ids['dh-how']);
+assert.strictEqual(examSec.parentNode, ids['dh-exam']); assert.strictEqual(note.parentNode, ids['dh-exam']);
+assert(daily.parentNode === pickSec, 'daily stays');
+assert.strictEqual(cls(wrap, 'dh-disc').length, 0);
+
+// streak badge shown when DDUI.streak exists (re-render on show)
+assert.strictEqual(cls(wrap, 'dh-badgehost')[0].children.length, 0);
+DDUI.streak = { badge() { const b = el('span'); b.className = 'ds-badge'; b.textContent = '3'; return b; } };
+H.show(); assert.strictEqual(cls(cls(wrap, 'dh-badgehost')[0], 'ds-badge').length, 1);
+H.show(); assert.strictEqual(cls(cls(wrap, 'dh-badgehost')[0], 'ds-badge').length, 1, 'no duplicates');
+
+// direct buttons
 named(wrap, 'Garage').click(); named(wrap, 'Settings').click();
 assert.deepStrictEqual(clicks.splice(0), ['Customize', 'Settings']);
-named(wrap, 'Profile').click(); named(ids['dh-ch-profile'], 'Progress').click(); named(ids['dh-ch-profile'], 'Name and avatar').click();
-assert.deepStrictEqual(clicks.splice(0), ['Profile', 'Name and avatar']);
+
+// panels: one open at a time, grid hidden, back restores and focuses the card
+const grid = cls(wrap, 'dh-grid')[0];
 const mp = named(wrap, 'Multiplayer'); assert.strictEqual(mp.getAttribute('aria-expanded'), 'false');
-const mpRow = ids['dh-ch-multiplayer']; assert(mpRow.hidden);
-mp.click(); assert.strictEqual(mp.getAttribute('aria-expanded'), 'true'); assert(!mpRow.hidden);
-named(mpRow, 'Quick Match').click(); assert.deepStrictEqual(clicks.splice(0), ['Quick Match']);
-const st = named(wrap, 'Study'); st.click(); assert(mpRow.hidden, 'one sub open at a time');
-named(ids['dh-ch-study'], 'Drill').click(); named(ids['dh-ch-study'], 'Choose exam').click();
-assert.deepStrictEqual(clicks.splice(0), ['Drill', 'Choose exam']);
+const mpP = ids['dh-panel-multi']; assert(mpP.hidden);
+mp.click(); assert.strictEqual(mp.getAttribute('aria-expanded'), 'true'); assert(!mpP.hidden && grid.hidden && menu.className.includes('dh-panel'));
+assert.strictEqual(doc.activeElement.textContent.indexOf('Play with friends'), 0);
+named(mpP, 'Quick Match').click(); named(mpP, 'Play with friends').click(); assert.deepStrictEqual(clicks.splice(0), ['Quick Match', 'Play with friends']);
+mpP.listeners.keydown[0]({ key: 'Escape' }); assert(mpP.hidden && !grid.hidden && !menu.className.includes('dh-panel')); assert.strictEqual(doc.activeElement, mp);
+named(wrap, 'Study').click(); assert(mpP.hidden);
+['Drill', 'Choose exam', 'Streak and week'].forEach(l => named(ids['dh-panel-study'], l).click());
+assert.deepStrictEqual(clicks.splice(0), ['Drill', 'Choose exam', 'Streak and week']);
+named(ids['dh-panel-study'], 'Back').click(); assert(!grid.hidden);
+named(wrap, 'Profile').click(); named(ids['dh-panel-profile'], 'Progress').click(); named(ids['dh-panel-profile'], 'Name and avatar').click();
+assert.deepStrictEqual(clicks.splice(0), ['Profile', 'Name and avatar']); H.show(); assert(!grid.hidden);
 
-// first visit highlight
-assert(named(wrap, 'Tutorial').className.includes('dh-first') && cls(wrap, 'dh-badge').length === 1);
-
-// tutorial routing
+// Single Player panel: campaign (no hub, no module), tutorial, first-visit badge
+named(wrap, 'Single Player').click(); const sp = ids['dh-panel-single'];
+assert.deepStrictEqual(cls(sp, 'dh-label').map(x => x.textContent), ['Walk the city', 'Campaign map', 'Quick Race', 'Tutorial']);
+assert(named(sp, 'Tutorial').className.includes('dh-first') && cls(sp, 'dh-badge').length === 1);
+named(sp, 'Campaign map').click(); assert(/coming soon/.test(ids['dh-status'].textContent));
+const dlg = []; DDUI.hub = { open(title, fill, closer) { const h = el('div'); fill(h); dlg.push({ title, h, closer }); } };
+named(sp, 'Campaign map').click(); assert.strictEqual(dlg[0].title, 'Campaign'); assert.strictEqual(dlg[0].h.children[0].textContent, 'Campaign coming soon');
+let rendered = 0; DDUI.campaign = { render(h) { rendered++; h.appendChild(el('p')); } };
+named(sp, 'Campaign map').click(); assert.strictEqual(rendered, 1); assert.strictEqual(dlg[1].h.children.length, 1);
 let t = 0; DDUI.onboarding = { start() { t += 1; } };
-named(wrap, 'Tutorial').click(); assert.strictEqual(t, 1);
-DD.startTutorial = () => { t += 10; }; named(wrap, 'Tutorial').click(); assert.strictEqual(t, 11);
+named(sp, 'Tutorial').click(); assert.strictEqual(t, 1);
+DD.startTutorial = () => { t += 10; }; named(sp, 'Tutorial').click(); assert.strictEqual(t, 11);
 
-// setup mode
-named(wrap, 'Play now').click(); assert(menu.className.includes('dh-setup') && !menu.className.includes('dh-home'));
+// Quick Race = setup mode; Back returns to the Single Player panel; show() returns to the grid
+named(sp, 'Quick Race').click(); assert(menu.className.includes('dh-setup') && !menu.className.includes('dh-home') && H.mode() === 'setup');
 assert.strictEqual(doc.activeElement.textContent, 'Back');
-doc.activeElement.click(); assert.strictEqual(H.mode(), 'home'); assert.strictEqual(doc.activeElement.textContent.indexOf('Play now'), 0);
-H.showSetup(); assert.strictEqual(H.mode(), 'setup'); H.show(); assert.strictEqual(H.mode(), 'home');
+doc.activeElement.click(); assert.strictEqual(H.mode(), 'home'); assert(!sp.hidden, 'back lands on single player panel');
+H.showSetup(); assert.strictEqual(H.mode(), 'setup'); H.show(); assert.strictEqual(H.mode(), 'home'); assert(!grid.hidden && sp.hidden);
+assert.strictEqual(doc.activeElement.textContent.indexOf('Single Player'), 0);
+
+// Help row: small links, dialog moves content in and back out (hub present)
+const helpRow = cls(wrap, 'dh-help')[0];
+assert.deepStrictEqual(helpRow.children.filter(c => c.tag === 'button').map(b => b.textContent), ['How it works', 'About this exam', 'Tour the menu']);
+named(helpRow, 'How it works').click(); const d = dlg[dlg.length - 1];
+assert.strictEqual(d.title, 'How it works'); assert.strictEqual(d.h.children[0], ids['dh-how']); assert(!ids['dh-how'].hidden);
+d.closer(); assert(ids['dh-how'].hidden); assert.strictEqual(ids['dh-how'].parentNode, ids['dh-info']);
+named(helpRow, 'About this exam').click(); assert.strictEqual(dlg[dlg.length - 1].h.children[0], ids['dh-exam']);
+let tours = 0; DDUI.menutour = { start() { tours++; } }; named(helpRow, 'Tour the menu').click(); assert.strictEqual(tours, 1);
+// inline fallback without hub
+dlg[dlg.length - 1].closer(); DDUI.hub = undefined; named(helpRow, 'About this exam').click(); assert(!ids['dh-exam'].hidden && !ids['dh-info'].hidden);
+named(helpRow, 'About this exam').click(); assert(ids['dh-exam'].hidden && ids['dh-info'].hidden);
+DDUI.menutour = undefined; named(helpRow, 'Tour the menu').click(); assert(/not available/.test(ids['dh-status'].textContent));
 
 // missing hub button degrades with a message, never throws
-hub.children = []; named(wrap, 'Garage').click(); assert(ids['dh-status'].textContent.length > 0);
-DD.startTutorial = undefined; DDUI.onboarding = undefined; named(wrap, 'Tutorial').click(); assert(/not available/.test(ids['dh-status'].textContent));
+hub.children = []; named(wrap, 'Garage').click(); assert(/not available/.test(ids['dh-status'].textContent));
+DD.startTutorial = undefined; DDUI.onboarding = undefined; named(wrap, 'Single Player').click(); named(sp, 'Tutorial').click(); assert(/tutorial is not available/.test(ids['dh-status'].textContent));
 
 console.log('home ok');

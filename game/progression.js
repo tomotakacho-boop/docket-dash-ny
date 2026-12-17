@@ -1,5 +1,6 @@
 /* Docket Dash New York - progression (owner: Claude). Retainer (soft currency), daily study streak, achievements.
-   Contract: window.DDProgress = { balance, earn, spend, streak, checkIn, recordAnswer, recordRace, achievements, award, onChange, reset }.
+   Contract: window.DDProgress = { balance, earn, spend, streak, checkIn, recordAnswer, recordRace, achievements, award, onChange, reset,
+   freezes, weeklyReport } (freeze: earn 1 per 7-day streak, hold max 2, spent when exactly one day is missed).
    Persistence: localStorage 'docketdash.progress' (try/catch, in-memory fallback, validated on load). No accounts, no network. */
 (function () {
   'use strict';
@@ -32,7 +33,7 @@
   var state, listeners = [], mem = null;
 
   function blank() {
-    return { balance: 0, streak: { count: 0, best: 0, lastDay: null }, ach: {},
+    return { balance: 0, streak: { count: 0, best: 0, lastDay: null }, freezes: 0, days: {}, ach: {},
       stats: { wins: 0, races: 0, bagels: 0, answers: 0, correct: 0, drifts: 0, subjects: {} } };
   }
   function int(v, lo, hi, d) {
@@ -40,6 +41,15 @@
     if (!isFinite(v)) return d;
     v = Math.floor(v);
     return v < lo ? lo : v > hi ? hi : v;
+  }
+  var MAX_FREEZE = 2, KEEP = 14;
+  function prune(st, now) {
+    Object.keys(st.days).forEach(function (k) { var d = Number(k); if (d > now || d <= now - KEEP) delete st.days[k]; });
+  }
+  function dayRec(d) {
+    var k = String(d), e = state.days[k];
+    if (!e) { e = state.days[k] = { a: 0, c: 0, r: 0, k: 0, s: {} }; prune(state, d); if (!state.days[k]) state.days[k] = e; }
+    return e;
   }
   function today() { return Math.floor(Date.now() / 86400000); }
 
@@ -52,6 +62,21 @@
       s.streak.count = int(st.count, 0, 100000, 0);
       s.streak.best = Math.max(s.streak.count, int(st.best, 0, 100000, 0));
       s.streak.lastDay = int(st.lastDay, -1000000, 10000000, null);
+    }
+    s.freezes = int(o.freezes, 0, MAX_FREEZE, 0);
+    if (o.days && typeof o.days === 'object' && !Array.isArray(o.days)) {
+      Object.keys(o.days).slice(0, 200).forEach(function (k) {
+        var d = int(k, -1000000, 10000000, NaN), v = o.days[k];
+        if (d !== d || String(d) !== k || !v || typeof v !== 'object') return;
+        var e = { a: int(v.a, 0, MAX, 0), c: int(v.c, 0, MAX, 0), r: int(v.r, 0, MAX, 0), k: v.k ? 1 : 0, s: {} };
+        if (e.c > e.a) e.c = e.a;
+        if (v.s && typeof v.s === 'object') Object.keys(v.s).slice(0, 50).forEach(function (sk) {
+          var p = v.s[sk];
+          if (/^[a-z0-9_-]{1,32}$/i.test(sk) && Array.isArray(p)) { var a = int(p[0], 0, MAX, 0), c = Math.min(a, int(p[1], 0, MAX, 0)); e.s[sk] = [a, c]; }
+        });
+        s.days[k] = e;
+      });
+      prune(s, s.streak.lastDay !== null ? Math.max(today(), s.streak.lastDay) : today());
     }
     if (o.ach && typeof o.ach === 'object') {
       Object.keys(o.ach).forEach(function (k) {
@@ -95,6 +120,7 @@
     n = int(n, 0, MAX, 0);
     if (n <= 0) return state.balance;
     state.balance = Math.min(MAX, state.balance + n);
+    var er = dayRec(today()); er.r = Math.min(MAX, er.r + n);
     notify('earn', { amount: n, reason: String(reason || '').slice(0, 40) });
     return state.balance;
   }
@@ -129,9 +155,12 @@
     if (last === null || last === undefined) s.count = 1;
     else if (day === last) return streak();
     else if (day === last + 1) s.count += 1;
+    else if (day === last + 2 && state.freezes > 0) { state.freezes -= 1; s.count += 1; }   /* one missed day, freeze spent */
     else if (day > last + 1) s.count = 1;
     else return streak();   /* clock went backwards: ignore */
+    if (s.count % 7 === 0 && state.freezes < MAX_FREEZE) state.freezes += 1;   /* 1 freeze per 7-day streak, hold max 2 */
     s.lastDay = day;
+    dayRec(day).k = 1;
     if (s.count > s.best) s.best = s.count;
     if (s.best >= 3) grant('streak-3');
     if (s.best >= 7) grant('streak-7');
@@ -156,6 +185,11 @@
     pending = [];
     ok = !!ok;
     state.stats.answers = Math.min(MAX, state.stats.answers + 1);
+    var dr = dayRec(today()); dr.a = Math.min(MAX, dr.a + 1); if (ok) dr.c = Math.min(MAX, dr.c + 1);
+    if (extra && typeof extra.subject === 'string' && /^[a-z0-9_-]{1,32}$/i.test(extra.subject)) {
+      var sk = extra.subject.toLowerCase();
+      if (dr.s[sk] || Object.keys(dr.s).length < 50) { var q = dr.s[sk] || (dr.s[sk] = [0, 0]); q[0]++; if (ok) q[1]++; }
+    }
     if (ok) {
       state.stats.correct = Math.min(MAX, state.stats.correct + 1);
       noteSubjects(extra);
@@ -179,6 +213,7 @@
     s.bagels = Math.min(MAX, s.bagels + bagels);
     s.drifts = Math.min(MAX, s.drifts + int(r.drifts, 0, 100000, 0));
     state.balance = Math.min(MAX, state.balance + earned);
+    var rd = dayRec(today()); rd.r = Math.min(MAX, rd.r + earned); rd.a = Math.min(MAX, rd.a + total); rd.c = Math.min(MAX, rd.c + correct);
     if (place === 1) grant('first-win');
     if (r.perfectLap === true || (laps >= 1 && total >= 3 && correct === total)) grant('perfect-lap');
     if (r.rematchOk) grant('rematch-redeemed');
@@ -188,6 +223,37 @@
     var ids = pending; pending = [];
     notify('race', { amount: earned, reason: 'race', ids: ids.slice() });
     return { earned: earned, parts: parts, achievements: ids };
+  }
+
+  function freezes() { return state.freezes; }
+  /* Streak as the player would see it today: alive if last check-in was today, yesterday, or one missed day with a freeze held. */
+  function liveStreak(now) {
+    var last = state.streak.lastDay;
+    if (last === null || last === undefined || state.streak.count <= 0) return 0;
+    var gap = now - last;
+    if (gap <= 1) return state.streak.count;
+    if (gap === 2 && state.freezes > 0) return state.streak.count;
+    return 0;
+  }
+  function weeklyReport() {
+    var now = today(), days = [], answered = 0, correct = 0, earned = 0, subj = {};
+    for (var i = 6; i >= 0; i--) {
+      var e = state.days[String(now - i)];
+      days.push(!!(e && (e.k || e.a > 0)));
+      if (!e) continue;
+      answered += e.a; correct += e.c; earned += e.r;
+      Object.keys(e.s).forEach(function (k) { var t = subj[k] || (subj[k] = [0, 0]); t[0] += e.s[k][0]; t[1] += e.s[k][1]; });
+    }
+    var best = null, weak = null, bs = -1, ws = 2;
+    Object.keys(subj).sort().forEach(function (k) {
+      if (subj[k][0] < 1) return;
+      var acc = subj[k][1] / subj[k][0];
+      if (acc > bs) { bs = acc; best = k; }
+      if (acc < ws) { ws = acc; weak = k; }
+    });
+    if (best !== null && best === weak) weak = null;   /* one subject only: nothing to call weakest */
+    return { days: days, answered: answered, correct: correct, accuracy: answered ? Math.round(correct * 100 / answered) : 0,
+      bestSubject: best, weakestSubject: weak, streak: liveStreak(now), freezes: state.freezes, retainerEarned: earned };
   }
 
   function achievements() {
@@ -216,7 +282,8 @@
   pending = [];
   state = load();
   var api = { balance: balance, earn: earn, spend: spend, streak: streak, checkIn: checkIn, recordAnswer: recordAnswer,
-    recordRace: recordRace, achievements: achievements, award: award, onChange: onChange, reset: reset };
+    recordRace: recordRace, achievements: achievements, award: award, onChange: onChange, reset: reset,
+    freezes: freezes, weeklyReport: weeklyReport };
   W.DDProgress = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

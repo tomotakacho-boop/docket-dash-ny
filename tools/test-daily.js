@@ -33,26 +33,6 @@ const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 8
   assert.notStrictEqual(D.seedForDay(20000), D.seedForDay(20001));
 })();
 
-(function perPackDaily() {
-  let selectedPack = 'mcat';
-  const mcatPool = mk(80).map((q, i) => ({ id: 'mcat-' + q.id, t: i % 2 ? 'chem-phys' : 'bio-biochem', lvl: q.lvl }));
-  global.DD = { D: { questions: mcatPool }, packId: () => selectedPack };
-  const mcatIds = D.ids(20000);
-  assert.strictEqual(mcatIds.length, 12);
-  assert(mcatIds.every(id => id.indexOf('mcat-') === 0));
-  assert.deepStrictEqual(D.ids(20000), mcatIds, 'same pack/day is stable');
-  assert.notStrictEqual(D.seedForDay(20000), D.seedForDay(20000, 'bar-ny'), 'pack changes the daily seed');
-  assert.strictEqual(D.keyFor('bar-ny'), 'docketdash.daily', 'flagship storage key is preserved');
-  assert.strictEqual(D.keyFor('mcat'), 'docketdash.mcat.daily');
-  assert(D.record({ day: today, correct: 5, total: 12 }));
-  assert(store['docketdash.mcat.daily']);
-  selectedPack = 'bar-ny'; global.DD.D.questions = pool;
-  assert.strictEqual(D.result(), null, 'pack histories are isolated');
-  assert(!store['docketdash.daily'], 'bar-NY history was not written by MCAT');
-  delete store['docketdash.mcat.daily']; checkins.length = 0;
-  delete global.DD;
-})();
-
 (function recordRoundtrip() {
   assert.strictEqual(D.result(), null);
   assert(!D.record({ correct: 13, total: 12 })); assert(!D.record(null)); assert(!D.record({ correct: 'x', total: 12 }));

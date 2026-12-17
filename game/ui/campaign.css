@@ -1,0 +1,33 @@
+/* Campaign story map (owner: Claude) */
+.ddc{max-width:760px;margin:0 auto;padding:16px;color:var(--paper);font-family:var(--body)}
+.ddc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ddc-title{margin:0;font-family:var(--display);font-size:1.4rem;color:var(--taxi)}
+.ddc-btn{min-height:44px;min-width:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--edge-strong);background:var(--asphalt-2);color:var(--paper)}
+.ddc-btn.primary{background:var(--taxi);color:#17191e;border-color:var(--taxi);font-weight:700}
+.ddc-btn[disabled]{opacity:.5;cursor:not-allowed}
+.ddc-next{display:grid;gap:4px;padding:12px;border:2px solid var(--taxi);border-radius:12px;background:rgba(246,196,51,.08);margin-bottom:14px}
+.ddc-next-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--taxi)}
+.ddc-next-name{font-weight:700;font-size:1.1rem;overflow-wrap:anywhere}
+.ddc-next-hint{overflow-wrap:anywhere}
+.ddc-continue{justify-self:start;margin-top:6px}
+.ddc-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.ddc-tab{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--edge);background:var(--asphalt-2);color:var(--paper);max-width:70vw;overflow-wrap:anywhere}
+.ddc-tab.sel{border-color:var(--taxi);background:var(--sign)}
+.ddc-tab.locked{opacity:.55;filter:grayscale(1)}
+.ddc-chname{margin:4px 0;font-family:var(--display);font-size:1.15rem;overflow-wrap:anywhere}
+.ddc-blurb,.ddc-empty,.ddc-quick-note{color:var(--muted);margin:4px 0 8px;overflow-wrap:anywhere}
+.ddc-lock{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:rgba(226,83,45,.14);border:1px solid var(--flag)}
+.ddc-npcs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ddc-npc-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;text-align:left;border-radius:12px;border:2px solid var(--edge);background:var(--asphalt-2);color:var(--paper)}
+.ddc-npc.next .ddc-npc-btn{border-color:var(--taxi);box-shadow:0 0 0 2px rgba(246,196,51,.35)}
+.ddc-npc.locked .ddc-npc-btn{opacity:.55;filter:grayscale(1);cursor:not-allowed}
+.ddc-portrait{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.ddc-npc-text{flex:1 1 auto;min-width:0;display:grid;gap:1px}
+.ddc-npc-name{font-weight:700;overflow-wrap:anywhere}
+.ddc-npc-role,.ddc-npc-subject{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.ddc-npc-why{color:var(--flag);font-size:.9rem;overflow-wrap:anywhere}
+.ddc-npc-hint{color:var(--taxi);font-size:.9rem;overflow-wrap:anywhere}
+.ddc-npc-stars{flex:0 0 auto;color:var(--taxi);letter-spacing:.1em;white-space:nowrap}
+.ddc-quick{margin-top:18px;padding-top:12px;border-top:1px solid var(--edge)}
+.ddc-quick-title{margin:0;font-family:var(--display);font-size:1rem}
+@media (max-width:420px){.ddc{padding:12px}.ddc-npc-stars{font-size:.9rem}}

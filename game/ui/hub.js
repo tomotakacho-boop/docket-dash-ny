@@ -47,6 +47,7 @@
     { id: 'customize', label: 'Customize', mod: 'garage2', open: function (h) { DDUI.garage2.render(h); } },
     { id: 'drill', label: 'Drill', mod: 'drill', open: function (h) { DDUI.drill.render(h); }, closer: function () { if (DDUI.drill.stop) DDUI.drill.stop(); } },
     { id: 'avatar', label: 'Name and avatar', mod: 'avatar', open: function (h) { DDUI.avatar.render(h, { onSave: function () {} }); } },
+    { id: 'streak', label: 'Streak and week', mod: 'streak', open: function (h) { DDUI.streak.render(h); } },
     { id: 'profile', label: 'Profile', mod: 'profile', open: function (h) { DDUI.profile.render(h); } },
     { id: 'friends', label: 'Play with friends', mod: 'lobby', open: function (h) { DDUI.lobby.render(h, mpApi('host')); if (DDUI.lobby.show) DDUI.lobby.show(); if (!root.DDMP) DDUI.lobby.setStatus && DDUI.lobby.setStatus('Online play is being connected. The screen works; racing online unlocks when the connection layer lands.', 'info'); } },
     { id: 'quick', label: 'Quick Match', mod: 'quickmatch', open: function (h) { DDUI.quickmatch.render(h, mpApi('find')); if (DDUI.quickmatch.show) DDUI.quickmatch.show(); }, closer: function () { if (DDUI.quickmatch.setSearching) DDUI.quickmatch.setSearching(false); } },

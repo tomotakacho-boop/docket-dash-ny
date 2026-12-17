@@ -14,6 +14,8 @@
     relearnSteps: [3, 8],            /* re-ask after this many questions; two right in a row to graduate */
     leechLapses: 4,
     fuzz: 0.05,                      /* +-5% so reviews do not all land on one day */
+    guessIvFactor: 0.5, guessEasePenalty: 0.05,   /* opts.conf 'guess' + right: barely passed */
+    sureWrongEase: 0.35, sureWrongOffset: 1,      /* opts.conf 'sure' + wrong: confident error, one extra relearn step, re-ask next question */
     newPerRace: 0.3, weakPerRace: 0.2 /* race mix: 30% new, 20% from weakest topics, rest due/learning */
   };
 
@@ -40,13 +42,16 @@
   const isLeech = card => !!card && card.lapses >= CFG.leechLapses;
 
   /* grade: 'again' (wrong), 'good' (right), 'easy' (right inside the fast window).
-     opts.examDay (optional): last study day; intervals are capped so every rule is seen again before it. */
+     opts.examDay (optional): last study day; intervals are capped so every rule is seen again before it.
+     opts.conf (optional): 'guess' (right = barely passed: half interval, small ease penalty, never a lapse) or
+     'sure' (wrong = confident error: lapse, stronger ease penalty, one extra relearning step). Anything else = no change. */
   function review(card, grade, day, opts) {
     opts = opts || {};
     const c = Object.assign({}, migrate(card)), rnd = opts.rand || Math.random;
+    const guess = opts.conf === 'guess' && grade !== 'again', sureWrong = opts.conf === 'sure' && grade === 'again';
     c.seen++; c.last = day;
     if (grade === 'again') {
-      c.lapses++; c.step = 0; c.ease = clamp(c.ease - CFG.lapseEase, CFG.minEase, CFG.maxEase);
+      c.lapses++; c.step = sureWrong ? -1 : 0; c.ease = clamp(c.ease - (sureWrong ? CFG.sureWrongEase : CFG.lapseEase), CFG.minEase, CFG.maxEase);
       c.iv = c.reps > 0 ? Math.max(1, Math.round(c.iv * CFG.lapseIvFactor)) : 0; c.reps = 0; c.ok = 0;
       c.due = day + 1;                 /* also due tomorrow; the in-race rematch handles the same day */
       c.learning = true;
@@ -56,14 +61,18 @@
     if (c.learning) {                  /* right while relearning: needs the second right to graduate */
       c.step++;
       if (c.step < CFG.relearnSteps.length) { c.due = day; return c; }
-      c.learning = false; c.step = 0; c.reps = 1; c.iv = Math.max(1, c.iv || 1); c.due = day + c.iv; return capToExam(c, day, opts);
+      c.learning = false; c.step = 0; c.reps = 1; c.iv = Math.max(1, c.iv || 1);
+      if (guess) { c.iv = Math.max(1, Math.round(c.iv * CFG.guessIvFactor)); c.ease = clamp(c.ease - CFG.guessEasePenalty, CFG.minEase, CFG.maxEase); }
+      c.due = day + c.iv; return capToExam(c, day, opts);
     }
     c.reps++;
     if (grade === 'easy') c.ease = clamp(c.ease + 0.05, CFG.minEase, CFG.maxEase);
     let iv = c.reps === 1 ? CFG.firstIv : c.reps === 2 ? CFG.secondIv : Math.round(c.iv * c.ease * (grade === 'easy' ? CFG.easyBonus : 1));
     iv = Math.max(iv, c.iv + 1);
     iv = Math.round(iv * (1 + (rnd() * 2 - 1) * CFG.fuzz));
-    c.iv = clamp(iv, 1, CFG.maxIv); c.due = day + c.iv;
+    c.iv = clamp(iv, 1, CFG.maxIv);
+    if (guess) { c.iv = Math.max(1, Math.round(c.iv * CFG.guessIvFactor)); c.ease = clamp(c.ease - CFG.guessEasePenalty, CFG.minEase, CFG.maxEase); }
+    c.due = day + c.iv;
     return capToExam(c, day, opts);
   }
 
@@ -78,6 +87,7 @@
   /* How many questions later to re-ask a missed card inside the same race (null = done for this race). */
   function rematchOffset(card) {
     if (!card || !card.learning) return null;
+    if (card.step < 0) return CFG.sureWrongOffset;           /* extra step after a confident error */
     return CFG.relearnSteps[Math.min(card.step, CFG.relearnSteps.length - 1)];
   }
 

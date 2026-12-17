@@ -1,0 +1,24 @@
+/* NPC dialogue overlay (owner: Claude) */
+.ddd-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(10,12,16,.55),rgba(10,12,16,0) 55%);pointer-events:none}
+.ddd-box{pointer-events:auto;width:100%;max-width:720px;max-height:80vh;overflow:auto;background:var(--glass);border:2px solid var(--edge-strong);border-radius:14px;padding:14px 16px;color:var(--paper);font-family:var(--body);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ddd-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;min-width:0}
+.ddd-portrait{flex:0 0 56px;width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;border:3px solid var(--paper)}
+.ddd-who{min-width:0}
+.ddd-name{font-family:var(--display);font-size:1.1rem;color:var(--taxi);overflow-wrap:anywhere}
+.ddd-role{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.ddd-line{min-height:3.2em}
+.ddd-text{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
+.ddd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ddd-info{margin-top:8px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:rgba(243,241,231,.06)}
+.ddd-info p{margin:2px 0;overflow-wrap:anywhere}
+.ddd-goal{font-weight:700}
+.ddd-stars{margin-top:8px;font-size:1.8rem;letter-spacing:.2em;color:var(--taxi)}
+.ddd-hint{margin:8px 0 0;padding:8px 10px;border-left:4px solid var(--taxi);background:rgba(246,196,51,.1);overflow-wrap:anywhere}
+.ddd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:flex-end}
+.ddd-btn{min-height:44px;min-width:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--edge-strong);background:var(--asphalt-2);color:var(--paper)}
+.ddd-btn[hidden]{display:none}
+.ddd-btn.primary{background:var(--taxi);color:#17191e;border-color:var(--taxi);font-weight:700}
+.ddd-box .ddd-text{animation:ddd-in .18s ease-out}
+@keyframes ddd-in{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ddd-box .ddd-text{animation:none}}
+@media (max-width:420px){.ddd-wrap{padding:0 8px 8px}.ddd-actions .ddd-btn{flex:1 1 40%}}
