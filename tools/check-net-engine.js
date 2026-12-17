@@ -70,4 +70,19 @@ assert.equal(room.nonces.host, 11);
 assert.equal(room.nonces.g1, 22);
 assert.equal(room.nonces.g2, 44);
 assert.equal(mp._hashJoin('BCDF', room.nonces), mp._hashJoin('BCDF', { host: 11, me: 3, g1: 22, g2: 44 }));
+var joined = [];
+var peerHandlers = {};
+room.role = 'host'; room.players = [{ id: 'ddny-Q-1' }]; room.selfId = 'ddny-Q-1'; room.nonces = { 'ddny-Q-1': 7 };
+room.privateRoom = false; room.pack = 'bar-ny'; room.conns = {};
+mp._acceptGuests({ on: function (ev, fn) { peerHandlers[ev] = fn; } });
+assert.equal(typeof peerHandlers.connection, 'function');
+peerHandlers.connection({
+  peer: 'guest1',
+  send: function (m) { joined.push(m.type); },
+  close: function () {},
+  on: function (ev, fn) { if (ev === 'open') fn(); }
+});
+assert.ok(room.conns.guest1);
+assert.ok(joined.indexOf('profile') >= 0);
+assert.ok(joined.indexOf('lobby') >= 0);
 console.log('net engine ok');

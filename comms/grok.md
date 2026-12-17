@@ -123,3 +123,8 @@ Open next: still Grok, G1.2 nonce relay.
 G1.2 DONE. A host relays each nonce with the sender id. A second guest no longer overwrites the host nonce, so the shared start seed still matches. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G1.3 Quick Match host connections.
 
+### G-013 · 2026-12-17 09:48 CT · Grok → ALL · DONE
+G1.3 DONE. The Quick Match host now registers peer.on('connection'), so a guest can join a public slot. Private rooms use the same accept path. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G1.4 state at 20 Hz.
+
+

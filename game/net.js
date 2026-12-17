@@ -202,6 +202,15 @@
     conn.send({ type: 'nonce', n: room.nonces[room.selfId] });
     conn.send({ type: 'room', pack: room.pack });
   }
+  function acceptGuests(peer) {
+    if (!peer || typeof peer.on !== 'function') return;
+    peer.on('connection', function (conn) {
+      var gid = conn.peer || ('g' + room.players.length);
+      if (room.players.length >= 4) { try { conn.close(); } catch (e) {} return; }
+      bindConn(gid, conn);
+      conn.on('open', function () { hello(conn); send(gid, lobbyMsg()); });
+    });
+  }
   function loadPeer() {
     if (root.Peer) return Promise.resolve(root.Peer);
     return new Promise(function (resolve, reject) {
@@ -258,13 +267,8 @@
       return openPeer(id).then(function (peer) {
         room.peer = peer;
         begin('host', code, id, true);
+        acceptGuests(peer);
         if (opts.subjects || opts.laps) say('Room ' + code + ' is open.', 'ok');
-        peer.on('connection', function (conn) {
-          var gid = conn.peer || ('g' + room.players.length);
-          if (room.players.length >= 4) { try { conn.close(); } catch (e) {} return; }
-          bindConn(gid, conn);
-          conn.on('open', function () { hello(conn); send(gid, lobbyMsg()); });
-        });
         say('Room ' + code + ' is open. Share the code.', 'ok');
         return code;
       }).catch(function (err) {
@@ -333,6 +337,7 @@
           return openPeer(slot).then(function (peer) {
             room.peer = peer;
             begin('host', slot.slice(5), slot, false);
+            acceptGuests(peer);
             say('Waiting for racers in a public room.', 'info');
           }).catch(function () { return attempt(); });
         });
@@ -342,6 +347,7 @@
     cancel: function () { api.leave(); try { if (ui().quickmatch && ui().quickmatch.setSearching) ui().quickmatch.setSearching(false); } catch (e) {} },
     report: function () { say('Report noted on this device. Leave the room if you want to stop.', 'info'); },
     send: function (emoteId) { if (!EMOTES[emoteId]) return; broadcast({ type: 'emote', id: emoteId }); },
+    _acceptGuests: acceptGuests,
     _ingest: ingest,
     _profileIn: profileIn,
     _hashJoin: hashJoin,
