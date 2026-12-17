@@ -88,6 +88,6 @@ null,null,null,null,null,null, // 033–038 have explanations in their rows
 ['The commission studied connections among resources.','The inquiry included waterways and land resources, not just city traffic.','Waterpower was explicitly included in the study.'],
 ['A list of favorite parks would not provide a long-range preservation plan.','A short-term attendance count does not address long-range preservation.','A proposal unrelated to natural resources would miss the commission’s charge.']
 ];
-const questions=rows.map((r,i)=>({id:'mcat-'+String(i+1).padStart(3,'0'),t:r[0],topic:r[1],q:r[2],a:r[3],d:r[4],x:r[6]||itemX[i]||r[4].map((wrong,j)=>'This choice ('+wrong+') does not support the correct answer ('+r[3]+').'),why:r[5],src:r[7]||(r[0]==='bio-biochem'?bio:r[0]==='chem-phys'?chem:r[0]==='psych-soc'?psych:r[0]==='critical-analysis'?cars:'OpenStax'),url:r[8]||(r[0]==='bio-biochem'?bu:r[0]==='chem-phys'?cu:r[0]==='psych-soc'?pu:(r[1]==='Hetch Hetchy debate'?hetch:cau)),lvl:i%3+1}));
+const questions=rows.map((r,i)=>({id:'mcat-'+String(i+1).padStart(3,'0'),t:r[0],topic:r[1],q:r[2],a:r[3],d:r[4],x:r[6]||itemX[i],why:r[5],src:r[7]||(r[0]==='bio-biochem'?bio:r[0]==='chem-phys'?chem:r[0]==='psych-soc'?psych:r[0]==='critical-analysis'?cars:'OpenStax'),url:r[8]||(r[0]==='bio-biochem'?bu:r[0]==='chem-phys'?cu:r[0]==='psych-soc'?pu:(r[1]==='Hetch Hetchy debate'?hetch:cau)),lvl:i%3+1}));
 bank.mcat=questions;if(typeof module!=='undefined'&&module.exports)module.exports=questions;
 })(typeof window!=='undefined'?window:globalThis);

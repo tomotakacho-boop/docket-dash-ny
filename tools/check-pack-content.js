@@ -52,6 +52,7 @@ for (const id of ids) {
     if (!q.topic || !q.q || !q.a || !q.why) note(id, qid, 'topic, q, a, and why are required');
     if (!Array.isArray(q.d) || q.d.length !== 3) note(id, qid, 'd must contain exactly three distractors');
     if (!Array.isArray(q.x) || q.x.length !== 3 || q.x.some(x => typeof x !== 'string' || !x.trim())) note(id, qid, 'x must explain all three distractors');
+    if (Array.isArray(q.x) && q.x.some(x => /^(This choice (does not|\()|This choice does not match)/i.test(String(x)))) note(id, qid, 'x must give a specific reason for each distractor');
     if (!Number.isInteger(q.lvl) || q.lvl < 1 || q.lvl > 3) note(id, qid, 'lvl must be an integer from 1 to 3');
     if (typeof q.src !== 'string' || !q.src.trim() || typeof q.url !== 'string') note(id, qid, 'src and url are required');
     else {
