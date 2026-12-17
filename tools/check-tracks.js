@@ -11,7 +11,8 @@ vm.runInThisContext(fs.readFileSync(path.join(game, 'q', 'loader.js'), 'utf8'), 
 require('../game/tracks.js');
 const layouts = global.window.DDTracks, subjects = [...new Set(global.window.BAR_DATA.questions.map(q => q.t))], errors = [];
 const fail = (id, msg) => errors.push(id + ': ' + msg);
-for (const id of subjects) {
+const courses = ['city', 'jungle', 'manhattan', 'desert', 'beach', 'mountain'];
+for (const id of [...subjects, ...courses]) {
   const l = layouts[id];
   if (!l) { fail(id, 'missing subject track'); continue; }
   if (!Array.isArray(l.pts) || l.pts.length < 12) { fail(id, 'needs at least 12 route control points'); continue; }
@@ -30,5 +31,6 @@ for (const id of subjects) {
   if (!Array.isArray(l.jumps) || l.jumps.some(f => !Number.isFinite(f) || f < 0 || f >= 1)) fail(id, 'jump markers must be valid lap fractions');
   if (l.tunnel !== null && (!Array.isArray(l.tunnel) || l.tunnel.length !== 2 || !l.tunnel.every(Number.isFinite) || l.tunnel[0] < 0 || l.tunnel[1] > 1 || l.tunnel[0] >= l.tunnel[1])) fail(id, 'tunnel must be null or an increasing lap-fraction interval');
 }
+if (new Set(courses.map(id => JSON.stringify(layouts[id] && layouts[id].pts))).size !== courses.length) fail('campaign', 'courses must have distinct geometry');
 if (errors.length) { console.error('check-tracks FAIL\n' + errors.map(e => '- ' + e).join('\n')); process.exit(1); }
-console.log('check-tracks ok: ' + subjects.length + ' bar subjects have valid, sustained-cornering layouts');
+console.log('check-tracks ok: ' + subjects.length + ' bar subjects and ' + courses.length + ' campaign courses');

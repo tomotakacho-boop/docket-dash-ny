@@ -4,11 +4,11 @@
   'use strict';
   var KEY = 'docketdash.campaign.v1';
   var DISTRICTS = [
-    { id: 'boroughs', name: 'Borough Circuit', biome: 'urban', description: 'A compact city hub links the first neighborhood routes.', hub: true },
-    { id: 'canopy', name: 'Canopy Run', biome: 'jungle', description: 'Humid switchbacks, old stone, and a river crossing.' },
-    { id: 'redline', name: 'Redline Flats', biome: 'desert', description: 'Open sightlines, hard braking zones, and a dry lakebed.' },
-    { id: 'coast', name: 'Tideway', biome: 'coast', description: 'Cliffside sweepers above a working harbor.' },
-    { id: 'summit', name: 'Summit Pass', biome: 'mountain', description: 'A long climb followed by a technical descent.' }
+    { id: 'boroughs', name: 'Borough Circuit', biome: 'urban', course: 'city', description: 'A compact city hub links the first neighborhood routes.', hub: true },
+    { id: 'canopy', name: 'Canopy Run', biome: 'jungle', course: 'jungle', description: 'Humid switchbacks, old stone, and a river crossing.' },
+    { id: 'redline', name: 'Redline Flats', biome: 'desert', course: 'desert', description: 'Open sightlines, hard braking zones, and a dry lakebed.' },
+    { id: 'coast', name: 'Tideway', biome: 'coast', course: 'beach', description: 'Cliffside sweepers above a working harbor.' },
+    { id: 'summit', name: 'Summit Pass', biome: 'mountain', course: 'mountain', description: 'A long climb followed by a technical descent.' }
   ];
   var MISSIONS = [
     { id: 'boroughs-01', district: 'boroughs', npc: 'mara', title: 'First Shift', track: 'civpro', questions: 6, requires: [],
@@ -84,5 +84,42 @@
   var api = { districts: DISTRICTS, npcs: NPCS, missions: MISSIONS, getMission: mission, getNpc: function (id) { return NPC_BY_ID[id] ? JSON.parse(JSON.stringify(NPC_BY_ID[id])) : null; },
     state: state, isUnlocked: unlocked, evaluate: evaluate, record: record, reset: function () { try { if (root.localStorage) root.localStorage.removeItem(KEY); } catch (e) {} } };
   root.DDCampaign = api;
+  /* Campaign courses change geometry while the original track keeps its exam and save identity. */
+  var D = root.DD, districtById = Object.create(null);
+  DISTRICTS.forEach(function (d) { districtById[d.id] = d; });
+  function course() {
+    var m = D && D.cityRace && MISSION_BY_ID[D.cityMission], d = m && districtById[m.district];
+    return d && root.DDTracks && root.DDTracks[d.course] ? d.course : null;
+  }
+  var urbanLooks = {
+    city: { top: '#438bd0', hor: '#e8d2b3', ground: 'city', night: .08, pal: ['#b86f53','#d09b75','#8e796d','#c1a78d'], kit: { tower: .55, tree: .3, lamp: .15 }, h: [20, 75], accent: '#f4bd4f', taxis: true },
+    manhattan: { top: '#477db0', hor: '#dce5ed', ground: 'city', night: .15, pal: ['#627889','#84939e','#a39889','#506675'], kit: { tower: .86, lamp: .14 }, h: [65, 210], accent: '#f4c44e', taxis: true, skyline: true }
+  };
+  if (D && typeof D.buildWorld === 'function' && D.TH) {
+    var buildWorld = D.buildWorld;
+    D.buildWorld = function (track) {
+      var look = urbanLooks[course()], id = track && track.id, previous = D.TH[id];
+      if (!look || !id) return buildWorld.apply(this, arguments);
+      D.TH[id] = Object.assign({}, previous || D.TH.mixed, look);
+      try { return buildWorld.apply(this, arguments); }
+      finally { if (previous) D.TH[id] = previous; else delete D.TH[id]; }
+    };
+  }
+  if (D && typeof D.buildPath === 'function') {
+    var buildPath = D.buildPath;
+    D.buildPath = function (track) {
+      var id = course();
+      var result = buildPath.call(this, id ? Object.assign({}, track, { id: id }) : track);
+      D._campaignCourse = id;
+      return result;
+    };
+  }
+  if (D && typeof D.startRace === 'function') {
+    var startRace = D.startRace;
+    D.startRace = function (track, daily) {
+      if (D.track === track && D.world && (D._campaignCourse || null) !== course() && typeof D.buildWorld === 'function') D.buildWorld(track);
+      return startRace.apply(this, arguments);
+    };
+  }
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
