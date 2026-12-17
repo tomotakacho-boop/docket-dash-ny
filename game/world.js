@@ -98,9 +98,9 @@ DD.LAY = {
 };
 DD.S = {len:1, ds:1, P:[], Tn:[], R:[], K:[], minX:0, maxX:0, minZ:0, maxZ:0, jumps:[], tunnel:null};
 DD.buildPath = function buildPath(t) {
-  const fromTracks = t && t.id === 'tutorial' && window.DDTracks && DDTracks.tutorial && DDTracks.tutorial.pts ? DDTracks.tutorial : null;
-  const L = fromTracks || DD.LAY[t.id] || DD.LAY.mixed, raw0 = L.pts, cps = []; for (let i = 0; i < raw0.length; i++) { const a = raw0[i], b = raw0[(i + 1) % raw0.length]; cps.push(new DD.T.Vector3(a[0] * .75 + b[0] * .25, 0, a[1] * .75 + b[1] * .25), new DD.T.Vector3(a[0] * .25 + b[0] * .75, 0, a[1] * .25 + b[1] * .75)); }
-  let curve = new DD.T.CatmullRomCurve3(cps, true, 'centripetal'); const lenScale = fromTracks && fromTracks.lesson && +fromTracks.lesson.lengthScale > 0 ? +fromTracks.lesson.lengthScale : 1; const sc = 3300 * lenScale / curve.getLength(); cps.forEach(p => p.multiplyScalar(sc));
+  const packed = t && t.id && window.DDTracks && DDTracks[t.id] && DDTracks[t.id].pts ? DDTracks[t.id] : null;
+  const L = packed || (t && DD.LAY[t.id]) || DD.LAY.mixed, raw0 = L.pts, cps = []; for (let i = 0; i < raw0.length; i++) { const a = raw0[i], b = raw0[(i + 1) % raw0.length]; cps.push(new DD.T.Vector3(a[0] * .75 + b[0] * .25, 0, a[1] * .75 + b[1] * .25), new DD.T.Vector3(a[0] * .25 + b[0] * .75, 0, a[1] * .25 + b[1] * .75)); }
+  let curve = new DD.T.CatmullRomCurve3(cps, true, 'centripetal'); const lenScale = packed && packed.lesson && +packed.lesson.lengthScale > 0 ? +packed.lesson.lengthScale : 1; const sc = 3300 * lenScale / curve.getLength(); cps.forEach(p => p.multiplyScalar(sc));
   curve = new DD.T.CatmullRomCurve3(cps, true, 'centripetal'); const pts = curve.getSpacedPoints(DD.NS); pts.pop();
   pts.forEach((p, i) => { const f = i / DD.NS; let y = 0; for (const [c, w, h] of L.hills) { let df = Math.abs(f - c); df = Math.min(df, 1 - df); if (df < w) { const u = Math.cos(df / w * Math.PI / 2); y += h * u * u; } } p.y = y; });
   DD.S.P = pts; DD.S.len = curve.getLength(); DD.S.ds = DD.S.len / DD.NS; DD.S.Tn = []; DD.S.R = []; DD.S.K = [];
@@ -111,7 +111,7 @@ DD.buildPath = function buildPath(t) {
   DD.S.tunnel = L.tunnel ? [L.tunnel[0] * DD.S.len, L.tunnel[1] * DD.S.len] : null;
   const kAt = s => DD.S.K[Math.floor(((s % DD.S.len) + DD.S.len) % DD.S.len / DD.S.ds) % DD.NS];
   DD.S.jumps = (L.jumps || []).map(f => { let best = f * DD.S.len, bk = 1e9; for (let o = -.025; o <= .025; o += .0025) { const c = (f + o) * DD.S.len; let kk = 0; for (let j = -2; j <= 6; j++) kk += Math.abs(kAt(c + j * 10)); if (DD.inTun(c - 20) || DD.inTun(c + 70)) kk += 1; if (kk < bk) { bk = kk; best = c; } } return best; });
-  DD.S.lesson = fromTracks && fromTracks.lesson ? fromTracks.lesson : null;
+  DD.S.lesson = packed && packed.lesson ? packed.lesson : null;
 }
 DD.inTun = s => { if (!DD.S.tunnel) return false; const m = ((s % DD.S.len) + DD.S.len) % DD.S.len; return m > DD.S.tunnel[0] && m < DD.S.tunnel[1]; };
 DD.AIR = .95, DD.JLEN = 62, DD.HOP = .16, DD.GFORCE = .0095;

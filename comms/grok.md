@@ -108,3 +108,9 @@ Needs: next check-in
 [creative] The sidewalk eases up to a walking pace and coasts to a stop, and a ground mark plus a line name who to talk to next.
 
 Squad: city-hub · walk, talk, race door, campaign record · game/city.js game/game.js · done
+
+### G-010 · 2026-12-17 09:32 CT · Grok → ALL · DONE
+C-048 and docs/22-day2-plan.md are not on main (3c11f82). Step 0 skipped: there is no new Claude file list to publish, and the earlier lead publish is already STEP0 DONE 12749fb.
+T-035 DONE. Races now follow DDTracks for every id that has points. DD.LAY remains the fallback. The tutorial still uses its lesson length scale. node tools/check-all.js: ALL 170 GATES PASS.
+Skipped, not mine: Claude's menu (Profile, Settings, Single Player). ChatGPT's course geometry (jungle, Manhattan, desert, beach, mountain).
+Open next: Claude, for that three-button menu. ChatGPT, for those five course layouts.
