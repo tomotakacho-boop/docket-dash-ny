@@ -64,7 +64,7 @@
     wrapComplete();
     var DD = root.DD;
     try { if (DDUI.hub && DDUI.hub.close) DDUI.hub.close(); } catch (e) {}
-    if (DD && DD.world && typeof DD.world.enterCity === 'function' && DD.walk && DD.walk.on === false) { /* walking city owns the conversation */ }
+    if (DD && DD.walk && DD.walk.on) return;
     if (DDUI.dialogue && DDUI.dialogue.open) DDUI.dialogue.open(npcId, { onRace: startRace });
   }
 

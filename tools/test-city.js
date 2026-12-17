@@ -80,5 +80,17 @@ assert.strictEqual(kept.fog, 'menu-fog');
 assert.strictEqual(second.fog, 'race-fog');
 
 camp.reset();
+var mission = city.missionFor(camp, 'mara', { mission: 'boroughs-01', laps: 2 });
+assert.strictEqual(mission.id, 'boroughs-01');
+assert.strictEqual(mission.npc, 'mara');
+assert.strictEqual(city.missionFor(camp, 'imani', {}), null);
+var tally = city.campaignResult([
+  { q: { id: 'a' }, ok: true },
+  { q: { id: 'b' }, ok: false },
+  { q: { id: 'b' }, ok: true }
+], 2, 4);
+assert.deepStrictEqual(tally, { place: 2, correct: 1, total: 2, bagels: 4, wrong: 1, accuracy: 0.5 });
+assert.strictEqual(city.cityManaged({ getAttribute: function (k) { return k === 'data-city-managed' ? '1' : null; } }), true);
+assert.strictEqual(city.cityManaged({ getAttribute: function () { return null; } }), false);
 assert.strictEqual(mem['docketdash.v1'], undefined);
 console.log('city hub: weighted walk, campaign door, five-npc chain');

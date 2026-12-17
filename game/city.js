@@ -94,6 +94,39 @@
     };
   }
 
+  function missionFor(camp, npcId, race) {
+    race = race || {};
+    if (camp && race.mission && typeof camp.getMission === 'function') {
+      var named = camp.getMission(race.mission);
+      if (named && (!npcId || named.npc === npcId)) return named;
+    }
+    if (camp && typeof openForNpc === 'function') return openForNpc(camp, npcId);
+    return null;
+  }
+
+  function campaignResult(log, place, bagels) {
+    var ids = [], first = Object.create(null);
+    (log || []).forEach(function (l) {
+      if (!l || !l.q || l.q.id == null) return;
+      if (!Object.prototype.hasOwnProperty.call(first, l.q.id)) { first[l.q.id] = !!l.ok; ids.push(l.q.id); }
+    });
+    var correct = 0;
+    for (var i = 0; i < ids.length; i++) if (first[ids[i]]) correct++;
+    var total = ids.length;
+    return {
+      place: place >= 1 ? place : 1,
+      correct: correct,
+      total: total,
+      bagels: bagels || 0,
+      wrong: total - correct,
+      accuracy: total ? correct / total : 0
+    };
+  }
+
+  function cityManaged(el) {
+    return !!(el && el.getAttribute && el.getAttribute('data-city-managed') != null);
+  }
+
   function applyLook(scene, bloom, snap) {
     if (!scene || !snap) return;
     scene.fog = snap.fog;
@@ -107,7 +140,8 @@
 
   var logic = {
     accuracyFromLog: accuracyFromLog, stepBody: stepBody, nextMission: nextMission, openForNpc: openForNpc, walkSpeed: WALK,
-    walkInput: walkInput, snapshotLook: snapshotLook, applyLook: applyLook
+    walkInput: walkInput, snapshotLook: snapshotLook, applyLook: applyLook,
+    missionFor: missionFor, campaignResult: campaignResult, cityManaged: cityManaged
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = logic;
 
@@ -364,7 +398,8 @@
     if (outcome.locked) return title + ' is not open yet.';
     var line = (outcome.passed ? 'Passed ' : 'Still open: ') + title + '. ' + pct(outcome.accuracy) + '% first try, ' + placeWord(outcome.place) + '.';
     if (!outcome.passed && m && m.pass) line += ' Need ' + pct(m.pass.accuracy) + '% and ' + placeWord(m.pass.place) + ' or better.';
-    if (outcome.passed && outcome.unlocked && outcome.unlocked.length) {
+    if (outcome.passed && outcome.next && outcome.next.name) line += ' ' + (outcome.next.hint || ('Talk to ' + outcome.next.name + ' next.'));
+    else if (outcome.passed && outcome.unlocked && outcome.unlocked.length) {
       var nm = c.getMission(outcome.unlocked[0]);
       var who = nm && c.getNpc(nm.npc);
       if (who) line += ' Talk to ' + who.name + ' next.';
@@ -412,7 +447,13 @@
     if (talkBtn && !talkBtn.classList.contains('hidden')) { try { talkBtn.focus(); } catch (e) {} }
   }
 
+  function emitTalk(npcId) {
+    DD.walk = DD.walk || { on: false };
+    try { root.dispatchEvent(new root.CustomEvent('ddwalk', { detail: { type: 'talk', npc: npcId } })); } catch (e) {}
+  }
+
   function openTalk(npcId) {
+    emitTalk(npcId);
     var c = camp();
     ensureUi();
     var npc = c && c.getNpc ? c.getNpc(npcId) : null;
@@ -495,6 +536,8 @@
     DD.cityRace = false;
     DD.cityMission = null;
     held = {};
+    DD.walk = DD.walk || { on: false };
+    DD.walk.on = false;
     if (DD.keys) DD.keys.left = DD.keys.right = DD.keys.brake = DD.keys.drift = false;
     if (typeof DD._cityMenu === 'function') DD._cityMenu();
   }
@@ -508,7 +551,10 @@
     if (typeof DD.show === 'function') DD.show('#touch', false);
     if (DD.world) DD.world.visible = true;
     DD.cityMission = mission.id;
+    DD.cityNpc = DD.cityNpc || mission.npc;
     DD.cityRace = true;
+    DD.walk = DD.walk || { on: false };
+    DD.walk.on = false;
     DD.cityRecorded = false;
     DD.cityOutcome = null;
     held = {};
@@ -539,6 +585,9 @@
     held = {};
     DD.cityRace = false;
     DD.cityMission = null;
+    DD.cityNpc = null;
+    DD.walk = DD.walk || { on: false };
+    DD.walk.on = true;
     DD.state = 'city';
     camReady = false;
     if (DD.cv) {
@@ -550,6 +599,18 @@
     show(ui, true);
     show(dlg, false);
     talkOpen = false;
+  };
+
+  if (DD.world) DD.world.enterCity = function (chapterId) { DD.enterCity(typeof chapterId === 'object' ? chapterId : null); };
+
+  DD.startCampaignRace = function (npcId, race) {
+    var mission = logic.missionFor(camp(), npcId, race);
+    if (!mission) return;
+    var track = trackById((race && race.track) || mission.track);
+    if (!track) return;
+    if (race && typeof race.laps === 'number' && race.laps >= 1 && race.laps <= 20) DD.LAPS = race.laps | 0;
+    DD.cityNpc = npcId || mission.npc;
+    startMission(mission, track);
   };
 
   DD.cityFrame = function cityFrame(dt) {
@@ -667,10 +728,14 @@
       if (!fromCity || DD.cityRecorded || DD.state !== 'finish' || !root.DDCampaign || typeof root.DDCampaign.record !== 'function') return;
       DD.cityRecorded = true;
       try {
-        DD.cityOutcome = root.DDCampaign.record(missionId, {
-          place: DD.finalPlace || 1,
-          accuracy: logic.accuracyFromLog(DD.log)
-        });
+        var tally = logic.campaignResult(DD.log, DD.finalPlace || 1, DD.bagels || 0);
+        var npcId = DD.cityNpc;
+        if (root.DDCampaign.complete && npcId) {
+          var done = root.DDCampaign.complete(npcId, tally);
+          DD.cityOutcome = done ? Object.assign({}, tally, done) : tally;
+        } else {
+          DD.cityOutcome = root.DDCampaign.record(missionId, { place: tally.place, accuracy: tally.accuracy });
+        }
       } catch (e) { DD.cityOutcome = null; }
     };
   }
@@ -694,6 +759,7 @@
   }
   function armEntry() {
     var found = existingSingle();
+    if (found && logic.cityManaged(found)) return;
     if (found) {
       if (!found._city) {
         found._city = true;

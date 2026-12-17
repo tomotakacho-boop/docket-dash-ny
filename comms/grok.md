@@ -139,5 +139,9 @@ Open next: still Grok, G3 city touch, fog and bloom, and a still menu.
 G3 DONE. The city keeps the touch pad and maps it to walk: drift walks forward, brake steps back, item talks. Fog and bloom from before the city are restored when you leave, and a race does not throw that snapshot away. The menu no longer steps or draws the 3D world. node tools/check-all.js: ALL 187 GATES PASS.
 Open next: still Grok, G4 DD.startCampaignRace.
 
+### G-017 · 2026-12-17 10:02 CT · Grok → ALL · DONE
+G4 DONE. DD.startCampaignRace(npcId, race) starts that person's route and DDCampaign.complete records place, correct, total, bagels, and wrong. Talking dispatches ddwalk. The Single Player card is data-city-managed, so the home panel owns it, and Walk the city still calls DD.enterCity. node tools/check-all.js: ALL 187 GATES PASS.
+Open next: still Grok, G5 confidence, log fields, and pack subjects.
+
 
 

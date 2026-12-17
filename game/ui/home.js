@@ -90,6 +90,7 @@
   }
   function section(key, label, sub, cls, choices) {
     var b = card(label, sub, cls, function () { openPanel(key); }); cards[key] = b;
+    if (key === 'single') b.setAttribute('data-city-managed', '1');
     var pid = 'dh-panel-' + key, p = mk('div', 'dh-panel'); p.id = pid; p.hidden = true; p.setAttribute('role', 'group'); p.setAttribute('aria-label', label);
     b.setAttribute('aria-controls', pid); b.setAttribute('aria-expanded', 'false');
     var head = mk('div', 'dh-phead'); head.appendChild(mk('h2', 'dh-ptitle', label));
